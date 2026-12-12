@@ -1,6 +1,6 @@
 {
   "id": "R002",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "iPhone 13 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -63,11 +63,12 @@
   "metrics": {
     "parts": 82,
     "triangles": 42544,
-    "generator_bytes": 12074,
+    "generator_bytes": 18396,
     "test_bytes": 2536,
     "shared_generator_bytes": 13612,
     "glb_blue_off_bytes": 1256056,
-    "glb_blue_on_bytes": 1333700
+    "glb_blue_on_bytes": 1333700,
+    "generator_bytes_before_family_refactor": 12074
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
@@ -88,6 +89,12 @@
       "blue_off_contact_sheet": "829adf217f6b9b7504aa0031c4b4b3a7774dffd79aed8ccfa3faf2a409f7ad6c",
       "blue_on_contact_sheet": "2d234363586d2527286539bb61b54c3cb9471b358fbbf155a1bfc7b76922aa20",
       "colors_contact_sheet": "ab4e5e7a1dd4c9d9fc1cddc5c53a0927f62b3a37031bdf716a008328f4b0911f"
+    },
+    "family_refactor": {
+      "date": "2026-12-12",
+      "previous_model_blob": "804eb25393df9cde322ef60e84ba642720ed11b1",
+      "current_model_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "result": "PASS: R002 all 6 colors x 2 screen states exported byte-for-byte identical against version 1.0.0; original R002 tests and R001 tests pass. R003 optional fields do not affect default PROFILE_13."
     }
   },
   "limitations": [
