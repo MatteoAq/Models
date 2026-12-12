@@ -51,7 +51,7 @@ MATERIALS={
 
 
 def shell(profile=Profile(),*,wall=1.5,back=1.45,clearance=.65,lip=1.05,
-          camera_clearance=.55,camera_wall=.95):
+          camera_clearance=.55,camera_wall=.95,wall_builder=None):
     p=profile;w,h,d,r=p.width,p.height,p.depth,p.corner
     values=[*vars(p).values(),wall,back,clearance,lip,camera_clearance,camera_wall]
     if not all(math.isfinite(x) for x in values):raise ValueError('nonfinite parameter')
@@ -99,7 +99,11 @@ def shell(profile=Profile(),*,wall=1.5,back=1.45,clearance=.65,lip=1.05,
             low,high=ring(a0),ring(a1)
             for k in range(len(low)):
                 j=(k+1)%len(low);a,b=low[k],low[j];c,d1=high[j],high[k]
-                cut=(side in ('outer','inner') and abs(a[1]+h/2+a0)<1e-8 and abs(b[1]+h/2+a0)<1e-8
+                if wall_builder is not None and side in ('outer','inner') and abs(a0-a1)<1e-8 and min(z0,z1)==-2.8 and max(z0,z1)==2.8:
+                    patch=wall_builder.panel(side,a,b,z0,z1,a0,w,h)
+                    if patch is not None:
+                        tris.extend(patch);continue
+                cut=(wall_builder is None and side in ('outer','inner') and abs(a[1]+h/2+a0)<1e-8 and abs(b[1]+h/2+a0)<1e-8
                      and abs(a0-a1)<1e-8 and min(z0,z1)==-2.8 and max(z0,z1)==2.8)
                 if cut:
                     panel=Polygon([(a[0],z0),(b[0],z0),(b[0],z1),(a[0],z1)])
@@ -119,7 +123,8 @@ def shell(profile=Profile(),*,wall=1.5,back=1.45,clearance=.65,lip=1.05,
     bands(cam,camera,'camera')
     # The collar ring is exterior upward and inner downward. Tunnel normals point into hole.
     tunnel=[(o,port_ring(bevel)),(o-bevel,port_ring(0)),(i+bevel,port_ring(0)),(i,port_ring(bevel))]
-    for (s0,r0),(s1,r1) in zip(tunnel,tunnel[1:]):
+    if wall_builder is not None:tris.extend(wall_builder.connect(o,i,w,h))
+    for (s0,r0),(s1,r1) in (zip(tunnel,tunnel[1:]) if wall_builder is None else []):
         for k in range(len(r0)):
             j=(k+1)%len(r0);a,b,c1,d1=xyz(r0[k],s0),xyz(r0[j],s0),xyz(r1[j],s1),xyz(r1[k],s1)
             tris.extend([[a,b,c1],[a,c1,d1]])

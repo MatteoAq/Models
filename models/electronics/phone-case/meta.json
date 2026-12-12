@@ -1,6 +1,6 @@
 {
   "id": "R011",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Parametric protective smartphone case – visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -178,7 +178,7 @@
     "parts": 1,
     "triangles": 7276,
     "vertices": 3636,
-    "generator_bytes": 9944,
+    "generator_bytes": 10394,
     "preview_bytes": 8093,
     "review_bytes": 2802,
     "test_bytes": 6593,
@@ -202,7 +202,7 @@
     "export": "PASS: 24 variants (2 profiles x 4 finishes x 3 states); normals, material parameters, KHR transmission/ior/volume, scale, triangle counts, imported welded topology. Long runs split due to environment time limit.",
     "determinism": "PASS: every one of 24 GLBs exported twice byte-identically.",
     "visual": "PASS for external visual-proxy scope: actual imported GLBs ray-intersected in independent Numba inspector; two poses of empty shell, rear/front/side assembled, camera collar, bottom opening, opaque inside, four finishes and comparison in same scale. Striped backdrop demonstrates real transmission. Corrected bottom opening bevel, lip retention at increased clearance, rough-transmission banding and final images reopened. Minor edge aliasing, approximate illumination, and residual sampling noise remain.",
-    "previous_models": "No previous model sources modified; dependencies checked against repository Git blob hashes.",
+    "previous_models": "R012 optional wall_builder hook added; all 24 accepted R011 GLBs regenerated with identical SHA256. Existing default shell remains unchanged.",
     "variant_sha256": {
       "iphone-15-plus_clear_empty": "42920ffe6c7aba07ff499f64964f73aef94120e32bacc4ddd56738d3eddfc5f3",
       "iphone-15-plus_clear_fitted-off": "4f08135545d66691de103580f47f66793b4209c1b5b82201ff69ea04dc66f400",
@@ -268,7 +268,7 @@
   },
   "limitations": [
     "Nominal case dimensions designed from existing visual proxies, not measured physical hardware; clearances and all optical material values are estimates.",
-    "Continuous sidewalls; dedicated switch holes, button covers and port variants deferred to R012. No MagSafe or structural deformation, locking mechanism or drop-test claims.",
+    "Default R011 continuous sidewalls and common bottom opening; dedicated controls/port variants available in separate R012 module. No MagSafe or structural deformation, locking mechanism or drop-test claims.",
     "Renderer uses approximate single-path transmission and studio reflections; frost sampling approximates scattering, no full global illumination. GLB viewers must support KHR transmission/ior/volume.",
     "Assembly supports iPhone 15 and 15 Plus only; arbitrary input profile must be independently checked. No print-ready certification or engineering tolerances."
   ]
