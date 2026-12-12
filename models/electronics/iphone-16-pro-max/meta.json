@@ -1,0 +1,189 @@
+{
+  "id": "R007B",
+  "version": "1.0.0",
+  "name": "iPhone 16 Pro Max – procedural visual proxy",
+  "parent_catalog_id": "R007",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_builder": {
+      "path": "../iphone-15-pro/model.py",
+      "git_blob": "5806e7339eec583c08a891be9d83100e9a35eb33"
+    },
+    "shared_primitives": {
+      "path": "../iphone-15/model.py",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "symbols": [
+        "outline",
+        "loft",
+        "revolved",
+        "wallpaper"
+      ]
+    },
+    "shared_helpers": {
+      "path": "../iphone-13/model.py",
+      "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "symbols": [
+        "extrude",
+        "apertured_glass",
+        "edge_band",
+        "acoustic_grille"
+      ]
+    },
+    "references": [
+      "https://support.apple.com/en-us/121032",
+      "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16-pro-max.pdf",
+      "https://support.apple.com/en-mide/guide/iphone/iph06cde9a22/ios",
+      "https://www.tomsguide.com/phones/iphones/i-just-spent-my-first-week-with-the-iphone-16-pro-max-the-ups-and-the-downs",
+      "https://www.techradar.com/phones/iphone/iphone-16-pro-max-review",
+      "https://amateurphotographer.com/review/iphone-16-pro-max-review-gonna-need-a-bigger-pocket/"
+    ],
+    "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper.",
+    "shared_profile": {
+      "path": "../iphone-16-pro/model.py",
+      "git_blob": "816b726d071ea79cc115b6d22d50e9533f4a26e2"
+    }
+  },
+  "body_mm": {
+    "width": 77.58,
+    "height": 163.03,
+    "depth": 8.25
+  },
+  "active_display_mm": [
+    72.86,
+    158.31
+  ],
+  "cover_glass_mm": [
+    75.58,
+    161.03
+  ],
+  "camera_mm": {
+    "plateau_height": 2.05,
+    "rim_diameter": 16.2,
+    "rim_protrusion": 4.28,
+    "lens_centres_from_top_left": [
+      [
+        14.17,
+        14.17
+      ],
+      [
+        14.17,
+        33.41
+      ],
+      [
+        32.16,
+        23.79
+      ]
+    ],
+    "flash_diameter": 6.92,
+    "microphone_diameter": 0.75,
+    "lidar_diameter_approximate": 6.4
+  },
+  "camera_control_mm": {
+    "centre_from_top": 111.62,
+    "width": 3.03,
+    "length": 17.1,
+    "pocket_depth": 0.18,
+    "chamfer_width": 0.63
+  },
+  "bottom_ports_mm": {
+    "diameter": 1.35,
+    "centres_from_front_left": [
+      20.11,
+      22.37,
+      24.62,
+      26.88,
+      50.7,
+      52.95,
+      55.21,
+      57.46,
+      59.72,
+      61.97
+    ],
+    "screw_centres_from_front_left": [
+      31.86,
+      45.71
+    ]
+  },
+  "parameters": {
+    "color": [
+      "desert",
+      "natural",
+      "white",
+      "black"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "desert",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 108,
+    "triangles": 85872,
+    "profile_generator_bytes": 2409,
+    "test_bytes": 5999,
+    "shared_profile_bytes": 7512,
+    "shared_builder_bytes": 13663,
+    "shared_primitives_bytes": 14578,
+    "shared_helpers_bytes": 18396,
+    "glb_desert_off_bytes": 2832368,
+    "glb_desert_on_bytes": 2919960
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color desert --screen off --out exports/iphone16promax.glb",
+    "test": "python test_model.py",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone16promax.glb --large --out renders/r007b"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
+    "geometry": "PASS: 108 separately watertight, consistently wound positive-volume parts; finite vertices, nondegenerate faces, body extents, measured camera centers/diameter/height, ten ports and perforated grilles, true blind USB-C and Camera Control recesses, measured side-pocket floor area/depth, disjoint front surface interiors. Shared lens, camera plateau, control, USB and SIM mesh vertices and faces match R007A after compensation for translation.",
+    "export": "PASS: all eight variants, PBR materials, frame texture and display UV, normals, round-trip extents and triangles, topology after welding split normal seams.",
+    "determinism": "PASS: byte-identical repeated exports of all eight combinations.",
+    "regression": "PASS: all eight R007A variant SHA-256 hashes match published metadata; no previous generator changed. The full regression test hit runtime limit after three variants; five remaining regenerated and checked separately.",
+    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK 9.6.2; nine views desert on/off, rear and front perspective of all four colors, top and bottom macro views, Camera Control macro, and same-scale comparison with R007A opened. Large-phone framing used and same-scale comparison verified. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+    "sha256": {
+      "desert_off_glb": "30f531a1dd917ce110b12047cd94d514d34b06aaed5537136b2388830d630e44",
+      "desert_on_glb": "9646c4464af47399284f3d89ce1e8f423e32e665135359c2692959a9f00e6ac8",
+      "desert_off_contact_sheet": "ef443a0470f343608c94f6e00dbb78e8f1dbdd8e1fbe13792be5b31f6ef3abf4",
+      "desert_on_contact_sheet": "b7ad2fc51bc9d765aca32c8f22b54adbd3a43e5e9460e7af05140f1cf29e8b4c",
+      "colors_contact_sheet": "8d24b715a7ee045037abf01922bbc9d81b44b440cc2f08f231b25bc92a2ee0bb",
+      "edge_contact_sheet": "2a4c52cab3451f62bf9645c5989c3d1430dc0744b6954ea7f31b53a8e757abd6",
+      "camera_control_macro": "1f8b168927afc22cfd97d538505cfa91ba1d53365f107d8bcd9c8901f90a7553",
+      "same_scale_comparison": "aa79768832ca115421f5176ecfe499fe8ed01fea546af0d68f04671eba5a30e4"
+    },
+    "variant_sha256": {
+      "desert_off": "30f531a1dd917ce110b12047cd94d514d34b06aaed5537136b2388830d630e44",
+      "desert_on": "9646c4464af47399284f3d89ce1e8f423e32e665135359c2692959a9f00e6ac8",
+      "natural_off": "559c4392d85815b087029107f94771f3f6380d2303432be180ceaf4153507ab0",
+      "natural_on": "2010e4ad95b1705d7c76bb6b8b3e9ffde7fe0bcc66b5811f9b9e83253456bdd6",
+      "white_off": "d651e0fb3be746a5c62289a50598fb0a13f00cc294ba66fe5f269e1868c395cf",
+      "white_on": "a9d4ff926442903aeb437b090224a114354f70e4929fc5a331703470ccce3140",
+      "black_off": "fd1173c7d3a62f95a57b96cdae2e652f30eb88720e66739c1967d37bb25859c4",
+      "black_on": "3c99b64fe5325d7cc0e22addc0f89164fb40f7ccd461d9d73f5b2336014df740"
+    }
+  },
+  "limitations": [
+    "Nominal dimensions and major features measured; local contour, antenna positions, colors, finish and optical materials approximate.",
+    "International SIM-tray layout; SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Camera Control frame pocket is real, but not functioning hardware.",
+    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R007A/R005/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ]
+}
