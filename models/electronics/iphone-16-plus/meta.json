@@ -46,8 +46,8 @@
     "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper.",
     "shared_family": {
       "path": "../iphone-16/model.py",
-      "git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
-      "previous_git_blob": "137134b8dee74f862da8cadc059489356d1df94d",
+      "git_blob": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+      "previous_git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
       "symbols": [
         "build",
         "camera_control_frame",
@@ -118,7 +118,7 @@
     "parts": 100,
     "triangles": 71472,
     "profile_generator_bytes": 2210,
-    "shared_family_bytes": 14837,
+    "shared_family_bytes": 15956,
     "shared_family_incremental_bytes": 939,
     "test_bytes": 4965,
     "shared_primitives_bytes": 14578,
@@ -160,6 +160,11 @@
       "colors_contact_sheet": "db8eddf2778f7d2c6a36903e9a6cfa0494ffd1cb3b8f76e383ec09f29347ba2a",
       "edge_contact_sheet": "b94f4c751745978b3b046edddfbe2caa217dcbb17b541b11dc83e7fda27e459f",
       "camera_control_macro": "aceddd211b4eacbbb8933545e184886d0310dec44092cb8e3984548952161388"
+    },
+    "r008a_regression": {
+      "previous_family_git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
+      "current_family_git_blob": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+      "result": "PASS: all ten variants match prior release SHA-256 after parameterization for R008A."
     }
   },
   "limitations": [

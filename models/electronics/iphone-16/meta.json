@@ -1,7 +1,7 @@
 {
   "id": "R006A",
   "parent_catalog_id": "R006",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "iPhone 16 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -106,7 +106,7 @@
   "metrics": {
     "parts": 96,
     "triangles": 68352,
-    "generator_bytes": 14837,
+    "generator_bytes": 15956,
     "test_bytes": 4512,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
@@ -152,6 +152,11 @@
       "previous_generator_git_blob": "137134b8dee74f862da8cadc059489356d1df94d",
       "current_generator_git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
       "all_ten_variants": "SHA-256 identical to prior accepted exports; test rerun."
+    },
+    "r008a_regression": {
+      "previous_family_git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
+      "current_family_git_blob": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+      "result": "PASS: all ten variants match prior release SHA-256 after parameterization for R008A."
     }
   },
   "limitations": [

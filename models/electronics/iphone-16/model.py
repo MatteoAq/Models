@@ -57,13 +57,16 @@ def camera_control_frame(profile=None):
     CONTROL_Y=(profile or {}).get("control_y",globals()["CONTROL_Y"])
     port=Polygon(base.outline(8.7,2.65,1.31,12))
     holes=[(port,2.1)]+[(Point(x,0).buffer(.675,quad_segs=12),.9) for x in PORTS]
-    m=base.loft(W,H,CORNER,FRAME,holes)
+    frame=(profile or {}).get("frame",FRAME)
+    flat=(profile or {}).get("flat",2.12)
+    chamfer=(profile or {}).get("chamfer",.55)
+    m=base.loft(W,H,CORNER,frame,holes)
     t=m.triangles
-    mask=np.all(np.isclose(t[:,:,0],-W/2,atol=1e-8),axis=1)&np.all(np.abs(t[:,:,2])<=2.12+1e-8,axis=1)
+    mask=np.all(np.isclose(t[:,:,0],-W/2,atol=1e-8),axis=1)&np.all(np.abs(t[:,:,2])<=flat+1e-8,axis=1)
     assert mask.sum()==2,mask.sum()
     wall=Polygon(t[mask][0][:,[2,1]]).union(Polygon(t[mask][1][:,[2,1]]))
     # The lip must remain within the flat band. Chamfer widens by .55 mm each side.
-    outer=base.outline(CONTROL_WIDTH+1.10,CONTROL_LENGTH+1.10,(CONTROL_WIDTH+1.10)/2-.005,20)+[0,CONTROL_Y]
+    outer=base.outline(CONTROL_WIDTH+2*chamfer,CONTROL_LENGTH+2*chamfer,(CONTROL_WIDTH+2*chamfer)/2-.005,20)+[0,CONTROL_Y]
     inner=base.outline(CONTROL_WIDTH,CONTROL_LENGTH,CONTROL_WIDTH/2-.005,20)+[0,CONTROL_Y]
     assert wall.contains(Polygon(outer))
     panel=Polygon(wall.exterior.coords,[outer])
@@ -80,12 +83,13 @@ def camera_control_frame(profile=None):
     return base.mesh(faces)
 
 
-def control_bezel():
+def control_bezel(chamfer=.55):
     """Closed thin metallic chamfer liner inside the machined recess.
     Faces sit just above the frame's chamfer, with the rim below the housing surface.
     """
     rings=[]
-    for pad,z in ((.49,-.012),(.055,-.155),(.055,-.18),(.49,-.04)):
+    lip=.49 if chamfer==.55 else chamfer-.06
+    for pad,z in ((lip,-.012),(.055,-.155),(.055,-.18),(lip,-.04)):
         w,h=CONTROL_WIDTH+2*pad,CONTROL_LENGTH+2*pad
         rings.append(np.column_stack((base.outline(w,h,w/2-.005,20),np.full(84,z))))
     t=[]
@@ -103,11 +107,14 @@ def build(color='ultramarine',screen='off',profile=None):
     CORNER=profile.get('corner',12.4)
     PORTS=profile.get('ports',globals()['PORTS'])
     LENSES=tuple((13.62-W/2,H/2-y) for y in (13.62,31.34))
-    ISLAND_Y=H/2-8.18; RECEIVER_Y=H/2-1.43
-    Z=D/2; PLATEAU=Z+1.85
+    ISLAND_Y=H/2-profile.get("island_from_top",8.18); RECEIVER_Y=H/2-profile.get("receiver_from_top",1.43)
+    Z=D/2; rise=profile.get("plateau_height",1.85); PLATEAU=Z+rise
+    frame_profile=profile.get("frame",FRAME)
+    palette=profile.get("colors",COLORS)
+    finish=profile.get("finish",{})
     CONTROL_Y=profile.get('control_y',globals()['CONTROL_Y'])
-    if color not in COLORS or screen not in ('off','on'):raise ValueError('invalid color or display state')
-    back,metal,mesa=COLORS[color];s=trimesh.Scene();materials={}
+    if color not in palette or screen not in ('off','on'):raise ValueError('invalid color or display state')
+    back,metal,mesa=palette[color];s=trimesh.Scene();materials={}
     def mat(rgb,metallic=0.,rough=.35):
         key=(rgb,metallic,rough)
         if key not in materials:
@@ -121,10 +128,13 @@ def build(color='ultramarine',screen='off',profile=None):
     def plate(name,w,h,r,z0,z1,b,material,loc=(0,0,0),rot=None):
         b=min(b,(z1-z0)*.49,r*.7)
         put(name,base.loft(w,h,r,[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]),material,loc,rot)
-    def ring(name,p,material,loc,rot=None,n=96):put(name,base.revolved(list(p),n),material,loc,rot)
-    put('Aluminium enclosure',camera_control_frame(profile),mat(metal,.72,.34))
+    def ring(name,p,material,loc,rot=None,n=96):
+        if name.startswith("Lens ") and "optical_finish" in profile:
+            p,material=profile["optical_finish"](name,p,material,mat)
+        put(name,base.revolved(list(p),n),material,loc,rot)
+    put('Aluminium enclosure',camera_control_frame(profile),mat(metal,*finish.get("frame",(.72,.34))))
     # Glass and metal meet without coplanar exterior overlap.
-    plate('Rear matte glass',GW,GH,CORNER-1,Z-.135,Z,.035,mat(back,0,.39))
+    plate('Rear matte glass',GW,GH,CORNER-1,Z-.135,Z,.035,mat(back,*finish.get("back",(0,.39))))
     # Flush, non-overlapping front regions; no floating sensor overlay.
     glass=mat((10,13,17),.04,.17)
     display=Polygon(base.outline(DW,DH,profile.get("display_corner",9.13)));island=translate(Polygon(base.outline(profile.get("island_width",20.69),6.07,3.025)),yoff=ISLAND_Y)
@@ -132,7 +142,7 @@ def build(color='ultramarine',screen='off',profile=None):
     put('Front black glass',helper.apertured_glass(GW,GH,CORNER-1,-Z,-Z+.135,[display,slit]),glass)
     put('OLED active area',helper.extrude(display.difference(island),-Z,-Z+.135),glass)
     if screen=='on':
-        im=base.wallpaper();m=s.geometry['OLED active area']
+        im=profile.get("wallpaper",base.wallpaper)();m=s.geometry['OLED active area']
         m.visual=TextureVisuals(uv=display_uv(m.vertices,(DW,DH)),material=PBRMaterial(name='Original illuminated display',baseColorTexture=im,emissiveTexture=im,emissiveFactor=[.65]*3,baseColorFactor=[1.]*4,metallicFactor=0,roughnessFactor=.22))
     put('Dynamic Island sensor mask',helper.extrude(island,-Z,-Z+.135),glass if screen=='off' else mat((2,3,5),0,.19))
     front=(math.pi,[1,0,0]);ring('Front camera optical glass',[(0,0),(1.05,0),(1.05,.006),(0,.006)],mat((12,19,29),.20,.13),(7.1,ISLAND_Y,-Z),front)
@@ -141,20 +151,23 @@ def build(color='ultramarine',screen='off',profile=None):
     for i in range(25):
         ring('Receiver mesh '+str(i),[(0,0),(.073,0),(.073,.007),(0,.007)],mat((44,49,54),0,.7),(-6+i*.5,RECEIVER_Y,-Z+.04),front,12)
     # The vertical capsule is distinctive: a tinted raised glass body, not a square island.
-    cx=(1.09+26.16)/2-W/2;cy=H/2-(1.25+43.72)/2
-    profiles=[(Z-.02,.02),(Z+.01,0)]+[(Z+1.85*(.5-.5*math.cos(t*math.pi)),2.70*t) for t in np.linspace(.035,1,25)]
-    put('Vertical camera glass plateau',base.loft(25.07,42.47,12.50,profiles),mat(mesa,0,.25),(cx,cy,0))
+    left,right,top,bottom=profile.get("plateau_bounds",(1.09,26.16,1.25,43.72))
+    cx=(left+right)/2-W/2;cy=H/2-(top+bottom)/2
+    profiles=[(Z-.02,.02),(Z+.01,0)]+[(Z+rise*(.5-.5*math.cos(t*math.pi)),2.70*t) for t in np.linspace(.035,1,25)]
+    put('Vertical camera glass plateau',base.loft(profile.get("plateau_width",25.07),profile.get("plateau_length",42.47),profile.get("plateau_radius",12.50),profiles),mat(mesa,*finish.get("plateau",(0,.25))),(cx,cy,0))
     for i,((x,y),pupil) in enumerate(zip(LENSES,(1.9,1.45)),1):
         p=f'Lens {i} '
         rim=tuple(min(255,round(.30*m+.70*b+12)) for m,b in zip(metal,back))
-        ring(p+'aluminium rim',[(7.16,0),(7.63,0),(7.91,.16),(8.0,.34),(8.0,1.30),(7.90,1.50),(7.75,1.63),(7.32,1.63),(7.13,1.45),(7.09,.22)],mat(rim,.72,.19),(x,y,PLATEAU))
+        rim_profile=[(7.16,0),(7.63,0),(7.91,.16),(8.0,.34),(8.0,1.30),(7.90,1.50),(7.75,1.63),(7.32,1.63),(7.13,1.45),(7.09,.22)]
+        if 'rim_height' in profile:rim_profile=[(r,z*profile['rim_height']/1.63) for r,z in rim_profile]
+        ring(p+'aluminium rim',rim_profile,mat(rim,*finish.get('rim',(.72,.19))),(x,y,PLATEAU))
         ring(p+'black surround',[(7.05,0),(7.34,0),(7.34,.16),(7.24,.32),(7.05,.34)],mat((7,9,13),.10,.25),(x,y,PLATEAU+1.10))
         ring(p+'optical stack',[(3.36,0),(7.05,0),(7.05,.09),(6.96,.16),(6.50,.23),(5.75,.30),(4.80,.25),(3.90,.17),(3.36,.12)],mat((8,11,17),.25,.13),(x,y,PLATEAU+1.03))
         ring(p+'inner optical cone',[(pupil+.20,0),(3.36,0),(3.36,.12),(3.10,.15),(2.8,.20),(pupil+.20,.30)],mat((25,37,57),.48,.15),(x,y,PLATEAU+1.03))
         ring(p+'inner lens',[(0,0),(pupil,0)]+[(pupil*math.cos(t),.25+.34*math.sin(t)) for t in np.linspace(0,math.pi/2,19)],mat((33,56,94),.82,.065),(x,y,PLATEAU+1.03))
         ring(p+'aperture lip',[(pupil+.015,0),(pupil+.18,0),(pupil+.18,.016),(pupil+.09,.034),(pupil+.015,.034)],mat((8,12,20),.40,.17),(x,y,PLATEAU+1.348))
     # Flash outside the camera plateau, level with the back; rear mic on the plateau.
-    fx,fy=30.01-W/2,H/2-22.48
+    fx,fy=profile.get("flash_x",30.01)-W/2,H/2-22.48
     ring('Flash bezel',[(2.75,0),(3.14,0),(3.14,.055),(3.04,.10),(2.85,.10),(2.75,.055)],mat(tuple(round(.55*b+.45*m) for b,m in zip(back,metal)),.30,.29),(fx,fy,Z-.005))
     ring('Flash diffuser',[(0,0),(2.85,0),(2.85,.065),(2.7,.095),(2.35,.105),(0,.105)],mat((230,228,217),0,.32),(fx,fy,Z))
     for i,r in enumerate((.95,1.75,2.48)):
@@ -163,21 +176,21 @@ def build(color='ultramarine',screen='off',profile=None):
     ring('Rear microphone rim',[(.29,0),(.50,0),(.50,.026),(.29,.026)],mat(mesa,.25,.3),(mx,my,PLATEAU))
     ring('Rear microphone aperture',[(0,0),(.29,0),(.29,.014),(0,.014)],mat((12,14,16),0,.7),(mx,my,PLATEAU+.006),n=32)
     # Action button replaces the mute lever; positions are independent of body scale.
-    controls=(('Power',-1,55.33,17.70,2.66),('Action',1,34.08,6.90,2.66),('Volume up',1,48.23,11.20,2.66),('Volume down',1,62.43,11.20,2.66))
+    controls=(('Power',-1,profile.get('power_from_top',55.33),17.70,2.66),('Action',1,34.08,6.90,2.66),('Volume up',1,48.23,11.20,2.66),('Volume down',1,62.43,11.20,2.66))
     for name,side,from_top,length,width in controls:
         rot=(side*math.pi/2,[0,1,0]);loc=(side*W/2,H/2-from_top,0)
         plate(name+' gasket',width+.20,length+.20,.83,-.025,.028,.018,mat((19,22,29),0,.61),loc,rot)
         plate(name,width,length,.80,.027,.45,.12,mat(metal,.79,.32),loc,rot)
     # Camera Control sapphire surface is flush/recessed in the machined pocket.
     rot=(-math.pi/2,[0,1,0]);loc=(-W/2,CONTROL_Y,0)
-    put('Camera Control polished chamfer',control_bezel(),mat(tuple(min(255,round(.48*m+.52*b+15)) for m,b in zip(metal,back)),.74,.19),loc,rot)
+    put('Camera Control polished chamfer',control_bezel(profile.get('chamfer',.55)),mat(tuple(min(255,round(.48*m+.52*b+15)) for m,b in zip(metal,back)),.74,.19),loc,rot)
     plate('Camera Control gasket',3.01,17.08,1.50,-.177,-.06,.025,mat((15,18,24),0,.55),loc,rot)
     plate('Camera Control sapphire',2.76,16.83,1.375,-.062,-.008,.018,mat(tuple(round(.75*m+.25*b) for m,b in zip(metal,back)),.22,.19),loc,rot)
-    side=(math.pi/2,[0,1,0]);yy=H/2-104.10
+    side=(math.pi/2,[0,1,0]);yy=H/2-profile.get("sim_from_top",104.10)
     plate('SIM tray perimeter',2.56,19.64,1.25,-.015,.016,.007,mat((42,43,44),0,.58),(W/2,yy,0),side)
     plate('SIM tray',2.32,19.39,1.14,.014,.028,.006,mat(metal,.77,.34),(W/2,yy,0),side)
     ring('SIM eject mark',[(0,0),(.36,0),(.36,.012),(0,.012)],mat((24,25,26),0,.7),(W/2+.03,yy-7.65,0),side,24)
-    frame=SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME)
+    frame=SimpleNamespace(dimensions=(W,H,D),frame_profile=frame_profile)
     for i,(nx,ny,centre) in enumerate(profile.get("antennas",((1,0,55.0),(-1,0,55.0),(1,0,-55.0),(-1,0,-55.0),(0,1,-20.3),(0,-1,22.0))),1):
         put('Antenna separator '+str(i),helper.edge_band(frame,nx,ny,centre,.72),mat(tuple(round(c*.79) for c in metal),0,.46))
     bottom=(math.pi/2,[1,0,0])
