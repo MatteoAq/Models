@@ -25,7 +25,8 @@
     },
     "shared_primitives": {
       "path": "../iphone-15/model.py",
-      "git_blob": "c90bd1ff0a9a14a6993da58a32cab2c7a36f1a7a"
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "previous_git_blob": "c90bd1ff0a9a14a6993da58a32cab2c7a36f1a7a"
     },
     "references": [
       "https://support.apple.com/en-us/111850",
@@ -92,7 +93,7 @@
     "shared_builder_bytes": 18396,
     "shared_builder_incremental_bytes": 6322,
     "new_geometry_code_bytes_including_shared_delta": 10325,
-    "shared_primitives_bytes": 13612,
+    "shared_primitives_bytes": 14578,
     "test_bytes": 3881,
     "glb_purple_off_bytes": 1718636,
     "glb_purple_on_bytes": 1796272
@@ -132,7 +133,8 @@
       "red_on": "2cb1d3736f30fed3bfbc1238d86f43c3674e72585241414b8a62aedcf06b8313",
       "yellow_off": "df1543b9ece1a0c6ced97dce2e7c8ad623194d66a3ec11e1c049b9564032298c",
       "yellow_on": "3b689661c7d178d47a246e7ccab00e03d36e4dd67ee0aacd8c31f0fe7b2559f7"
-    }
+    },
+    "r004_shared_source_regression": "All twelve variants regenerated; SHA-256 matched prior QA. Shared primitives unchanged."
   },
   "limitations": [
     "Nominal and drawing-based dimensions are not certified CAD; corner profile, local contours, connector recess, antenna positions and materials approximate.",

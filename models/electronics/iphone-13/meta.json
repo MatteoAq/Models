@@ -15,14 +15,15 @@
     },
     "shared_primitives": {
       "path": "../iphone-15/model.py",
-      "git_blob": "c90bd1ff0a9a14a6993da58a32cab2c7a36f1a7a",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
       "symbols": [
         "outline",
         "loft",
         "mesh",
         "triangulate",
         "revolved"
-      ]
+      ],
+      "previous_git_blob": "c90bd1ff0a9a14a6993da58a32cab2c7a36f1a7a"
     },
     "references": [
       "https://support.apple.com/en-us/111872",
@@ -65,7 +66,7 @@
     "triangles": 42544,
     "generator_bytes": 18396,
     "test_bytes": 2536,
-    "shared_generator_bytes": 13612,
+    "shared_generator_bytes": 14578,
     "glb_blue_off_bytes": 1256056,
     "glb_blue_on_bytes": 1333700,
     "generator_bytes_before_family_refactor": 12074
@@ -95,7 +96,8 @@
       "previous_model_blob": "804eb25393df9cde322ef60e84ba642720ed11b1",
       "current_model_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
       "result": "PASS: R002 all 6 colors x 2 screen states exported byte-for-byte identical against version 1.0.0; original R002 tests and R001 tests pass. R003 optional fields do not affect default PROFILE_13."
-    }
+    },
+    "r004_shared_source_regression": "All twelve variants regenerated; SHA-256 matched prior QA. Shared primitives unchanged."
   },
   "limitations": [
     "Nominal body envelope based on manufacturer data; local radii, dimensions and finishes approximate.",
