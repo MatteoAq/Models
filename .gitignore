@@ -1,0 +1,24 @@
+# Generated exports and QA evidence – regenerate locally
+/dist/
+/build/
+/exports/
+/renders/
+/previews/
+/.cache/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.obj
+*.stl
+*.fbx
+*.ply
+*.usd
+*.usdz
+*.zip
+*.mp4
+*.webm
