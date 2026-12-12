@@ -1,0 +1,270 @@
+{
+  "id": "R010C",
+  "parent_catalog_id": "R010",
+  "version": "1.0.0",
+  "name": "Samsung Galaxy S25 Ultra – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "e954a43fdfc66e99c85f75956ce26ab1dd1ec376",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_sources": [
+      {
+        "path": "../galaxy-s24-ultra/model.py",
+        "git_blob": "36c2051aaf7b0bc9e47b46d411c1a8cc4ca40acc"
+      },
+      {
+        "path": "../galaxy-s24/model.py",
+        "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+      },
+      {
+        "path": "../galaxy-s24/preview.py",
+        "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
+      },
+      {
+        "path": "../iphone-15/model.py",
+        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
+      },
+      {
+        "path": "../iphone-13/model.py",
+        "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
+      },
+      {
+        "path": "../iphone-15/pbr_preview.py",
+        "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
+      },
+      {
+        "path": "../iphone-17/material_preview.py",
+        "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+      }
+    ],
+    "references": [
+      "https://news.samsung.com/global/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+      "https://www.samsung.com/lb/mobile-accessories/galaxy-s25-ultra-s-pen-light-silver-ej-ps938bsegww/",
+      "https://www.consumercellular.com/api/assets/custom-content/manuals/Samsung_Galaxy_S25_Series_UG_EN.pdf",
+      "https://www.notebookcheck.net/Samsung-Galaxy-S25-Ultra-review-The-AI-phone-relies-fully-on-artificial-intelligence-and-small-hardware-upgrades.968346.0.html",
+      "https://www.phonearena.com/reviews/galaxy-s25-ultra-review_id6862",
+      "https://www.techradar.com/phones/samsung/galaxy-phones/samsung-galaxy-s25-ultra-review",
+      "https://www.samsung.com/co/smartphones/galaxy-s25-ultra/",
+      "https://www.wallpaper.com/tech/galaxy-s25-smartphones-review",
+      "https://org-photo.yodobashi.com/live/sp/galaxy_s25_ultra/index.html"
+    ],
+    "note": "Independent procedural reconstruction, manufacturer envelope and S Pen dimensions. Local details estimated from public photography; manual page 5 text accessible but screenshot endpoint failed. No copied CAD, brand logo, photographs or official wallpaper."
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "body_mm": {
+    "width": 77.6,
+    "height": 162.8,
+    "depth": 8.2,
+    "corner_radius_approx": 4.5
+  },
+  "active_display_approximate_mm": [
+    73.4,
+    159.1
+  ],
+  "camera_approximate_mm": {
+    "large_rim_diameter": 16.2,
+    "large_rim_protrusion": 2.15,
+    "large_centres_from_top_left": [
+      [
+        14.5,
+        14.0
+      ],
+      [
+        14.5,
+        33.5
+      ],
+      [
+        14.5,
+        53.0
+      ]
+    ],
+    "small_camera_center_from_top_left": [
+      31.2,
+      33.5
+    ],
+    "small_rim_diameter": 8.56,
+    "small_rim_protrusion": 0.975,
+    "laser_af_center_from_top_left": [
+      31.2,
+      14.0
+    ],
+    "laser_af_rim_diameter": 8.56,
+    "laser_af_protrusion": 0.525,
+    "flash_center_from_top_left": [
+      31.2,
+      23.75
+    ],
+    "flash_diameter": 4.08,
+    "periscope_pupil_mm": [
+      4.55,
+      5.65
+    ],
+    "rear_microphone_center_from_top_left": [
+      23.5,
+      14.0
+    ],
+    "selfie_center_from_top": 5.0,
+    "selfie_aperture_diameter": 3.4
+  },
+  "s_pen_mm": {
+    "manufacturer_envelope": [
+      5.8,
+      105.6,
+      4.35
+    ],
+    "separate_meshes": 5,
+    "channel_approximate_width_height": [
+      6.1,
+      4.65
+    ],
+    "channel_approximate_depth": 106.1,
+    "channel_rear_x": 30.9,
+    "seated_cap": "flush",
+    "preview_positions": "seated; 25 mm ejected; fully detached (QA copies only)"
+  },
+  "pockets_approximate_mm": {
+    "usb_c": {
+      "width": 9.0,
+      "height": 2.7,
+      "depth": 2.1
+    },
+    "speaker": {
+      "width": 10.5,
+      "height": 1.2,
+      "depth": 1.25,
+      "rear_x": 16.1
+    },
+    "sim": {
+      "width": 16,
+      "height": 2.8,
+      "depth": 0.44,
+      "rear_x": -19.2
+    },
+    "bottom_microphone": {
+      "diameter": 1.26,
+      "depth": 0.85,
+      "rear_x": -8.05
+    },
+    "top_holes": {
+      "diameter": 1.12,
+      "depth": 0.85,
+      "rear_x": [
+        -13.4,
+        -19.2
+      ]
+    }
+  },
+  "parameters": {
+    "color": [
+      "titanium-silverblue",
+      "titanium-black",
+      "titanium-gray",
+      "titanium-whitesilver",
+      "titanium-jetblack",
+      "titanium-jadegreen",
+      "titanium-pinkgold"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "titanium-silverblue",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 107,
+    "triangles": 97384,
+    "generator_bytes": 7014,
+    "shared_ultra_generator_bytes": 12268,
+    "shared_ultra_incremental_bytes": 602,
+    "test_bytes": 6496,
+    "preview_bytes": 4127,
+    "comparison_bytes": 1162,
+    "shared_family_bytes": 13946,
+    "glb_silverblue_off_bytes": 3208048,
+    "glb_silverblue_on_bytes": 3327240
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color titanium-silverblue --screen on --out exports/galaxy-s25-ultra.glb",
+    "test": "python test_model.py --exports exports/variants",
+    "preview": "python -m pip install vtk==9.6.2 && python preview.py exports/galaxy-s25-ultra.glb --out renders/on",
+    "materials": "python preview.py exports/galaxy-s25-ultra.glb --out renders/materials --mode materials",
+    "palette": "python preview.py exports/variants --out renders/palette --mode palette",
+    "pen": "python preview.py exports/galaxy-s25-ultra.glb --out renders/pen --mode pen",
+    "comparison": "python compare.py exports/galaxy-s24-ultra.glb exports/variants/titanium-gray-on.glb --out renders/comparison"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+    "geometry": "PASS: 107 separate watertight consistently wound positive-volume meshes; finite and nondegenerate faces; measured nominal body; four independent cameras and laser AF, separate dark crowns; seven real blind pockets in one connected frame including 106.1 mm pen channel; all five S Pen components fit channel cross-section and manufacturer envelope; disjoint front surfaces, round selfie aperture, perforated speaker and SIM eject aperture; antenna strips clear of openings and corners. Local dimensions estimated.",
+    "export": "PASS: 14 variants, PBR materials, normals, independently mapped procedural optical coating on four meshes and display UV for on, round-trip extents/triangles and topology after welding split normal seams. Ten variants checked before long batch timeout, remaining four completed separately.",
+    "determinism": "PASS: byte-identical repeated exports of all fourteen combinations.",
+    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK; nine views silverblue on/off, rear and front perspectives of seven colors, top and bottom macro views, broad and softbox lighting, camera macro, seated/25 mm ejected/detached pen from the same GLB nodes, equal-scale S24 Ultra/S25 Ultra comparison. Widened dark ring bevel and refined optical stack joins after first inspection; final sheets opened. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+    "previous_models": "Only R009C shared generator and its documentation extended; all fourteen R009C GLBs reproduced previous hashes, other shared source files unchanged.",
+    "variant_sha256": {
+      "titanium-black_off": "9c38eaae20adf27dd0afc201fc8b363e542e06890a86f60b5c0a8fb5b4cb9268",
+      "titanium-black_on": "aedd89e03c5c929502fb7b2c9e1f62d84d0182df233ba82b29fbe02bcee96250",
+      "titanium-gray_off": "fe8b780b35ca97678b07cffa8b0947ffefe44f507caa2615a3b1b3e9811f2b3c",
+      "titanium-gray_on": "fc5e71cca670ec89fa722228a80394e8c60b086879cf00fe01662533d2648fd7",
+      "titanium-jadegreen_off": "0756f0209da2bea4eff34e6222aa20745099aec212b331675874105bb4fdede4",
+      "titanium-jadegreen_on": "56bb9b1eecda18edf7ae562293b7308aaf77952ebe9b5468643b89b76bbe5614",
+      "titanium-jetblack_off": "b44c6f632695c1c5636e5c814cb79ada05b39f62ac4a220ece624eda65d2c656",
+      "titanium-jetblack_on": "6071fb7bf43949494b9c486f3d40d5580694e122d2c42eb2e7d548e944f140ec",
+      "titanium-pinkgold_off": "5cc854b989604b56cb3526bd21a7ba7f0b446222cdd92efc0ef4821c05f3e508",
+      "titanium-pinkgold_on": "6438dbcb3dd3878887b9fba56148bf625f4e2463e023b2c009064b3287b49f73",
+      "titanium-silverblue_off": "bb6906e42a97d3941c0fbca1b6648f05a4c1e0d9e8d9906fc324da73d3b3b51c",
+      "titanium-silverblue_on": "b0f5d1206704e56a694035601a680511f93042ea2a7fb602dc72bb74209d9252",
+      "titanium-whitesilver_off": "6d5083364581e0c465dc4edcafac0b2c662346012dd439eeb14163e6526a467a",
+      "titanium-whitesilver_on": "a0852c2b6bbd3dce340433a693d5dce76df79f34b6a5d72e5a4a285e0f77394e"
+    },
+    "variant_bytes": {
+      "titanium-black_off": 3208068,
+      "titanium-black_on": 3309604,
+      "titanium-gray_off": 3208016,
+      "titanium-gray_on": 3326052,
+      "titanium-jadegreen_off": 3208052,
+      "titanium-jadegreen_on": 3328592,
+      "titanium-jetblack_off": 3208072,
+      "titanium-jetblack_on": 3307700,
+      "titanium-pinkgold_off": 3208052,
+      "titanium-pinkgold_on": 3333480,
+      "titanium-silverblue_off": 3208048,
+      "titanium-silverblue_on": 3327240,
+      "titanium-whitesilver_off": 3208012,
+      "titanium-whitesilver_on": 3334580
+    },
+    "sha256": {
+      "silverblue_off_glb": "bb6906e42a97d3941c0fbca1b6648f05a4c1e0d9e8d9906fc324da73d3b3b51c",
+      "silverblue_on_glb": "b0f5d1206704e56a694035601a680511f93042ea2a7fb602dc72bb74209d9252",
+      "silverblue_off_contact_sheet": "5315027ee3f9787e2a4294e9fa4b78ebf7b16644c881af31e265605116fccc1a",
+      "silverblue_on_contact_sheet": "a5b0e83eb6206a6cdd42c0430ed88126c3193a9416d4b9b850cf707dbe525c48",
+      "colors_contact_sheet": "efa4b5d850b95c27185cc0865c3bcde024fd5eb7bb671d90caa491dcaad05a32",
+      "edge_contact_sheet": "874b3cf4db08d1522186c9f068c7bcc03d710d5e9277911f76a7d4e095840ed0",
+      "material_contact_sheet": "82b518a73b10aa881ec39b64caf2f99a5f85a4cb78df802c6f2b61e9a6fc9aac",
+      "camera_macro": "4048027b2c802efea102a147c842af5c496e3f0904ea95d430726dffeb5437af",
+      "pen_macro": "a757eed3830f32d9633038a56bd3932c37927b4384c9d358acbc4d1179c8475b",
+      "pen_inspection": "98ef1760f6fbe127f7f23d2e4cee6f8869e3e2c4770e18078981a78170c3db5a",
+      "comparison_contact_sheet": "8df0371cc1320a2cfa2fac0e0ece72df30d5f67e451d32baf3fd58849e04a209"
+    },
+    "regression": "PASS: all fourteen previously accepted R009C GLB SHA-256 values reproduced after R010C shared Ultra profile parameterization."
+  },
+  "limitations": [
+    "Nominal phone and S Pen dimensions manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from photography. No factory CAD or calibration data.",
+    "International Sub6 layout without mmWave window; no logo, official wallpaper, internal electronic components, optical transmission, certified tolerances, animation or game LOD.",
+    "Pen channel is blind visual geometry, not functional retention hardware; pen nib and button geometry approximate. USB contacts simplified; antenna and button seams visual skins.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R009C/R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ]
+}

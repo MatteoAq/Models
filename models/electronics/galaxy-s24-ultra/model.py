@@ -41,17 +41,21 @@ COLORS={
  'titanium-orange':((196,139,112),(99,89,80),(238,165,117),(90,72,61),'sandstone-orange'),
 }
 
-def pocket_shapes():
-    return family.pocket_shapes(PROFILE)+[(translate(family.rr(*PEN_SIZE,1.77),xoff=PEN_X),PEN_DEPTH)]
+PROFILE.pen_x=PEN_X; PROFILE.pen_depth=PEN_DEPTH; PROFILE.pen_length=104.6
+PROFILE.small=SMALL; PROFILE.laser=LASER; PROFILE.mic=MIC
+
+def pocket_shapes(profile=PROFILE):
+    return family.pocket_shapes(profile)+[(translate(family.rr(*PEN_SIZE,1.77),xoff=profile.pen_x),profile.pen_depth)]
 
 
-def enclosure():
+def enclosure(profile=PROFILE):
     """Solid outer frame with true pen channel, bottom ports and top holes."""
-    m=base.loft(W,H,PROFILE.corner,FRAME,pocket_shapes());t=m.triangles
-    mask=np.all(np.isclose(t[:,:,1],H/2,atol=1e-8),axis=1)&np.all(np.abs(t[:,:,2])<=2.95+1e-8,axis=1)
+    W,H,D=profile.dimensions; flat=profile.frame[5][0]
+    m=base.loft(W,H,profile.corner,profile.frame,pocket_shapes(profile));t=m.triangles
+    mask=np.all(np.isclose(t[:,:,1],H/2,atol=1e-8),axis=1)&np.all(np.abs(t[:,:,2])<=flat+1e-8,axis=1)
     assert mask.sum()==2
     panel=Polygon(t[mask][0][:,[0,2]]*[-1,1]).union(Polygon(t[mask][1][:,[0,2]]*[-1,1]))
-    holes=[Point(-x,0).buffer(.56,quad_segs=20) for x in PROFILE.top_holes]
+    holes=[Point(-x,0).buffer(.56,quad_segs=20) for x in profile.top_holes]
     assert all(panel.contains(p) for p in holes)
     panel=Polygon(panel.exterior.coords,[p.exterior.coords for p in holes]);faces=list(t[~mask])
     def xyz(q,d=0):return [-q[0],H/2-d,q[1]]
@@ -64,10 +68,14 @@ def enclosure():
     return base.mesh(faces)
 
 
-def build(color='titanium-gray',screen='off'):
-    if color not in COLORS or screen not in ('off','on'):raise ValueError('invalid color or display state')
-    back,metal,_,pen,preset=COLORS[color]
-    s=family.build(preset,screen,profile=PROFILE)
+def build(color='titanium-gray',screen='off',*,profile=PROFILE,colors=COLORS):
+    W,H,D=profile.dimensions; Z=D/2; PEN_X=profile.pen_x
+    LENSES,FLASH=profile.lenses,profile.flash
+    SMALL,LASER,MIC=profile.small,profile.laser,profile.mic
+    pen_extension=profile.pen_length-104.6
+    if color not in colors or screen not in ('off','on'):raise ValueError('invalid color or display state')
+    back,metal,_,pen,preset=colors[color]
+    s=family.build(preset,screen,profile=profile)
     # Reuse tested front/connector primitives but not the S24 cameras or enclosure.
     mats={}
     def mat(rgb,metallic=0.,rough=.35):
@@ -91,7 +99,7 @@ def build(color='titanium-gray',screen='off'):
     for n,m in s.geometry.items():
         if n.startswith('Antenna separator'):m.visual=TextureVisuals(material=mat(tuple(round(v*.76) for v in metal),0,.46))
         elif n in ('Side key','Volume rocker','SIM tray'):m.visual=TextureVisuals(material=mat(metal,.82,.33))
-    put('Titanium enclosure',enclosure(),mat(metal,.82,.34))
+    put('Titanium enclosure',enclosure(profile),mat(metal,.82,.34))
     # Separate large cameras: outer barrel, polished lip, deep optical assembly.
     polished=tuple(min(255,round(.78*v+.22*255)) for v in metal)
     dark=mat((4,6,9),0,.50);black=mat((7,10,14),.12,.20)
@@ -132,10 +140,10 @@ def build(color='titanium-gray',screen='off'):
     axis=(-math.pi/2,[1,0,0]);loc=(PEN_X,-H/2,0)
     plate('S Pen click cap',5.8,4.35,1.66,0,1.35,.13,mat(metal,.68,.30),loc,axis)
     plate('S Pen collar',5.46,4.07,1.57,1.35,3.8,.14,mat(pen,0,.43),loc,axis)
-    plate('S Pen shaft',5.40,4.02,1.55,3.8,100.9,.45,mat(pen,0,.43),loc,axis)
-    plate('S Pen side key',2.0,10.8,.88,-.08,.14,.08,mat(pen,0,.32),(PEN_X,-H/2+74.,-2.01),(math.pi,[1,0,0]))
+    plate('S Pen shaft',5.40,4.02,1.55,3.8,100.9+pen_extension,.45,mat(pen,0,.43),loc,axis)
+    plate('S Pen side key',2.0,10.8,.88,-.08,.14,.08,mat(pen,0,.32),(PEN_X,-H/2+74.+pen_extension,-2.01),(math.pi,[1,0,0]))
     # Tapered nib, oriented toward the internal end of the channel.
-    ring('S Pen tapered nib',[(0,0),(1.47,0),(1.30,1.05),(.48,2.85),(.23,3.70),(0,3.70)],mat((38,39,42),0,.43),(PEN_X,-H/2+100.9,0),axis,64)
+    ring('S Pen tapered nib',[(0,0),(1.47,0),(1.30,1.05),(.48,2.85),(.23,3.70),(0,3.70)],mat((38,39,42),0,.43),(PEN_X,-H/2+100.9+pen_extension,0),axis,64)
     return s
 
 
@@ -149,8 +157,8 @@ def coating_texture():
     return Image.fromarray(np.uint8(np.clip(c,0,255)))
 
 
-def glb_scene(s):
-    out=family.glb_scene(s,profile=PROFILE)
+def glb_scene(s,*,profile=PROFILE):
+    out=family.glb_scene(s,profile=profile)
     im=coating_texture();material=PBRMaterial(name='Procedural optical coating',baseColorTexture=im,baseColorFactor=[1.]*4,metallicFactor=.60,roughnessFactor=.11)
     for name,m in out.geometry.items():
         if name.startswith('Camera ') and (name.endswith('convex pupil') or name.endswith('periscope optical surface')):
@@ -159,7 +167,8 @@ def glb_scene(s):
     return out
 
 
-def validate(s):
+def validate(s,*,profile=PROFILE):
+    W,H,D=profile.dimensions
     for n,m in s.geometry.items():
         assert np.isfinite(m.vertices).all() and (m.area_faces>1e-14).all(),n
         assert m.is_watertight and m.is_winding_consistent and m.volume>0,n

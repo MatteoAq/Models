@@ -1,7 +1,7 @@
 {
   "id": "R009C",
   "parent_catalog_id": "R009",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Samsung Galaxy S24 Ultra – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -181,12 +181,13 @@
   "metrics": {
     "parts": 105,
     "triangles": 94696,
-    "generator_bytes": 11666,
+    "generator_bytes": 12268,
     "test_bytes": 6072,
     "preview_bytes": 4127,
     "shared_family_bytes": 13946,
     "glb_titanium_gray_off_bytes": 3107560,
-    "glb_titanium_gray_on_bytes": 3216192
+    "glb_titanium_gray_on_bytes": 3216192,
+    "shared_ultra_incremental_bytes": 602
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
@@ -248,7 +249,8 @@
       "camera_macro": "ccf44df71e6c5a6046377d98402c6929533895068c64ac76ab69efb5d3a9b819",
       "pen_macro": "5a0542c22081f74ca45e67d9a2d8c39323f94780926013ef1fb8a7235b64a24a",
       "pen_inspection": "49665403d8daad2b665d8bca442e4a56d538967c0905182a9bfdd7198d7c604e"
-    }
+    },
+    "regression": "PASS: all fourteen previously accepted R009C GLB SHA-256 values reproduced after R010C shared Ultra profile parameterization."
   },
   "limitations": [
     "Nominal phone and S Pen dimensions manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from photography. No factory CAD or calibration data.",
