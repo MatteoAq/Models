@@ -1,6 +1,6 @@
 {
   "id": "R005",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "iPhone 15 Pro – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -96,7 +96,7 @@
   "metrics": {
     "parts": 101,
     "triangles": 76856,
-    "generator_bytes": 11912,
+    "generator_bytes": 13663,
     "test_bytes": 3389,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
@@ -134,7 +134,12 @@
       "black_off": "3d44157d305e02a400e0fb557a63134a57104144519340dedca0d1e3274ecd48",
       "black_on": "55116e351b467621161373d539df1ecbb621f81f0f820d483effe933724e9ca0"
     },
-    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes."
+    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes.",
+    "r007_family_refactor": {
+      "previous_generator_git_blob": "cd6ff0a998f570af533d5130e6adb9cc79365360",
+      "current_generator_git_blob": "5806e7339eec583c08a891be9d83100e9a35eb33",
+      "result": "All eight exported GLBs regenerated and SHA-256 matched the 1.0.0 variant hashes; output geometry and materials unchanged."
+    }
   },
   "limitations": [
     "Nominal dimensions and major camera features measured; local contour, port positions, LiDAR geometry, antenna locations, colors and texture approximate.",
