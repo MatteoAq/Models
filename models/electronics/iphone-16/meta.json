@@ -1,0 +1,159 @@
+{
+  "id": "R006A",
+  "parent_catalog_id": "R006",
+  "version": "1.0.0",
+  "name": "iPhone 16 – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_primitives": {
+      "path": "../iphone-15/model.py",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "symbols": [
+        "outline",
+        "loft",
+        "mesh",
+        "revolved",
+        "wallpaper"
+      ]
+    },
+    "shared_helpers": {
+      "path": "../iphone-13/model.py",
+      "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "symbols": [
+        "extrude",
+        "apertured_glass",
+        "edge_band",
+        "acoustic_grille"
+      ]
+    },
+    "references": [
+      "https://support.apple.com/en-us/121029",
+      "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16.pdf",
+      "https://www.tomsguide.com/phones/iphones/apple-iphone-16-review",
+      "https://www.tech-explorer.net/post/iphone-16-five-week-review",
+      "https://commons.wikimedia.org/wiki/Category:IPhone_16",
+      "https://xenospectrum.com/a-detailed-guide-to-the-iphone-16s-new-camera-controls-feature/"
+    ],
+    "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper."
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "body_mm": {
+    "width": 71.63,
+    "height": 147.64,
+    "depth": 7.81
+  },
+  "active_display_mm": [
+    65.08,
+    141.09
+  ],
+  "camera_mm": {
+    "plateau_height": 1.85,
+    "plateau_width": 25.07,
+    "plateau_length": 42.47,
+    "rim_diameter": 16.0,
+    "rim_protrusion": 3.48,
+    "lens_centres_from_top_left": [
+      [
+        13.62,
+        13.62
+      ],
+      [
+        13.62,
+        31.34
+      ]
+    ],
+    "flash_center_from_top_left": [
+      30.01,
+      22.48
+    ],
+    "flash_diameter": 6.28
+  },
+  "camera_control_mm": {
+    "centre_from_top": 96.23,
+    "width": 3.03,
+    "length": 17.1,
+    "pocket_depth": 0.18,
+    "chamfer_width_approximate": 0.55
+  },
+  "parameters": {
+    "color": [
+      "ultramarine",
+      "teal",
+      "pink",
+      "white",
+      "black"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "ultramarine",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 96,
+    "triangles": 68352,
+    "generator_bytes": 13898,
+    "test_bytes": 4512,
+    "shared_primitives_bytes": 14578,
+    "shared_helpers_bytes": 18396,
+    "glb_ultramarine_off_bytes": 2263300,
+    "glb_ultramarine_on_bytes": 2353420
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color ultramarine --screen off --out exports/iphone16.glb",
+    "test": "python test_model.py",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone16.glb --out renders/r006a"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
+    "geometry": "PASS: 96 separate watertight, consistently wound positive-volume parts; finite vertices, nondegenerate faces, body extents, camera centers/diameter/height, real bottom recesses, measured blind side-pocket floor area/depth, camera control parts below flush, disjoint front surface interiors and perforated grilles",
+    "export": "PASS: all ten variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
+    "determinism": "PASS: byte-identical repeated exports of all ten combinations",
+    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views ultramarine on/off, rear and perspective of all five colors, top and bottom macro views and Camera Control close-up opened. Corrected camera rim contrast, inner optics and polished Camera Control chamfer; reopened final sheets. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+    "sha256": {
+      "ultramarine_off_glb": "835aa242b48eedad7381e7361ae5b02844046a85b14606b6d7a6f17ab8697261",
+      "ultramarine_on_glb": "cccab9dad1dc449dd7502e010843dc252499c904acb79d034d313f7d0d0c4718",
+      "ultramarine_off_contact_sheet": "087bc2520097a37fcc9311efcaa84fd8f7e8e3e7ebf8232c299ce5d2c59cf8b1",
+      "ultramarine_on_contact_sheet": "09ba51bd108071536b0d5e87fa75d46b1f2d39228139dc048d4e034c22e7d6dc",
+      "colors_contact_sheet": "9366100805670b988b869cb9e20a635dfd4d5f5ca6b94cb2fb1b4f57a01bf9af",
+      "edge_contact_sheet": "bd2513731988de27299aba1082fbc77ebee11328878da09ba224d00ff68cb31f",
+      "camera_control_macro": "1e19a6dff4287226c0a862708334c17980749a3be3f95ee7f7656496ae824a84"
+    },
+    "variant_sha256": {
+      "ultramarine_off": "835aa242b48eedad7381e7361ae5b02844046a85b14606b6d7a6f17ab8697261",
+      "ultramarine_on": "cccab9dad1dc449dd7502e010843dc252499c904acb79d034d313f7d0d0c4718",
+      "teal_off": "e83bbea9b002f404bb597c4ab1c4fd7a47b53b6cce1864ad428c88d963d734b5",
+      "teal_on": "832abd704bf260c9284747578b72e49bda1304d31220d9ce0797a762f5efa130",
+      "pink_off": "63da59dce2597db5c2d975d5850b53c11dbcabf601db1caf9969b3ba2247ecc7",
+      "pink_on": "c38cb89699692d72858f3a2af9e236b7992ca4347979e1fb311dd091a5ce20fb",
+      "white_off": "ff9d98a6824240fdc3ed5aaa92d8c9669e7877d000bbbdcb4e158d55fd5064c4",
+      "white_on": "fed4a5f479c297aabdd55061bf58ec131c72264098d4f9eee5b36b77fe30acdb",
+      "black_off": "fd6e0cdfdb17c3401108fd5f3296c088d5ec54be7c80c605d1ebe423e1a6abe2",
+      "black_on": "50055fb6ecd9b0a920801c20edce17b369979718686eb01ba3c5c71a69c2d0b0"
+    },
+    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes."
+  },
+  "limitations": [
+    "Nominal dimensions and major features measured; local contour, port positions, antenna locations, colors, chamfer width and optical finishes approximate.",
+    "International SIM-tray layout; SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Camera Control frame pocket is real, but not functioning hardware.",
+    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R001 and R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ]
+}
