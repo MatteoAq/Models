@@ -1,0 +1,146 @@
+{
+  "id": "R005",
+  "version": "1.0.0",
+  "name": "iPhone 15 Pro – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_primitives": {
+      "path": "../iphone-15/model.py",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "symbols": [
+        "outline",
+        "loft",
+        "revolved",
+        "wallpaper"
+      ]
+    },
+    "shared_helpers": {
+      "path": "../iphone-13/model.py",
+      "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "symbols": [
+        "extrude",
+        "apertured_glass",
+        "edge_band",
+        "acoustic_grille"
+      ]
+    },
+    "references": [
+      "https://support.apple.com/en-us/111829",
+      "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-15-pro.pdf",
+      "https://support.apple.com/en-euro/guide/iphone/iph367ee8374/ios",
+      "https://www.techradar.com/phones/iphone/iphone-15-pro-review",
+      "https://www.techadvisor.com/article/2114718/apple-iphone-15-pro-review.html",
+      "https://www.ldlc.com/en/product/PB00570912.html"
+    ],
+    "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper."
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "body_mm": {
+    "width": 70.6,
+    "height": 146.61,
+    "depth": 8.25
+  },
+  "active_display_mm": [
+    65.08,
+    141.09
+  ],
+  "camera_mm": {
+    "plateau_height": 2.05,
+    "rim_diameter": 16.2,
+    "rim_protrusion": 3.78,
+    "lens_centres_from_top_left": [
+      [
+        14.17,
+        14.17
+      ],
+      [
+        14.17,
+        33.41
+      ],
+      [
+        32.16,
+        23.79
+      ]
+    ],
+    "flash_diameter": 6.92,
+    "microphone_diameter": 0.75,
+    "lidar_diameter_approximate": 6.4
+  },
+  "parameters": {
+    "color": [
+      "natural",
+      "blue",
+      "white",
+      "black"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "natural",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 101,
+    "triangles": 76856,
+    "generator_bytes": 11912,
+    "test_bytes": 3389,
+    "shared_primitives_bytes": 14578,
+    "shared_helpers_bytes": 18396,
+    "glb_natural_off_bytes": 2512588,
+    "glb_natural_on_bytes": 2602676
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color natural --screen off --out exports/iphone15pro.glb",
+    "test": "python test_model.py",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone15pro.glb --out renders/r005"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+    "geometry": "PASS: 101 separately watertight, consistently wound positive-volume parts; finite vertices, nondegenerate faces, body extents, measured camera centres, diameter and height, actual USB-C recess, eight acoustic pockets, disjoint front surface interiors and perforated grilles",
+    "export": "PASS: all eight variants, PBR materials, frame texture and display UV, normals, round-trip extents and triangles, topology after welding split normal seams",
+    "determinism": "PASS: byte-identical repeated exports of all eight combinations",
+    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views natural on/off, rear and perspective of all four colors, top and bottom macro views opened. Corrected camera plateau transition, optical cones, convex pupils and ring joins; reopened final sheets. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+    "sha256": {
+      "natural_off_glb": "c98dce6eb4aab0c89c48d1801ad25b11d417d192df152c03e75c98c6df01da25",
+      "natural_on_glb": "5a861279129116485829ec00284433aa11aadf257621b2f29df436249b0857c0",
+      "natural_off_contact_sheet": "e02bc4411d1b227ed43994da17e589ee022ebac848f5b58650fe2c1ec7ca9cb4",
+      "natural_on_contact_sheet": "b9d0b965d1a64ade903f8a1ea190c3fb31206c419786d7680d4a147026e2c4de",
+      "colors_contact_sheet": "e6c09a07bf2c42fba52dd190e6ee1c6729444dd2c6eb22bebc1fad0949d6a690",
+      "edge_contact_sheet": "c7930b646d247f0a1e83490367781d957e51fbbd9b604ce8bab4f092510ca07b"
+    },
+    "variant_sha256": {
+      "natural_off": "c98dce6eb4aab0c89c48d1801ad25b11d417d192df152c03e75c98c6df01da25",
+      "natural_on": "5a861279129116485829ec00284433aa11aadf257621b2f29df436249b0857c0",
+      "blue_off": "f2c1dffd721414a7a3f2bb70a0bb7d37ed20ab08fb3b2ad4938660d7ad89189d",
+      "blue_on": "c9f8f003535fb8933e159c8544ca5f4bade34a6ab8cdf09f16bfe2dc483103d2",
+      "white_off": "ff0f94a67aa45a94cdd5e3b46fc201e09f9c805c985ff26f1755ea915e9d7424",
+      "white_on": "327809ddac6d8aa8f2c1eaa05d56af2ca3d92d429926537b078cb6c8a5e20a1f",
+      "black_off": "3d44157d305e02a400e0fb557a63134a57104144519340dedca0d1e3274ecd48",
+      "black_on": "55116e351b467621161373d539df1ecbb621f81f0f820d483effe933724e9ca0"
+    },
+    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes."
+  },
+  "limitations": [
+    "Nominal dimensions and major camera features measured; local contour, port positions, LiDAR geometry, antenna locations, colors and texture approximate.",
+    "International SIM-tray layout; SIM seam, eject mark, microphone and button seams visual, not fully machined mechanisms.",
+    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R001 and R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ]
+}
