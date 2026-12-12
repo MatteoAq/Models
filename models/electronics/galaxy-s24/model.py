@@ -52,22 +52,31 @@ PORT_SIZE=(9.0,2.7)
 SPEAKER_SIZE=(10.5,1.20)
 SIM_SIZE=(16.0,2.8)
 
+# Explicit family profiles; default preserves R009A byte-level geometry.
+PROFILE=SimpleNamespace(dimensions=(W,H,D),display=(DW,DH,6.65),glass=(GW,GH),
+    corner=CORNER,frame=FRAME,lenses=LENSES,flash=FLASH,selfie_y=SELFIE_Y,
+    receiver_y=RECEIVER_Y,speaker_x=SPEAKER_X,sim_x=SIM_X,mic_x=MIC_X,top_holes=TOP_HOLES,
+    controls=(('Volume rocker',36.,20.),('Side key',61.,11.)),
+    antennas=((1,0,61),(-1,0,61),(1,0,-60),(-1,0,-60),(0,1,9.5),(0,-1,-26),(0,-1,26.0)))
+
 
 def rr(w,h,r=None,n=20):
     return Polygon(base.outline(w,h,min(w,h)/2-.005 if r is None else r,n))
 
 
-def pocket_shapes():
+def pocket_shapes(profile=PROFILE):
+    SPEAKER_X,SIM_X,MIC_X=profile.speaker_x,profile.sim_x,profile.mic_x
     return [(rr(*PORT_SIZE,1.30),2.1),
             (translate(rr(*SPEAKER_SIZE,.595),xoff=SPEAKER_X),1.25),
             (Point(MIC_X,0).buffer(.63,quad_segs=20),.85),
             (translate(rr(*SIM_SIZE,1.36),xoff=SIM_X),.44)]
 
 
-def enclosure():
+def enclosure(profile=PROFILE):
     """Four real bottom pockets plus two top blind pockets, in one solid mesh."""
-    m=base.loft(W,H,CORNER,FRAME,pocket_shapes());t=m.triangles
-    flat=2.95
+    W,H,D=profile.dimensions;TOP_HOLES=profile.top_holes
+    m=base.loft(W,H,profile.corner,profile.frame,pocket_shapes(profile));t=m.triangles
+    flat=profile.frame[5][0]
     mask=np.all(np.isclose(t[:,:,1],H/2,atol=1e-8),axis=1)&np.all(np.abs(t[:,:,2])<=flat+1e-8,axis=1)
     assert mask.sum()==2
     # (-x,z) parameterization gives outward +Y on the top wall.
@@ -103,7 +112,11 @@ def wallpaper(color):
     return Image.fromarray(np.uint8(np.clip(c,0,255)))
 
 
-def build(color='cobalt-violet',screen='off'):
+def build(color='cobalt-violet',screen='off',*,profile=PROFILE):
+    W,H,D=profile.dimensions;Z=D/2;DW,DH,display_radius=profile.display;GW,GH=profile.glass
+    CORNER,FRAME=profile.corner,profile.frame;LENSES,FLASH=profile.lenses,profile.flash
+    SELFIE_Y,RECEIVER_Y=profile.selfie_y,profile.receiver_y
+    SPEAKER_X,SIM_X,MIC_X,TOP_HOLES=profile.speaker_x,profile.sim_x,profile.mic_x,profile.top_holes
     if color not in COLORS or screen not in ('off','on'):raise ValueError('invalid color or display state')
     back,metal,_=COLORS[color];s=trimesh.Scene();materials={}
     def mat(rgb,metallic=0.,rough=.35):
@@ -121,10 +134,10 @@ def build(color='cobalt-violet',screen='off'):
         put(name,base.loft(w,h,r,[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]),material,loc,rot)
     def ring(name,p,material,loc,rot=None,n=96):put(name,base.revolved(list(p),n),material,loc,rot)
     dark=mat((10,12,16),0,.60);glass=mat((10,13,17),.03,.17)
-    put('Aluminium enclosure',enclosure(),mat(metal,.74,.31))
+    put('Aluminium enclosure',enclosure(profile),mat(metal,.74,.31))
     plate('Rear matte glass',GW,GH,CORNER-.70,Z-.16,Z,.045,mat(back,0,.43))
     # Coplanar glass and OLED regions, with separate round camera aperture and earpiece.
-    display=rr(DW,DH,6.65);selfie=Point(0,SELFIE_Y).buffer(1.70,quad_segs=28)
+    display=rr(DW,DH,display_radius);selfie=Point(0,SELFIE_Y).buffer(1.70,quad_segs=28)
     slit=translate(rr(13.2,.30,.145),yoff=RECEIVER_Y)
     put('Front black glass',helper.apertured_glass(GW,GH,CORNER-.70,-Z,-Z+.16,[display,slit]),glass)
     put('OLED active area',helper.extrude(display.difference(selfie),-Z,-Z+.16),glass)
@@ -155,13 +168,13 @@ def build(color='cobalt-violet',screen='off'):
     ring('Flash inner emitter',[(0,0),(.77,0),(.74,.008),(0,.008)],mat((226,209,148),0,.40),(fx,fy,Z+.09),n=48)
     # One volume rocker and one side key, on front-right = rear-left.
     side=(-math.pi/2,[0,1,0])
-    for name,y,length in (('Volume rocker',36.0,20.0),('Side key',61.0,11.0)):
+    for name,y,length in profile.controls:
         loc=(-W/2,H/2-y,0)
         plate(name+' seam',2.30,length+.18,.78,-.02,.024,.016,dark,loc,side)
         plate(name,2.13,length,.73,.021,.38,.085,mat(metal,.77,.30),loc,side)
-    profile=SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME)
-    for i,(nx,ny,c) in enumerate(((1,0,61),(-1,0,61),(1,0,-60),(-1,0,-60),(0,1,9.5),(0,-1,-26),(0,-1,26.0)),1):
-        put('Antenna separator '+str(i),helper.edge_band(profile,nx,ny,c,.80),mat(tuple(round(v*.77) for v in metal),0,.46))
+    frame_profile=SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME)
+    for i,(nx,ny,c) in enumerate(profile.antennas,1):
+        put('Antenna separator '+str(i),helper.edge_band(frame_profile,nx,ny,c,.80),mat(tuple(round(v*.77) for v in metal),0,.46))
     bottom=(math.pi/2,[1,0,0]);top=(-math.pi/2,[1,0,0])
     # USB-C receptacle: metal sleeve, insulating tongue, recessed backing and contacts.
     plate('USB dark recess floor',8.7,2.4,1.17,-.015,.035,.016,dark,(0,-H/2+2.10,0),bottom)
@@ -190,14 +203,15 @@ def build(color='cobalt-violet',screen='off'):
     return s
 
 
-def glb_scene(s):return base.glb_scene(s,display_m=(DW/1000,DH/1000))
+def glb_scene(s,*,profile=PROFILE):return base.glb_scene(s,display_m=tuple(v/1000 for v in profile.display[:2]))
 
 
-def validate(s):
+def validate(s,*,profile=PROFILE):
+    W,H,D=profile.dimensions
     for n,m in s.geometry.items():
         assert np.isfinite(m.vertices).all() and (m.area_faces>1e-14).all(),n
         assert m.is_watertight and m.is_winding_consistent and m.volume>0,n
-    f=s.geometry['Aluminium enclosure'];assert np.allclose(f.extents,[W/1000,7.32/1000,H/1000],atol=1e-8)
+    f=s.geometry['Aluminium enclosure'];assert np.allclose(f.extents,[W/1000,(D-.28)/1000,H/1000],atol=1e-8)
     assert len(f.split(only_watertight=False))==1
     assert np.isclose(s.geometry['Front black glass'].bounds[1,1]-s.geometry['Rear matte glass'].bounds[0,1],D/1000)
 

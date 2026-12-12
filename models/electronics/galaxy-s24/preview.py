@@ -28,25 +28,27 @@ class Preview:
         f=vtk.vtkWindowToImageFilter();f.SetInput(self.w);f.Update();wr=vtk.vtkPNGWriter();wr.SetInputConnection(f.GetOutputPort());wr.SetFileName(str(path));wr.Write();return Image.open(path).convert('RGB')
     def close(self):self.w.Finalize()
 
-def render(path,out,mode='views'):
+def render(path,out,mode='views',*,dimensions=(70.6,147.,7.6)):
+    width,height,_=dimensions; sx,sy=width/70.6,height/147.
+    def target(t):return (t[0]*sx,t[1]*sy,t[2])
     out.mkdir(parents=True,exist_ok=True)
     if mode=='views':
         p=Preview(path);sheet=Image.new('RGB',(1800,2490),'#e8edf1');d=ImageDraw.Draw(sheet)
         views=[('rear',(0,0,1),(0,0,0),.084,True),('front',(0,0,-1),(0,0,0),.084,True),('rear perspective',(-.48,.14,1),(0,0,0),.086,False),('button side',(-1,0,0),(0,0,0),.084,True),('plain side',(1,0,0),(0,0,0),.084,True),('front perspective',(.40,.16,-1),(0,0,0),.086,False),('three lenses',(-.20,.12,1),(-.019,.044,.004),.030,False),('rocker and side key',(-1,.11,.14),(-.035,.023,0),.036,False),('selfie camera',(0,.09,-1),(0,.063,-.004),.023,False)]
         for i,(name,v,t,sc,o) in enumerate(views):
-            x,y=i%3*600,i//3*830;d.text((x+15,y+9),name.upper(),fill='#263340');sheet.paste(p.shot(out/(name.replace(' ','-')+'.png'),v,t,sc,o),(x,y+30))
+            x,y=i%3*600,i//3*830;d.text((x+15,y+9),name.upper(),fill='#263340');sheet.paste(p.shot(out/(name.replace(' ','-')+'.png'),v,target(t),sc*sy,o),(x,y+30))
         sheet.save(out/'pbr-inspection.png');p.close()
     elif mode=='edges':
         p=Preview(path,(1200,400));sheet=Image.new('RGB',(1200,860),'#e8edf1');d=ImageDraw.Draw(sheet)
         for j,(n,v) in enumerate((('top',(0,1,0)),('bottom',(0,-1,0)))):
-            d.text((15,j*430+9),n.upper()+' / GLB',fill='#263340');sheet.paste(p.shot(out/(n+'-edge.png'),v,(0,v[1]*.0735,0),.015),(0,j*430+30))
+            d.text((15,j*430+9),n.upper()+' / GLB',fill='#263340');sheet.paste(p.shot(out/(n+'-edge.png'),v,(0,v[1]*height/2000,0),.015*sx),(0,j*430+30))
         sheet.save(out/'edges.png');p.close()
     elif mode=='materials':
         p=Preview(path);sheet=Image.new('RGB',(1800,1660),'#e8edf1');d=ImageDraw.Draw(sheet)
         for j,mode in enumerate(('broad','softbox')):
             p.set_light(j==1)
             for i,(n,v,t,sc) in enumerate((('rear',(-.55,.14,1),(0,0,0),.086),('metal edge',(-1,.08,.28),(-.028,.012,0),.045),('lenses',(-.36,.13,1),(-.020,.045,.004),.030))):
-                x,y=i*600,j*830;d.text((x+15,y+9),(mode+' / '+n).upper(),fill='#263340');sheet.paste(p.shot(out/(mode+'-'+n.replace(' ','-')+'.png'),v,t,sc,False),(x,y+30))
+                x,y=i*600,j*830;d.text((x+15,y+9),(mode+' / '+n).upper(),fill='#263340');sheet.paste(p.shot(out/(mode+'-'+n.replace(' ','-')+'.png'),v,target(t),sc*sy,False),(x,y+30))
         sheet.save(out/'material-inspection.png');p.close()
 
     elif mode=='palette':
@@ -57,10 +59,10 @@ def render(path,out,mode='views'):
             d.text((x+15,y+12),c.replace('-',' ').title(),font=font,fill='#263340')
             p=Preview(path/(c+'-on.glb'),(240,500))
             for j,(n,v) in enumerate((('rear',(-.24,.10,1)),('front',(.16,.04,-1)))):
-                sheet.paste(p.shot(out/f'{c}-{n}.png',v,(0,0,0),.090),(x+j*240,y+45))
+                sheet.paste(p.shot(out/f'{c}-{n}.png',v,(0,0,0),.090*sy),(x+j*240,y+45))
             p.close()
         sheet.save(out/'colors.png')
     else:raise ValueError('unknown preview mode')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('glb',type=Path);p.add_argument('--out',type=Path,default=Path('renders/s24'));p.add_argument('--mode',choices=('views','edges','materials','palette'),default='views');a=p.parse_args();render(a.glb,a.out,a.mode)
+    p=argparse.ArgumentParser();p.add_argument('glb',type=Path);p.add_argument('--out',type=Path,default=Path('renders/s24'));p.add_argument('--mode',choices=('views','edges','materials','palette'),default='views');p.add_argument('--size-mm',type=float,nargs=3,default=(70.6,147.,7.6));a=p.parse_args();render(a.glb,a.out,a.mode,dimensions=tuple(a.size_mm))

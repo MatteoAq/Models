@@ -1,7 +1,7 @@
 {
   "id": "R009A",
   "parent_catalog_id": "R009",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Samsung Galaxy S24 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -55,7 +55,7 @@
       "https://www.samsung.com/eg/smartphones/galaxy-s24/buy/",
       "https://www.walmart.com/ip/5390667482"
     ],
-    "note": "Independent procedural reconstruction. No copied CAD, brand logo, photographs or official wallpaper. Manufacturer specifies envelope; local dimensions estimated from public imagery. Manual page text was accessible, screenshot endpoint failed; port arrangement cross-checked against actual photographs."
+    "note": "Independent procedural reconstruction. No copied CAD, brand logo, photographs or official wallpaper. Manufacturer specifies envelope; local dimensions estimated from public imagery. Manual page text was accessible, screenshot endpoint failed; port arrangement cross-checked against actual photographs. The optional family profile and preview size parameter were added for R009B; default geometry and GLB unchanged."
   },
   "units": "m",
   "axis": "Z-up authoring; glTF Y-up, rear +Z",
@@ -149,9 +149,9 @@
   "metrics": {
     "parts": 90,
     "triangles": 76796,
-    "generator_bytes": 12892,
+    "generator_bytes": 13946,
     "test_bytes": 5003,
-    "preview_bytes": 5209,
+    "preview_bytes": 5479,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
     "glb_cobalt_violet_off_bytes": 2331628,
@@ -173,7 +173,7 @@
     "export": "PASS: all fourteen variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
     "determinism": "PASS: byte-identical repeated exports of all fourteen combinations",
     "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views cobalt-violet on/off, rear and front perspectives of all seven colors, top and bottom macro views, broad and softbox studio lighting. Reworked lens curvature, dark backing and rim finish after first inspection; improved palette sheet margins and reopened final sheets. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
-    "previous_models": "No previous source files modified; shared dependency blob hashes verified against main.",
+    "previous_models": "R009A default output verified against v1.0.0. Shared R001/R002 dependencies unchanged.",
     "variant_sha256": {
       "cobalt-violet_off": "aa25806d522a57c5d6f8f4b3464867d10df7fa69b234ad0306217ded6bd6c999",
       "cobalt-violet_on": "66c568427136bd5f2a6b17dfe8147af24c456bc9f485d6fd0217671950b4de0e",
@@ -214,7 +214,8 @@
       "colors_contact_sheet": "4459036aac768b525a003965454030b56675d115a3abd5b5827213bb4e1e778e",
       "edge_contact_sheet": "4e7eb78ffa1286845558170a9cfaf9060d62da76f72cefb4b8cda035991a7e0d",
       "material_contact_sheet": "d97a0c386996a8f92da45e88caa84e8b27655abed06d177c9e588aa447faa5d0"
-    }
+    },
+    "regression": "PASS: all 14 R009A GLB SHA-256 hashes match v1.0.0 after R009B family parameterization."
   },
   "limitations": [
     "Nominal body size manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from product photos. No factory CAD or calibration data.",
