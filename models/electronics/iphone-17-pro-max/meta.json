@@ -1,0 +1,206 @@
+{
+  "id": "R008C",
+  "parent_catalog_id": "R008",
+  "version": "1.0.0",
+  "name": "iPhone 17 Pro Max – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_profile": {
+      "path": "../iphone-16-pro/model.py",
+      "git_blob": "816b726d071ea79cc115b6d22d50e9533f4a26e2"
+    },
+    "shared_builder": {
+      "path": "../iphone-15-pro/model.py",
+      "git_blob": "5806e7339eec583c08a891be9d83100e9a35eb33"
+    },
+    "shared_primitives": {
+      "path": "../iphone-15/model.py",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
+    },
+    "shared_helpers": {
+      "path": "../iphone-13/model.py",
+      "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
+    },
+    "references": [
+      "https://support.apple.com/en-us/125091",
+      "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro-max.pdf",
+      "https://www.techradar.com/phones/iphone/apple-iphone-17-pro-max-review",
+      "https://www.techadvisor.com/article/2930279/apple-iphone-17-pro-max-review.html",
+      "https://www.ifixit.com/Device/iPhone_17_Pro_Max"
+    ],
+    "note": "Independent procedural reconstruction informed by public Apple drawing dated 2025-09-09 and product photography. No copied CAD, brand logo, photographs or official wallpaper. Plateau and insert perimeter and local contours approximated.",
+    "shared_unibody_builder": {
+      "path": "../iphone-17-pro/model.py",
+      "git_blob": "1cdd01ca4a840225457d12f8d2f9da1b066ba6b7"
+    }
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "body_mm": {
+    "width": 77.98,
+    "height": 163.43,
+    "depth": 8.75
+  },
+  "active_display_mm": [
+    72.86,
+    158.31
+  ],
+  "camera_mm": {
+    "plateau_height": 2.55,
+    "rim_diameter": 16.2,
+    "rim_protrusion": 4.43,
+    "lens_centres_from_top_left": [
+      [
+        14.37,
+        14.37
+      ],
+      [
+        14.37,
+        33.61
+      ],
+      [
+        32.36,
+        23.99
+      ]
+    ],
+    "flash_center_from_top_left": [
+      64.16,
+      13.82
+    ],
+    "flash_diameter": 6.8,
+    "lidar_center_from_top_left": [
+      64.16,
+      34.16
+    ],
+    "lidar_diameter": 6.65,
+    "microphone_center_from_top_left": [
+      64.16,
+      23.99
+    ],
+    "microphone_diameter": 1.15
+  },
+  "rear_insert_approximate_mm": {
+    "seat_width": 70.23,
+    "seat_height": 110.33,
+    "seat_depth": 0.48,
+    "top_from_top": 49.3,
+    "bottom_inset": 3.8
+  },
+  "camera_control_mm": {
+    "centre_from_top": 111.82,
+    "length": 17.1,
+    "pocket_depth": 0.18,
+    "chamfer_width": 0.63,
+    "width_approximate": 3.03,
+    "drawing_width": 3.13
+  },
+  "acoustic_ports": {
+    "count": 12,
+    "diameter_mm": 1.53,
+    "centres_from_front_left_mm": [
+      15.41,
+      17.65,
+      19.9,
+      22.16,
+      24.42,
+      26.67,
+      50.91,
+      53.16,
+      55.42,
+      57.67,
+      59.92,
+      62.17
+    ],
+    "note": "6+6; coordinate values interpreted from sheet 1."
+  },
+  "parameters": {
+    "color": [
+      "orange",
+      "silver",
+      "deep-blue"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "orange",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 110,
+    "triangles": 89592,
+    "profile_generator_bytes": 2464,
+    "shared_unibody_builder_bytes": 10387,
+    "shared_unibody_builder_incremental_bytes": 620,
+    "test_bytes": 5940,
+    "shared_profile_bytes": 7512,
+    "shared_builder_bytes": 13663,
+    "shared_primitives_bytes": 14578,
+    "shared_helpers_bytes": 18396,
+    "glb_orange_off_bytes": 2869764,
+    "glb_orange_on_bytes": 2965652
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color orange --screen off --out exports/iphone17promax.glb",
+    "test": "python test_model.py",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone17promax.glb --large --out renders/r008c",
+    "material_preview": "python ../iphone-17/material_preview.py exports/iphone17promax.glb --out renders/materials"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+    "geometry": "PASS: 110 separate watertight, consistently wound positive-volume parts; finite vertices and nondegenerate faces; integral single-component unibody with camera plateau and blind rear seat; insert section containment; body and camera positions, diameter and protrusion; sensor positions and diameters; Camera Control blind pocket and position; real USB-C and 12 acoustic recesses, measured 1.53 mm bore diameters and floor vertices, disjoint front surface interiors and measured active display dimensions; perforated grilles.",
+    "export": "PASS: all six variants; PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams.",
+    "determinism": "PASS: byte-identical repeated exports of all six combinations, rerun with additional sensor diameter assertions.",
+    "regression": "PASS: all six default iPhone 17 Pro GLBs matched previous release SHA-256 values after parameterization; common lens, flash, LiDAR, USB-C and button component extents matched Pro. Only shared R008B source and its documentation updated.",
+    "visual": "PASS for external visual proxy: opened actual VTK GLB renders in nine views orange off/on, three colors front/rear, full-size Pro and Max comparison at same orthographic scale, broad and softbox material preview, top/bottom and Camera Control macros. Initial camera crop too narrow for wide plateau; added full-width macro and inspected it. Minor optical edge aliasing and non-photoreal optics remain; offscreen renders succeeded despite X server warning.",
+    "variant_sha256": {
+      "orange_off": "bca83d8d28affc78501352225f80a75c5e41f9fc3f020d8a457fa8d58a78553e",
+      "orange_on": "982d15ae9501516535db25f696b608c22bfcaf5c9813e877971d9028de387b65",
+      "silver_off": "aa9142224cddfa23e73fbda205d3a945bbca303ddfb49be210f9b01205728521",
+      "silver_on": "b145e635c380638f6525ec04fb75e6b9fbf3de1a0e3f3dd05c51fae9c8e6f93a",
+      "deep-blue_off": "664559f613482f906bd214c9198f3f618d63cf1072fe6376e32b376a3f3cc1c0",
+      "deep-blue_on": "ae1ab1463744e7b53cf4eb29fad92384b0be45a4052f41f9046605c9644303f1"
+    },
+    "sha256": {
+      "orange_off_glb": "bca83d8d28affc78501352225f80a75c5e41f9fc3f020d8a457fa8d58a78553e",
+      "orange_on_glb": "982d15ae9501516535db25f696b608c22bfcaf5c9813e877971d9028de387b65",
+      "orange_off_contact_sheet": "bb44554832159692ff3c3d4a844f74f5e45e13a3415987c2595f76e460ce18f4",
+      "orange_on_contact_sheet": "7463410dcf0bdedcb252653d13b3cee8c3d9054727e7b0c5485bc43207376f9f",
+      "colors_contact_sheet": "c3155acc9d6e2a484cd3839091dfb9df010c20e692ef42f9b2ee09d9c56fe989",
+      "edge_contact_sheet": "b248e50657a9220ff8d0d94654bd74dcecfbb72a19c1744306c5fce25257a38c",
+      "camera_control_macro": "2bee8f308a70f8ba8dd146bc05454502397374ef9d13e044212f581f12cab367",
+      "camera_plateau_macro": "b9c91814ea115cd968d78405d4d2c22e80f41e905d3ee4435486c216e17e4135",
+      "material_contact_sheet": "44289b735bac00f8864e899c9d4631754f85039bf93e2fabc12f6cb162ed997c",
+      "pro_max_comparison": "a72080739c60ac7c46668ce044063af8b518c75d83053c0891591ad223d84c89"
+    }
+  },
+  "limitations": [
+    "Measured major envelope and camera geometry; local contours, plateau/insert perimeter, corner radii, antenna positions, screw placement, color/finish and optical materials approximate. Camera Control inherited 3.03 mm nominal recess width vs 3.13 mm in Max drawing (0.10 mm difference).",
+    "International SIM-tray layout. SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Top dielectric window and antenna bands are visual skins. Camera Control frame pocket and rear glass seat are real blind geometry but not functional hardware.",
+    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R008B/R007A/R005/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ],
+  "cover_glass_mm": [
+    75.58,
+    161.03
+  ],
+  "plateau_approximate_mm": [
+    75.03,
+    46.8
+  ]
+}

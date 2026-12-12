@@ -59,14 +59,17 @@ def optics(name,shape,material,mat):
     return shape,material
 
 
-def profile():
-    return {**pro.PROFILE,'dimensions':(W,H,D),'display':(DW,DH),'glass':(GW,GH),'corner':CORNER,
+def profile(overrides=None):
+    cfg={**pro.PROFILE,'dimensions':(W,H,D),'display':(DW,DH),'glass':(GW,GH),'corner':CORNER,
             'display_corner':10.01,'colors':COLORS,'ports':PORTS,'frame':FRAME,'frame_material_name':'Anodized aluminum',
             'frame_roughness':.30,'control_y':CONTROL_Y,'island_width':20.76,'island_from_top':7.99,
             'receiver_from_top':1.48,'wallpaper':wallpaper,'optical_finish':optics,'lens_scale':(RIM_PROTRUSION-PLATEAU_HEIGHT)/1.73,
             'controls':(('Power',-1,55.53,17.70,2.66),('Action',1,34.28,6.90,2.66),('Volume up',1,48.43,11.20,2.66),('Volume down',1,62.63,11.20,2.66)),
             'sim_from_top':114.19,'screws':(W/2-28.90,W/2-42.92),
-            'antennas':((1,0,H/2-16.2),(-1,0,H/2-16.2),(1,0,-H/2+16.2),(-1,0,-H/2+16.2),)}
+            'antennas':((1,0,H/2-16.2),(-1,0,H/2-16.2),(1,0,-H/2+16.2),(-1,0,-H/2+16.2),),
+            'plateau':PLATEAU,'insert':INSERT,'sensor_x':58.03,'mic_diameter':1.05,'port_radius':.78,'grille_radius':.71}
+    if overrides:cfg.update(overrides)
+    return cfg
 
 
 def ring_outline(spec,inset=0):
@@ -79,7 +82,8 @@ def integrated_shell(cfg):
     with outward-wound walls and caps. Plateau is part of same connected solid.
     No CSG dependencies or coplanar exterior overlays.
     """
-    holes=[(Polygon(base.outline(8.7,2.65,1.31,12)),2.1)]+[(Point(x,0).buffer(.78,quad_segs=12),.9) for x in PORTS]
+    W,H,D=cfg['dimensions'];Z=D/2;FRAME=cfg['frame'];CORNER=cfg['corner'];PORTS=cfg['ports'];PLATEAU=cfg['plateau'];INSERT=cfg['insert']
+    holes=[(Polygon(base.outline(8.7,2.65,1.31,12)),2.1)]+[(Point(x,0).buffer(cfg['port_radius'],quad_segs=12),.9) for x in PORTS]
     m=base.loft(W,H,CORNER,FRAME,holes)
     m=pro.cut_control(m,cfg)
     t=m.triangles;mask=np.all(np.isclose(t[:,:,2],Z,atol=1e-8),axis=1)
@@ -102,8 +106,9 @@ def integrated_shell(cfg):
     return base.mesh(faces)
 
 
-def build(color='orange',screen='off'):
-    cfg=profile();s=family.build(color,screen,cfg);back,metal=COLORS[color]
+def build(color='orange',screen='off',overrides=None):
+    cfg=profile(overrides);s=family.build(color,screen,cfg);back,metal=COLORS[color]
+    W,H,D=cfg['dimensions'];Z=D/2;FRAME=cfg['frame'];PORTS=cfg['ports'];INSERT=cfg['insert'];sensor_x=cfg['sensor_x']
     def mat(name,rgb,m=0.,r=.35):
         linear=[((c/255+.055)/1.055)**2.4 if c>10 else c/3294.6 for c in rgb]
         return PBRMaterial(name=name,baseColorFactor=[*linear,1],metallicFactor=m,roughnessFactor=r)
@@ -129,28 +134,29 @@ def build(color='orange',screen='off'):
                     s.add_geometry(m,node_name=new,geom_name=new)
     # Shift flash and rear sensors across the plateau, keeping each distinct from optics.
     for name in list(s.geometry):
-        if name.startswith('Flash '):s.geometry[name].apply_translation([(58.03-32.16)/1000,-.0005,(10.22-13.82)/1000])
-        if name.startswith('LiDAR '):s.geometry[name].apply_translation([(58.03-32.16)/1000,-.0005,(cfg['lidar_from_top']-34.16)/1000])
-        if name.startswith('Rear microphone '):s.geometry[name].apply_translation([(58.03-cfg['mic_x'])/1000,-.0005,(cfg['mic_y']-23.99)/1000])
+        if name.startswith('Flash '):s.geometry[name].apply_translation([(sensor_x-32.16)/1000,-.0005,(10.22-13.82)/1000])
+        if name.startswith('LiDAR '):s.geometry[name].apply_translation([(sensor_x-32.16)/1000,-.0005,(cfg['lidar_from_top']-34.16)/1000])
+        if name.startswith('Rear microphone '):s.geometry[name].apply_translation([(sensor_x-cfg['mic_x'])/1000,-.0005,(cfg['mic_y']-23.99)/1000])
     # Actual 6.65 mm sensor, 6.80 mm flash and 1.05 mm microphone outside diameters.
-    for prefix,factor,cx,cy in [('Flash ',6.80/6.92,58.03,13.82),('LiDAR ',6.65/6.40,58.03,34.16),('Rear microphone ',1.05/.75,58.03,23.99)]:
+    for prefix,factor,cx,cy in [('Flash ',6.80/6.92,sensor_x,13.82),('LiDAR ',6.65/6.40,sensor_x,34.16),('Rear microphone ',cfg['mic_diameter']/.75,sensor_x,23.99)]:
         for name,m in s.geometry.items():
             if name.startswith(prefix):
                 c=np.array([(cx-W/2)/1000,0,(H/2-cy)/1000]);m.vertices=(m.vertices-c)*[factor,1,factor]+c
     # Broad top dielectric window, following curved cross-section. The dark tone
     # is restrained rather than a black stripe on the bright finish.
     from types import SimpleNamespace
-    replace('Top RF window',helper.edge_band(SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME),0,1,0,39.6),mat('Top dielectric window',tuple(round(c*.83) for c in metal),0,.43))
+    replace('Top RF window',helper.edge_band(SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME),0,1,0,cfg.get('rf_width',39.6)),mat('Top dielectric window',tuple(round(c*.83) for c in metal),0,.43))
     # Bottom holes match the diameter called out for the 17 Pro; true perforated disks.
     for i,x in enumerate(PORTS,1):
-        replace('Acoustic grille '+str(i),helper.acoustic_grille(.71),mat('Acoustic mesh',(38,41,43),.35,.53),(x,-H/2+.24,0),(math.pi/2,[1,0,0]))
+        replace('Acoustic grille '+str(i),helper.acoustic_grille(cfg['grille_radius']),mat('Acoustic mesh',(38,41,43),.35,.53),(x,-H/2+.24,0),(math.pi/2,[1,0,0]))
     return s
 
 
-def glb_scene(s):return base.glb_scene(s,display_m=(DW/1000,DH/1000))
+def glb_scene(s,display=(DW,DH)):return base.glb_scene(s,display_m=tuple(v/1000 for v in display))
 
 
-def validate(s):
+def validate(s,dimensions=(W,H,D)):
+    W,H,D=dimensions
     for name,m in s.geometry.items():
         assert np.isfinite(m.vertices).all() and (m.area_faces>1e-14).all(),name
         assert m.is_watertight and m.is_winding_consistent and m.volume>0,name

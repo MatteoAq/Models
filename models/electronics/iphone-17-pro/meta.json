@@ -1,7 +1,7 @@
 {
   "id": "R008B",
   "parent_catalog_id": "R008",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "iPhone 17 Pro – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -123,7 +123,7 @@
   "metrics": {
     "parts": 106,
     "triangles": 86472,
-    "generator_bytes": 9767,
+    "generator_bytes": 10387,
     "test_bytes": 4199,
     "shared_profile_bytes": 7512,
     "shared_builder_bytes": 13663,
@@ -165,6 +165,11 @@
       "camera_control_macro": "8e9c399d271572a0e0d94d1f91dc7aa7aed81b5de16f1a51ef884bc27721dd88",
       "camera_plateau_macro": "28de763cfb9cb5220d9fd75c49789803e72942ca35cb7ed07c1d132b2fe4d8cd",
       "material_contact_sheet": "c01a42f136fe2d77b35b3e5f44ac931b2520803be52f375eeda4506af3c29caa"
+    },
+    "r008c_refactor": {
+      "previous_generator_git_blob": "b83722a83ddb806e345aca8eb4d86201ef020aad",
+      "current_generator_git_blob": "1cdd01ca4a840225457d12f8d2f9da1b066ba6b7",
+      "regression": "All six previous GLB SHA-256 hashes matched after introducing per-device profile overrides."
     }
   },
   "limitations": [
