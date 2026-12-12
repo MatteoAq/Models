@@ -1,7 +1,7 @@
 {
   "id": "R006A",
   "parent_catalog_id": "R006",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "iPhone 16 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
@@ -106,7 +106,7 @@
   "metrics": {
     "parts": 96,
     "triangles": 68352,
-    "generator_bytes": 13898,
+    "generator_bytes": 14837,
     "test_bytes": 4512,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
@@ -147,7 +147,12 @@
       "black_off": "fd6e0cdfdb17c3401108fd5f3296c088d5ec54be7c80c605d1ebe423e1a6abe2",
       "black_on": "50055fb6ecd9b0a920801c20edce17b369979718686eb01ba3c5c71a69c2d0b0"
     },
-    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes."
+    "previous_models": "No previous source files modified; shared primitives verified against existing Git blob hashes.",
+    "plus_profile_refactor": {
+      "previous_generator_git_blob": "137134b8dee74f862da8cadc059489356d1df94d",
+      "current_generator_git_blob": "eca90bef03b53663746ee0780098c5baae43676f",
+      "all_ten_variants": "SHA-256 identical to prior accepted exports; test rerun."
+    }
   },
   "limitations": [
     "Nominal dimensions and major features measured; local contour, port positions, antenna locations, colors, chamfer width and optical finishes approximate.",

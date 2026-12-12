@@ -46,11 +46,15 @@ CONTROL_Y=H/2-96.23
 CONTROL_WIDTH,CONTROL_LENGTH,CONTROL_DEPTH=3.03,17.1,.18
 
 
-def camera_control_frame():
+def camera_control_frame(profile=None):
     """Replace the left (rear-view) flat wall with a chamfered blind pocket.
     Local planar coordinates (rear-depth, height) have outward normal -X.
     This leaves the separately generated bottom pockets intact.
     """
+    W,H,D=(profile or {}).get("dimensions",(71.63,147.64,7.81))
+    CORNER=(profile or {}).get("corner",12.4)
+    PORTS=(profile or {}).get("ports",globals()["PORTS"])
+    CONTROL_Y=(profile or {}).get("control_y",globals()["CONTROL_Y"])
     port=Polygon(base.outline(8.7,2.65,1.31,12))
     holes=[(port,2.1)]+[(Point(x,0).buffer(.675,quad_segs=12),.9) for x in PORTS]
     m=base.loft(W,H,CORNER,FRAME,holes)
@@ -91,7 +95,17 @@ def control_bezel():
     return base.mesh(t)
 
 
-def build(color='ultramarine',screen='off'):
+def build(color='ultramarine',screen='off',profile=None):
+    profile=profile or {}
+    W,H,D=profile.get('dimensions',(71.63,147.64,7.81))
+    DW,DH=profile.get('display',(65.08,141.09))
+    GW,GH=profile.get('glass',(69.63,145.64))
+    CORNER=profile.get('corner',12.4)
+    PORTS=profile.get('ports',globals()['PORTS'])
+    LENSES=tuple((13.62-W/2,H/2-y) for y in (13.62,31.34))
+    ISLAND_Y=H/2-8.18; RECEIVER_Y=H/2-1.43
+    Z=D/2; PLATEAU=Z+1.85
+    CONTROL_Y=profile.get('control_y',globals()['CONTROL_Y'])
     if color not in COLORS or screen not in ('off','on'):raise ValueError('invalid color or display state')
     back,metal,mesa=COLORS[color];s=trimesh.Scene();materials={}
     def mat(rgb,metallic=0.,rough=.35):
@@ -108,18 +122,18 @@ def build(color='ultramarine',screen='off'):
         b=min(b,(z1-z0)*.49,r*.7)
         put(name,base.loft(w,h,r,[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]),material,loc,rot)
     def ring(name,p,material,loc,rot=None,n=96):put(name,base.revolved(list(p),n),material,loc,rot)
-    put('Aluminium enclosure',camera_control_frame(),mat(metal,.72,.34))
+    put('Aluminium enclosure',camera_control_frame(profile),mat(metal,.72,.34))
     # Glass and metal meet without coplanar exterior overlap.
     plate('Rear matte glass',GW,GH,CORNER-1,Z-.135,Z,.035,mat(back,0,.39))
     # Flush, non-overlapping front regions; no floating sensor overlay.
     glass=mat((10,13,17),.04,.17)
-    display=Polygon(base.outline(DW,DH,9.13));island=translate(Polygon(base.outline(20.69,6.07,3.025)),yoff=ISLAND_Y)
+    display=Polygon(base.outline(DW,DH,profile.get("display_corner",9.13)));island=translate(Polygon(base.outline(profile.get("island_width",20.69),6.07,3.025)),yoff=ISLAND_Y)
     slit=translate(Polygon(base.outline(14.20,.36,.175)),yoff=RECEIVER_Y)
     put('Front black glass',helper.apertured_glass(GW,GH,CORNER-1,-Z,-Z+.135,[display,slit]),glass)
     put('OLED active area',helper.extrude(display.difference(island),-Z,-Z+.135),glass)
     if screen=='on':
         im=base.wallpaper();m=s.geometry['OLED active area']
-        m.visual=TextureVisuals(uv=display_uv(m.vertices),material=PBRMaterial(name='Original illuminated display',baseColorTexture=im,emissiveTexture=im,emissiveFactor=[.65]*3,baseColorFactor=[1.]*4,metallicFactor=0,roughnessFactor=.22))
+        m.visual=TextureVisuals(uv=display_uv(m.vertices,(DW,DH)),material=PBRMaterial(name='Original illuminated display',baseColorTexture=im,emissiveTexture=im,emissiveFactor=[.65]*3,baseColorFactor=[1.]*4,metallicFactor=0,roughnessFactor=.22))
     put('Dynamic Island sensor mask',helper.extrude(island,-Z,-Z+.135),glass if screen=='off' else mat((2,3,5),0,.19))
     front=(math.pi,[1,0,0]);ring('Front camera optical glass',[(0,0),(1.05,0),(1.05,.006),(0,.006)],mat((12,19,29),.20,.13),(7.1,ISLAND_Y,-Z),front)
     ring('Front camera pupil',[(0,0),(.46,0),(.44,.008),(0,.009)],mat((26,42,66),.25,.085),(7.1,ISLAND_Y,-Z-.006),front)
@@ -164,7 +178,7 @@ def build(color='ultramarine',screen='off'):
     plate('SIM tray',2.32,19.39,1.14,.014,.028,.006,mat(metal,.77,.34),(W/2,yy,0),side)
     ring('SIM eject mark',[(0,0),(.36,0),(.36,.012),(0,.012)],mat((24,25,26),0,.7),(W/2+.03,yy-7.65,0),side,24)
     frame=SimpleNamespace(dimensions=(W,H,D),frame_profile=FRAME)
-    for i,(nx,ny,centre) in enumerate(((1,0,55.0),(-1,0,55.0),(1,0,-55.0),(-1,0,-55.0),(0,1,-20.3),(0,-1,22.0)),1):
+    for i,(nx,ny,centre) in enumerate(profile.get("antennas",((1,0,55.0),(-1,0,55.0),(1,0,-55.0),(-1,0,-55.0),(0,1,-20.3),(0,-1,22.0))),1):
         put('Antenna separator '+str(i),helper.edge_band(frame,nx,ny,centre,.72),mat(tuple(round(c*.79) for c in metal),0,.46))
     bottom=(math.pi/2,[1,0,0])
     plate('USB dark recess floor',8.4,2.4,1.16,-.02,.04,.025,mat((14,17,19),0,.65),(0,-H/2+2.1,0),bottom)
@@ -174,26 +188,29 @@ def build(color='ultramarine',screen='off'):
     for i,x in enumerate(PORTS,1):
         ring('Acoustic cavity '+str(i),[(0,0),(.58,0),(.58,.06),(0,.06)],mat((20,23,25),0,.8),(x,-H/2+.86,0),bottom,32)
         put('Acoustic grille '+str(i),helper.acoustic_grille(.61),mat((42,45,48),.25,.58),(x,-H/2+.24,0),bottom)
-    for i,x in enumerate((W/2-28.89,W/2-42.74),1):
+    for i,x in enumerate(profile.get("screws",(W/2-28.89,W/2-42.74)),1):
         ring('Bottom fastener '+str(i),[(0,0),(.75,0),(.75,.025),(.69,.035),(0,.035)],mat((133,133,132),.80,.28),(x,-H/2+.004,0),bottom,48)
         star=Polygon([(math.cos(a)*r,math.sin(a)*r) for a,r in [(k*math.tau/10,.33 if k%2==0 else .19) for k in range(10)]])
         put('Fastener drive '+str(i),helper.extrude(star,0,.012),mat((24,26,28),0,.53),(x,-H/2-.032,0),bottom)
     return s
 
 
-def display_uv(v):return np.clip(np.column_stack((.5-v[:,0]/(DW/1000),.5+v[:,2]/(DH/1000))),0,1)
+def display_uv(v,display=(DW,DH)):
+    dw,dh=display
+    return np.clip(np.column_stack((.5-v[:,0]/(dw/1000),.5+v[:,2]/(dh/1000))),0,1)
 
 
-def glb_scene(s):
+def glb_scene(s,display=(DW,DH)):
     t=s.copy()
     for name,m in list(t.geometry.items()):
         shaded=trimesh.graph.smooth_shade(m,angle=math.radians(35),facet_minarea=15)
-        uv=display_uv(shaded.vertices) if m.visual.uv is not None else None
+        uv=display_uv(shaded.vertices,display) if m.visual.uv is not None else None
         shaded.visual=TextureVisuals(uv=uv,material=m.visual.material);t.geometry[name]=shaded
     t.apply_transform(trimesh.transformations.rotation_matrix(-math.pi/2,[1,0,0]));return t
 
 
-def validate(s):
+def validate(s,dimensions=(W,H,D)):
+    W,H,D=dimensions
     for name,m in s.geometry.items():
         assert np.isfinite(m.vertices).all() and (m.area_faces>1e-14).all(),name
         assert m.is_watertight and m.is_winding_consistent and m.volume>0,name

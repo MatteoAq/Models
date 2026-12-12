@@ -22,7 +22,7 @@ def studio_texture():
     tex=vtk.vtkTexture();tex.SetInputData(image);tex.InterpolateOn();tex.MipmapOn();return tex
 
 
-def render(path,out):
+def render(path,out,large=False):
     out.mkdir(parents=True,exist_ok=True)
     window=vtk.vtkRenderWindow();window.SetOffScreenRendering(1);window.SetSize(600,800);window.SetMultiSamples(4)
     importer=vtk.vtkGLTFImporter();importer.SetFileName(str(path));importer.SetRenderWindow(window);importer.Update()
@@ -35,6 +35,8 @@ def render(path,out):
     cam=renderer.GetActiveCamera();actors=renderer.GetActors();print('Imported actors:',actors.GetNumberOfItems())
     assert actors.GetNumberOfItems()>40
     views=[('rear',(0,0,1),(0,0,0),.086,True),('front',(0,0,-1),(0,0,0),.086,True),('perspective',(.45,.16,1),(0,0,0),.086,False),('power-side',(-1,0,0),(0,0,0),.086,True),('volume-side',(1,0,0),(0,0,0),.086,True),('bottom',(0,-1,0),(0,-.0738,0),.052,True),('camera',(-.25,.25,1),(-.017,.055,.005),.034,False),('controls',(1,.12,.16),(.035,.032,0),.038,False),('front-detail',(.05,.13,-1),(0,.058,-.004),.042,False)]
+    if large:
+        views=[('rear',(0,0,1),(0,0,0),.094,True),('front',(0,0,-1),(0,0,0),.094,True),('perspective',(.45,.16,1),(0,0,0),.094,False),('power-side',(-1,0,0),(0,0,0),.094,True),('volume-side',(1,0,0),(0,0,0),.094,True),('bottom',(0,-1,0),(0,-.080445,0),.061,True),('camera',(-.25,.25,1),(-.022,.060,.005),.034,False),('controls',(1,.12,.16),(.039,.039,0),.038,False),('front-detail',(.05,.13,-1),(0,.065,-.004),.042,False)]
     sheet=Image.new('RGB',(1800,3*830),'#e8edf1');draw=ImageDraw.Draw(sheet)
     for i,(name,vec,target,scale,orth) in enumerate(views):
         v=np.array(vec,dtype=float);v/=np.linalg.norm(v);target=np.array(target);cam.SetPosition(*(target+v*(.36 if orth else scale/np.tan(np.deg2rad(15)))));cam.SetFocalPoint(*target)
@@ -45,4 +47,4 @@ def render(path,out):
     sheet.save(out/'pbr-inspection.png');window.Finalize()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('glb',type=Path);p.add_argument('--out',type=Path,default=Path('renders/r001'));a=p.parse_args();render(a.glb,a.out)
+    p=argparse.ArgumentParser();p.add_argument('glb',type=Path);p.add_argument('--out',type=Path,default=Path('renders/r001'));p.add_argument('--large',action='store_true',help='Larger 160.9 mm phone framing');a=p.parse_args();render(a.glb,a.out,a.large)
