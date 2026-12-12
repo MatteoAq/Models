@@ -1,10 +1,10 @@
 # Generated exports and QA evidence – regenerate locally
-/dist/
-/build/
-/exports/
-/renders/
-/previews/
-/.cache/
+**/dist/
+**/build/
+**/exports/
+**/renders/
+**/previews/
+**/.cache/
 __pycache__/
 *.pyc
 .venv/
