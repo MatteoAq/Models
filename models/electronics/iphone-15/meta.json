@@ -1,0 +1,90 @@
+{
+  "id": "R001",
+  "version": "1.0.0",
+  "name": "iPhone 15 – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "external product visualization; not manufacturer CAD, manufacturing geometry or optimized game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "new_code": "independent procedural reconstruction; no Apple logo, source photos, CAD, textures or third-party mesh included",
+    "references": [
+      "https://support.apple.com/en-us/111831",
+      "https://support.apple.com/en-us/guide/iphone/iph01b3c591a/ios",
+      "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-15.pdf",
+      "https://k-tai.watch.impress.co.jp/docs/review/1533714.html",
+      "https://www.techradar.com/phones/iphone/iphone-15-review"
+    ]
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "nominal_body_mm": {
+    "width": 71.6,
+    "height": 147.6,
+    "depth": 7.8
+  },
+  "approximate_camera_protrusion_mm": 3.48,
+  "parameters": {
+    "color": [
+      "blue",
+      "pink",
+      "green",
+      "yellow",
+      "black"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "blue",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 54,
+    "triangles": 32336,
+    "generator_bytes": 13612,
+    "test_bytes": 2321,
+    "preview_bytes": 3811,
+    "requirements_bytes": 125,
+    "glb_blue_off_bytes": 1051336,
+    "glb_blue_on_bytes": 1142440
+  },
+  "commands": {
+    "install": "python -m pip install -r requirements.txt",
+    "generate": "python model.py --color blue --screen off --out exports/iphone15.glb",
+    "test": "python test_model.py",
+    "preview": "python -m pip install vtk==9.6.2 && python pbr_preview.py exports/iphone15.glb --out renders/r001"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "geometry": "PASS: all 54 parts watertight, consistent winding, positive volumes, finite coords and nondegenerate faces before export",
+    "export": "PASS: normals, materials, UV for lit screen, 54 meshes and 32336 triangles after reimport; weld split normal seams before topology check",
+    "determinism": "PASS: byte-identical regenerated blue off and blue on GLB",
+    "visual": "PASS for visual-proxy scope: actual imported GLB in VTK 9.6.2, nine views for blue off/on, rear views for five colors; rejected first CPU render due coplanar z-fighting, corrected glass caps and perspective depth, then corrected studio texture and camera height; opened final renders",
+    "sha256": {
+      "blue_off_glb": "7e3effec6671b533f6d9fb3c411ef4aa74e04d7fcc0459c7c49e1dd7bd9f50af",
+      "blue_on_glb": "22e21242f350180408268a1a8890dd03607ee3026c0965783c2fed1e0cbc1acc",
+      "blue_off_contact_sheet": "220c3cf840766da514de03f0a668dceb9ef8ec9911120c13fb23541bf158f1a2",
+      "blue_on_contact_sheet": "3d1174b2ca4e2d0c994db8c5f5ada14eba1848af8f61a37cd4a36bfc9384b72b",
+      "colors_contact_sheet": "83d7ce5dae9dc83ceadf0e4b0c3ea7ad453f75002ae15439bfab75d04c6057f8"
+    }
+  },
+  "limitations": [
+    "unbranded visual proxy, no Apple logo or official wallpapers",
+    "nominal body dimensions verified; detailed contour, materials, camera and button subgeometry approximated",
+    "US-style external layout without SIM tray; not verified for regional variants",
+    "no internals, no optical ray-tracing or exact manufacturing tolerances",
+    "separate components intentionally intersect slightly at joins; not a single printable solid",
+    "no mobile game LOD, collision mesh, rig or animation; not required for this product-visualization asset",
+    "visual preview uses independent VTK PBR but not a photographic render; colors are approximate"
+  ]
+}
