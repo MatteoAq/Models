@@ -1,0 +1,224 @@
+{
+  "id": "R010A",
+  "parent_catalog_id": "R010",
+  "version": "1.0.0",
+  "name": "Samsung Galaxy S25 – procedural visual proxy",
+  "category": "H01",
+  "status": "accepted",
+  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+  "model": "model.py",
+  "license": "NOASSERTION",
+  "provenance": {
+    "original_project": "MatteoAq/RenderStudio",
+    "original_blobs": {
+      "phone_model.py": "e954a43fdfc66e99c85f75956ce26ab1dd1ec376",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+    },
+    "shared_family": {
+      "path": "../galaxy-s24/model.py",
+      "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+    },
+    "shared_primitives": {
+      "path": "../iphone-15/model.py",
+      "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
+    },
+    "shared_helpers": {
+      "path": "../iphone-13/model.py",
+      "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
+    },
+    "preview_dependencies": [
+      {
+        "path": "../galaxy-s24/preview.py",
+        "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
+      },
+      {
+        "path": "../iphone-15/pbr_preview.py",
+        "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
+      },
+      {
+        "path": "../iphone-17/material_preview.py",
+        "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+      }
+    ],
+    "references": [
+      "https://www.samsungmobilepress.com/media-assets/galaxy-s25?tab=specs",
+      "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/",
+      "https://www.samsung.com/pl/smartphones/galaxy-s25/specs/",
+      "https://www.t3.com/tech/phones/samsung-galaxy-s25-review",
+      "https://beebom.com/samsung-galaxy-s25-review/",
+      "https://www.solotodo.com/products/264820-samsung-galaxy-s25-s931-256-gb-12-gb-navy-sm-s931bdbkltl",
+      "https://abfoto.pl/samsung-galaxy-s25-5g-12-256-gb-granatowy",
+      "https://www.sky.com/shop/mobile/phones/samsung/samsung-galaxy-s25-5g-with-galaxy-ai",
+      "https://technave.com/gadget/Samsung-Galaxy-S25-review--A-phone-with-advanced-AI-functions-in-a-compact-size-42060.html"
+    ],
+    "note": "Independent procedural reconstruction. No copied CAD, brand logo, photographs or official wallpaper. Manufacturer specifies envelope and palette; local dimensions estimated from public imagery."
+  },
+  "units": "m",
+  "axis": "Z-up authoring; glTF Y-up, rear +Z",
+  "origin": "body centre",
+  "body_mm": {
+    "width": 70.5,
+    "height": 146.9,
+    "depth": 7.2,
+    "corner_radius_approx": 8.6
+  },
+  "active_display_approximate_mm": [
+    66.0,
+    143.0
+  ],
+  "camera_approximate_mm": {
+    "rim_diameter": 14.4,
+    "rim_protrusion": 1.85,
+    "lens_centres_from_top_left": [
+      [
+        12.6,
+        12.6
+      ],
+      [
+        12.6,
+        28.7
+      ],
+      [
+        12.6,
+        44.8
+      ]
+    ],
+    "flash_center_from_top_left": [
+      26.7,
+      20.7
+    ],
+    "flash_diameter": 3.96,
+    "front_camera_hole_diameter": 3.4,
+    "front_camera_center_from_top": 5.0
+  },
+  "pockets_approximate_mm": {
+    "usb_c": {
+      "width": 9.0,
+      "height": 2.7,
+      "depth": 2.1
+    },
+    "speaker": {
+      "width": 10.5,
+      "height": 1.2,
+      "depth": 1.25,
+      "rear_x": -18.7
+    },
+    "sim": {
+      "width": 16.0,
+      "height": 2.8,
+      "depth": 0.44,
+      "rear_x": 17.3
+    },
+    "bottom_microphone": {
+      "diameter": 1.26,
+      "depth": 0.85,
+      "rear_x": 8.05
+    },
+    "top_holes": {
+      "diameter": 1.12,
+      "depth": 0.85,
+      "rear_x": [
+        -11.4,
+        -15.8
+      ]
+    }
+  },
+  "parameters": {
+    "color": [
+      "navy",
+      "icyblue",
+      "mint",
+      "silver-shadow",
+      "blueblack",
+      "coralred",
+      "pinkgold"
+    ],
+    "screen": [
+      "off",
+      "on"
+    ],
+    "default": {
+      "color": "navy",
+      "screen": "off"
+    }
+  },
+  "metrics": {
+    "parts": 90,
+    "triangles": 83964,
+    "generator_bytes": 8011,
+    "test_bytes": 6680,
+    "preview_bytes": 692,
+    "comparison_bytes": 1157,
+    "shared_family_bytes": 13946,
+    "glb_navy_off_bytes": 2629100,
+    "glb_navy_on_bytes": 2749520
+  },
+  "commands": {
+    "install": "python -m pip install -r ../iphone-15/requirements.txt",
+    "generate": "python model.py --color navy --screen on --out exports/galaxy-s25.glb",
+    "test": "python test_model.py --exports exports/variants",
+    "preview": "python -m pip install vtk==9.6.2 && python preview.py exports/galaxy-s25.glb --out renders/on",
+    "edges": "python preview.py exports/galaxy-s25.glb --out renders/edges --mode edges",
+    "materials": "python preview.py exports/galaxy-s25.glb --out renders/materials --mode materials",
+    "palette": "python preview.py exports/variants --out renders/palette --mode palette",
+    "comparison": "python compare.py exports/galaxy-s24.glb exports/galaxy-s25.glb --out renders/comparison"
+  },
+  "qa": {
+    "date": "2026-12-12",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+    "geometry": "PASS: 90 separately watertight, consistently wound positive-volume parts; finite vertices, nondegenerate faces; single connected frame and six blind recesses; antenna strips do not overlap recesses or corner radii; disjoint front surfaces and selfie hole; actual SIM eject hole and perforated speaker; independent camera centers, diameters and rise; separate wide black crown, recessed pupil; dimensions of common connectors, SIM tray, speaker, selfie and controls preserved vs R009A.",
+    "export": "PASS: all fourteen variants, PBR materials, normals, three optical UV textures plus display UV if lit, round-trip extents and triangles, topology after welding split normal seams. First long test call stopped at environment timeout after nine variants; remaining tests completed in separate calls. All 14 files matched test log sizes and hashes.",
+    "determinism": "PASS: byte-identical repeated exports of all fourteen combinations",
+    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK; nine views navy on/off; front and rear perspectives of seven colors; edge macro views; broad and softbox illumination; equal-scale S24/S25 rear and camera comparison. Corrected black crown bevel, pupil join, optical tint and curvature after initial inspection; reopened final sheets. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+    "previous_models": "No previous source files modified. Shared dependencies checked against Git blob hashes. S24 comparison input matches R009A accepted cobalt-violet on GLB.",
+    "variant_sha256": {
+      "navy_off": "64674b5788e2d0f039861c6d84f883d49a755fdcce8e4f577abba4412fdff498",
+      "navy_on": "86d9023f72b7a4e28e2bff122a173e91e98f65d0d1fe5c7b620d15a43713085c",
+      "icyblue_off": "a6328b1ab38ee77771452537c7ccb3735207b2126662640c5781d204c3b8f910",
+      "icyblue_on": "3b8acb2d5abd92e43158fab40fe91a32b87c0ce18f27deac9d5be89ac16fb48c",
+      "mint_off": "9ba5665791af05472004e6d201bb2fe27cb8247a60f6e1ed0d22f560448e48ae",
+      "mint_on": "674d3bb9d3e839272b1167bc8c10c6b46a6b9c1215f7ab150bda56a15ac68b4f",
+      "silver-shadow_off": "a3cf46eb5b5e54d9e0559d34b235b4d14ed4fa3f1ecc28a79bae1789044e92fb",
+      "silver-shadow_on": "2738a019eb917b724683cc306d32b9a816cd9979307d7263e506b2da7ba38da5",
+      "blueblack_off": "7fb8bbd67a27354ec6bc50389bd51b93a9f5fac98b94352fd04ce481324de805",
+      "blueblack_on": "13a4daa98ffa394d8d486e234c7ccd2dcaeb33e19b9df6cc5a70afa44e7403ba",
+      "coralred_off": "fe736ce3d71e742e4977729c19ca29d793ce23782b0bc4ca51251b5085a46681",
+      "coralred_on": "af2ca8ca95f753f09446fb866751c6f5432352c20aacb378cf26f75f2cc548fb",
+      "pinkgold_off": "910e8069915b129cfd5fec23607f3f6d8aa74d5a3b8c2806802cb5b6be6a3d70",
+      "pinkgold_on": "0a55d97c03af225e9ddb913bdb1bd2398a05e4934fd015a914cdd59577d95ca0"
+    },
+    "variant_bytes": {
+      "navy_off": 2629100,
+      "navy_on": 2749520,
+      "icyblue_off": 2629088,
+      "icyblue_on": 2762108,
+      "mint_off": 2629072,
+      "mint_on": 2757644,
+      "silver-shadow_off": 2629088,
+      "silver-shadow_on": 2758108,
+      "blueblack_off": 2629104,
+      "blueblack_on": 2738364,
+      "coralred_off": 2629096,
+      "coralred_on": 2752260,
+      "pinkgold_off": 2629084,
+      "pinkgold_on": 2760096
+    },
+    "sha256": {
+      "navy_on_glb": "86d9023f72b7a4e28e2bff122a173e91e98f65d0d1fe5c7b620d15a43713085c",
+      "navy_off_glb": "64674b5788e2d0f039861c6d84f883d49a755fdcce8e4f577abba4412fdff498",
+      "navy_on_contact_sheet": "6381b507d362366fe76bc1104b9bb1ef7ef99777687ab7755d6135cf47bf8161",
+      "navy_off_contact_sheet": "127139ba720c7394d786be2385830c7a7d35cbbd925ca548fe17bb5577983bd3",
+      "colors_contact_sheet": "afd3af0894f6a47e87be2546cc0082c71b790ac522f34695e9c41f6550b29307",
+      "edge_contact_sheet": "cc2918e52232e405e066b36f7d224ac651ecd822d64cfd196c300d45cc51d607",
+      "material_contact_sheet": "7f9188ae146d6236c2359ae76463053230d3aa5e7cae940152508b9286f42e23",
+      "comparison_contact_sheet": "683ceb338fa2a7a0a987d6e059d8fcf95a842361bf0b2f62a898da2f48292c4f"
+    }
+  },
+  "limitations": [
+    "Nominal body size manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from product photos. No factory CAD or calibration data.",
+    "International Sub6 layout without mmWave window; no logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+    "SIM tray and connector cavities are blind visual geometry; USB contacts are a simplified visible row, not functional hardware. Antenna and button seams are visual skins.",
+    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+    "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+  ]
+}
