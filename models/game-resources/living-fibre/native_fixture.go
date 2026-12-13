@@ -1,0 +1,10 @@
+package main
+import("image";"image/color";"image/png";"math";"os";"fmt";"sort";"slices";"path/filepath")
+type Vec struct{X,Y float64}
+type Canvas struct{W,H int;P []uint32}
+const uiBase uint32=0x12171c
+func blend(a,b uint32,alpha int) uint32{if alpha>=255{return b};if alpha<=0{return a};i,j:=uint32(alpha),uint32(255-alpha);rb:=((a&0xff00ff)*j+(b&0xff00ff)*i)>>8&0xff00ff;gg:=((a&0xff00)*j+(b&0xff00)*i)>>8&0xff00;return rb|gg}
+func(c *Canvas)dot(x,y int,col uint32,a int){if x>=0&&y>=0&&x<c.W&&y<c.H{i:=y*c.W+x;c.P[i]=blend(c.P[i],col,a)}}
+func(c *Canvas)poly(ps []Vec,col uint32,a int){if len(ps)<3{return};miny,maxy:=ps[0].Y,ps[0].Y;for _,p:=range ps{miny=math.Min(miny,p.Y);maxy=math.Max(maxy,p.Y)};for y:=max(0,int(miny));y<min(c.H,int(maxy)+1);y++{yy:=float64(y)+.5;xs:=[]float64{};for i,p:=range ps{q:=ps[(i+1)%len(ps)];if(p.Y<=yy&&q.Y>yy)||(q.Y<=yy&&p.Y>yy){xs=append(xs,p.X+(q.X-p.X)*(yy-p.Y)/(q.Y-p.Y))}};sort.Float64s(xs);for j:=0;j+1<len(xs);j+=2{l,r:=xs[j],xs[j+1];for x:=max(0,int(l));x<min(c.W,int(r)+1);x++{c.dot(x,y,col,a)}}}}
+func blank(n int)Canvas{c:=Canvas{n,n,make([]uint32,n*n)};for i:=range c.P{c.P[i]=uiBase};return c}
+func main(){for _,r:=range []float64{6,10,12,16,6.5}{a,b:=blank(80),blank(80);a.componentFibre(24,24,r);b.componentFibre(35,31,r);for y:=0;y<60;y++{for x:=0;x<60;x++{if a.P[y*80+x]!=b.P[(y+7)*80+x+11]{panic("translation")}}};c:=blank(80);c.componentFibre(24,24,r);if !slices.Equal(c.P,a.P){panic("cache")};z:=blank(80);z.componentFibre(24,24,0);if !slices.Equal(z.P,blank(80).P){panic("zero")};z.componentFibre(-2,-2,r);z.componentFibre(79.5,79.5,r)};a,b:=blank(80),blank(80);a.componentFibre(24.25,24.5,10);b.componentFibre(24,24,10);if slices.Equal(a.P,b.P){panic("subpixel")};dir:=os.Args[1];os.MkdirAll(dir,0755);for _,n:=range []int{12,20,24,32,64,256}{c:=blank(n);c.componentFibre(float64(n)/2,float64(n)/2,float64(n)/2);im:=image.NewRGBA(image.Rect(0,0,n,n));for y:=0;y<n;y++{for x:=0;x<n;x++{v:=c.P[y*n+x];im.SetRGBA(x,y,color.RGBA{uint8(v>>16),uint8(v>>8),uint8(v),255})}};f,e:=os.Create(filepath.Join(dir,fmt.Sprintf("%d.png",n)));if e!=nil{panic(e)};if e=png.Encode(f,im);e!=nil{panic(e)};f.Close()}}
