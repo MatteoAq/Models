@@ -1,0 +1,60 @@
+{
+  "id": "R014",
+  "version": "1.0.0",
+  "name": "Living fibre",
+  "name_ru": "Живое волокно",
+  "category": "Игровые ресурсы / растения",
+  "status": "accepted",
+  "scope": "Standalone SVG resource and derived Go Canvas adapter",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "base_color": "#68ff91",
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/componentIcon(1)",
+    "source_blob": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+    "reference": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  "metrics": {
+    "polygons": 16,
+    "svg_bytes": 1377,
+    "adapter_bytes": 571,
+    "generated_go_bytes": 3708
+  },
+  "qa": {
+    "date": "2026-12-13",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256
+    ],
+    "renderer_checks": 18,
+    "geometry": "PASS: all polygons valid, positive area",
+    "cairo": "PASS: repeat bytes, connected masks and margins",
+    "chromium": "PASS: connected masks and margins; max mean RGB channel delta 1.951389/255",
+    "native": "PASS: compiled standalone Canvas fixture, repeat bytes, connected masks and margins, integer/fractional translation, cache, clipping and zero radius",
+    "visual": "PASS: actual SVG and Go raster sheets inspected; fixed invalid polygons; 12 px detail merges",
+    "svg_sha256": "0c870db0e23ad3510eb7ec4e093d4aa79b6bebe40485e220a5b8ae1c38ac05c6",
+    "generated_go_sha256": "4050c3b146e28f4f31035a1bc7253af8bf22c2154958a7bc325f6850c3ebda86"
+  },
+  "commands": {
+    "export": "python export_go.py > component_fibre.go",
+    "qa": "python review.py"
+  },
+  "limitations": [
+    "Full Pixels integration and performance not tested",
+    "No quantitative sibling glyph comparison",
+    "12px details merge",
+    "Not a 3D mesh"
+  ]
+}
