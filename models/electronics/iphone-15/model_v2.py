@@ -194,12 +194,29 @@ def build(color='blue',screen='off'):
         ring(prefix+'base seal',[(6.85,0),(7.31,0),(7.38,.08),(7.36,.15),(6.85,.15)],mat('camera_seal',(32,37,42),0,.39),(x,y,5.75))
         ring(prefix+'aluminium rim',[(6.65,0),(7.14,0),(7.39,.12),(7.535,.32),(7.535,1.28),(7.47,1.42),(7.33,1.57),(7.19,1.63),(6.91,1.63),(6.76,1.53),(6.65,1.34)],rim,(x,y,5.75))
         ring(prefix+'dark baffle',[(6.31,0),(6.77,0),(6.81,.20),(6.75,.34),(6.63,.40),(6.39,.40),(6.31,.30)],mat('black_optical_baffle',(9,12,16),.10,.28),(x,y,6.67))
-        # Real annular surface + curved pupil with matching rim heights. The
-        # optical effect is a visual approximation, not a transmissive lens ray trace.
+        # Recessed optical well, curved inner glass and central objective.
+        # Visible-depth proxy: no claim of transmissive optical ray tracing.
         pupil=1.84 if i==1 else 1.27
-        glassmat=mat('antireflective_cover',(10,14,20),0.,.075)
-        ring(prefix+'optical stack',[(pupil,0),(6.39,0)]+[(r,.08+.175*(1-(r/6.39)**2)/(1-(pupil/6.39)**2)) for r in np.linspace(6.39,pupil,24)],glassmat,(x,y,6.96))
-        ring(prefix+'inner lens',[(0,0),(pupil,0)]+[(r,.255+.032*(1-(r/pupil)**2)) for r in np.linspace(pupil,0,16)],mat('lens_pupil_'+str(i),(18,25,38) if i==1 else (14,22,32),0.,.065),(x,y,6.96))
+        shoulder=3.45 if i==1 else 3.05
+        zbase=6.30
+        # Outer black mask bends into a continuous concave annular well.
+        well=[(shoulder,0),(6.39,0)]
+        for r in np.linspace(6.39,shoulder,32):
+            t=(r-shoulder)/(6.39-shoulder)
+            well.append((r,.38+.53*(t*t*(3-2*t))))
+        ring(prefix+'optical stack',well,mat('optical_well',(14,16,21),.12,.19),(x,y,zbase))
+        # Inner objective is a dome, with a colour coating subtly different
+        # from the surrounding dark mask. All adjoining surfaces meet at
+        # exactly the same radius and depth; no overlapping exterior caps.
+        inner=[(pupil,0),(shoulder,0)]
+        for r in np.linspace(shoulder,pupil,24):
+            t=(shoulder-r)/(shoulder-pupil)
+            inner.append((r,.38+.16*t+.12*t*t))
+        ring(prefix+'inner optical glass',inner,mat('coated_objective_'+str(i),(24,30,46) if i==1 else (20,27,42),.10,.13),(x,y,zbase))
+        dome=[(0,0),(pupil,0)]
+        for r in np.linspace(pupil,0,24):
+            dome.append((r,.66+.24*(1-(r/pupil)**2)))
+        ring(prefix+'inner lens',dome,mat('lens_pupil_'+str(i),(26,35,52) if i==1 else (23,32,49),.15,.095),(x,y,zbase))
     fx,fy=FLASH
     ring('Flash bezel',[(2.66,0),(3.02,0),(3.14,.11),(3.10,.22),(2.83,.27),(2.66,.25)],mat('flash_ring',metal,.68,.26),(fx,fy,5.75),n=96)
     ring('Flash diffuser',[(0,0),(2.78,0),(2.78,.06),(2.61,.14),(1.8,.19),(.95,.205),(0,.21)],mat('flash_frosted_diffuser',(217,218,211),0,.31),(fx,fy,5.93),n=96)
