@@ -1,0 +1,544 @@
+{
+  "baseline": {
+    "triangles": 182024,
+    "vertices_exported": 121108,
+    "glb_bytes": 7701752,
+    "sha256": "5336beec373ef56f8738959b09d0293327d61d2cfaafee6e39f73e107b387105",
+    "reproduction": "patch -o model_high_audit.py model_v2.py < audit_baseline.patch; python model_high_audit.py --out high.glb"
+  },
+  "optimized": {
+    "triangles": 53096,
+    "vertices_exported": 47076,
+    "glb_bytes": 3965624,
+    "sha256": "483b4a7398cd6d27a0a235a3fa84f1a023135ef8305549c8e6c311ceafda7ba3"
+  },
+  "both": {
+    "parts": 75,
+    "materials": 34,
+    "mesh_primitives": 75,
+    "textures_rgb": [
+      [
+        512,
+        1024
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        768,
+        1536
+      ],
+      [
+        768,
+        1536
+      ],
+      [
+        128,
+        128
+      ]
+    ],
+    "texture_base_level_rgba8_bytes": 13697024
+  },
+  "comparison": {
+    "resolution": [
+      640,
+      800
+    ],
+    "views": [
+      {
+        "rig": "soft",
+        "view": "camera",
+        "mean_abs_rgb_0_255": 0.12527083333333333,
+        "fraction_pixels_max_channel_delta_gt_10": 0.002240234375
+      },
+      {
+        "rig": "soft",
+        "view": "camera-edge",
+        "mean_abs_rgb_0_255": 0.068634765625,
+        "fraction_pixels_max_channel_delta_gt_10": 0.000609375
+      },
+      {
+        "rig": "soft",
+        "view": "rear-3q",
+        "mean_abs_rgb_0_255": 0.05817317708333333,
+        "fraction_pixels_max_channel_delta_gt_10": 0.000318359375
+      },
+      {
+        "rig": "soft",
+        "view": "port",
+        "mean_abs_rgb_0_255": 0.041656901041666666,
+        "fraction_pixels_max_channel_delta_gt_10": 0.000208984375
+      },
+      {
+        "rig": "contrast",
+        "view": "camera",
+        "mean_abs_rgb_0_255": 0.16069856770833332,
+        "fraction_pixels_max_channel_delta_gt_10": 0.00148046875
+      },
+      {
+        "rig": "contrast",
+        "view": "camera-edge",
+        "mean_abs_rgb_0_255": 0.08264713541666667,
+        "fraction_pixels_max_channel_delta_gt_10": 0.001001953125
+      },
+      {
+        "rig": "contrast",
+        "view": "rear-3q",
+        "mean_abs_rgb_0_255": 0.05872135416666667,
+        "fraction_pixels_max_channel_delta_gt_10": 0.0006328125
+      },
+      {
+        "rig": "contrast",
+        "view": "port",
+        "mean_abs_rgb_0_255": 0.0545390625,
+        "fraction_pixels_max_channel_delta_gt_10": 0.00074609375
+      },
+      {
+        "rig": "soft",
+        "view": "front",
+        "mean_abs_rgb_0_255": 0.0017897135416666667,
+        "fraction_pixels_max_channel_delta_gt_10": 4.296875e-05
+      },
+      {
+        "rig": "soft",
+        "view": "front-3q",
+        "mean_abs_rgb_0_255": 0.00155078125,
+        "fraction_pixels_max_channel_delta_gt_10": 5.859375e-06
+      },
+      {
+        "rig": "soft",
+        "view": "buttons",
+        "mean_abs_rgb_0_255": 0.049118489583333334,
+        "fraction_pixels_max_channel_delta_gt_10": 0.000412109375
+      },
+      {
+        "rig": "soft",
+        "view": "sim",
+        "mean_abs_rgb_0_255": 0.0123984375,
+        "fraction_pixels_max_channel_delta_gt_10": 0.000439453125
+      },
+      {
+        "rig": "soft",
+        "view": "camera-control",
+        "mean_abs_rgb_0_255": 0.021081380208333333,
+        "fraction_pixels_max_channel_delta_gt_10": 0.00053125
+      },
+      {
+        "rig": "soft",
+        "view": "screen-detail",
+        "mean_abs_rgb_0_255": 0.006406901041666667,
+        "fraction_pixels_max_channel_delta_gt_10": 0.0001328125
+      },
+      {
+        "rig": "soft",
+        "view": "top",
+        "mean_abs_rgb_0_255": 0.019335286458333333,
+        "fraction_pixels_max_channel_delta_gt_10": 1.953125e-06
+      },
+      {
+        "rig": "soft",
+        "view": "bottom",
+        "mean_abs_rgb_0_255": 0.033823567708333335,
+        "fraction_pixels_max_channel_delta_gt_10": 7.8125e-06
+      }
+    ],
+    "surface_sample": {
+      "method": "seeded samples up to 500 points per part per direction; VTK closest surface triangle; mm, not guaranteed maximum",
+      "changed_parts": [
+        {
+          "part": "Front black glass",
+          "before": 1684,
+          "after": 1444,
+          "sampled_max_mm": 1.464821375527116e-14,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "OLED active area",
+          "before": 672,
+          "after": 528,
+          "sampled_max_mm": 0.0033948298955365276,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "Dynamic Island sensor mask",
+          "before": 720,
+          "after": 576,
+          "sampled_max_mm": 0.005516215663459796,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "Front camera optical glass",
+          "before": 1152,
+          "after": 280,
+          "sampled_max_mm": 0.006494006245268717,
+          "sampled_p95_mm": 0.00474802268870728
+        },
+        {
+          "part": "Front camera pupil",
+          "before": 768,
+          "after": 120,
+          "sampled_max_mm": 0.005123778206701268,
+          "sampled_p95_mm": 0.004790576516067339
+        },
+        {
+          "part": "Receiver slit",
+          "before": 1004,
+          "after": 284,
+          "sampled_max_mm": 0.0011973366379348595,
+          "sampled_p95_mm": 8.881784197001252e-16
+        },
+        {
+          "part": "Power gasket",
+          "before": 672,
+          "after": 288,
+          "sampled_max_mm": 0.006609127536205431,
+          "sampled_p95_mm": 0.005218851166331026
+        },
+        {
+          "part": "Power",
+          "before": 1004,
+          "after": 428,
+          "sampled_max_mm": 0.005750865000678938,
+          "sampled_p95_mm": 0.000821970257039595
+        },
+        {
+          "part": "Action gasket",
+          "before": 672,
+          "after": 288,
+          "sampled_max_mm": 0.006619416119266146,
+          "sampled_p95_mm": 0.005883434357948724
+        },
+        {
+          "part": "Action",
+          "before": 1004,
+          "after": 428,
+          "sampled_max_mm": 0.006018078070289738,
+          "sampled_p95_mm": 0.004000557965533134
+        },
+        {
+          "part": "Volume up gasket",
+          "before": 672,
+          "after": 288,
+          "sampled_max_mm": 0.006334697351497045,
+          "sampled_p95_mm": 0.0054124259680740725
+        },
+        {
+          "part": "Volume up",
+          "before": 1004,
+          "after": 428,
+          "sampled_max_mm": 0.005831133651356332,
+          "sampled_p95_mm": 0.0018918873939663984
+        },
+        {
+          "part": "Volume down gasket",
+          "before": 672,
+          "after": 288,
+          "sampled_max_mm": 0.006626225128197981,
+          "sampled_p95_mm": 0.0055326909994896445
+        },
+        {
+          "part": "Volume down",
+          "before": 1004,
+          "after": 428,
+          "sampled_max_mm": 0.005902914687145166,
+          "sampled_p95_mm": 0.0016259341340232345
+        },
+        {
+          "part": "Camera Control gasket",
+          "before": 672,
+          "after": 288,
+          "sampled_max_mm": 0.0067861222897513136,
+          "sampled_p95_mm": 0.005513717518302522
+        },
+        {
+          "part": "Camera Control sapphire",
+          "before": 1004,
+          "after": 428,
+          "sampled_max_mm": 0.00614714970190322,
+          "sampled_p95_mm": 4.440892098500626e-16
+        },
+        {
+          "part": "SIM tray",
+          "before": 592,
+          "after": 384,
+          "sampled_max_mm": 0.007066210556396376,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "Acoustic grille 1",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004479328188159344,
+          "sampled_p95_mm": 0.0030087512561632374
+        },
+        {
+          "part": "Acoustic grille 2",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004440579390018385,
+          "sampled_p95_mm": 0.0031964440406668524
+        },
+        {
+          "part": "Acoustic grille 3",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.0044668045162522116,
+          "sampled_p95_mm": 0.0030986692872448968
+        },
+        {
+          "part": "Acoustic grille 4",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004464785140636085,
+          "sampled_p95_mm": 0.003072774928652912
+        },
+        {
+          "part": "Acoustic grille 5",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004477388168919683,
+          "sampled_p95_mm": 0.0029266749048236424
+        },
+        {
+          "part": "Acoustic grille 6",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004523131556118678,
+          "sampled_p95_mm": 0.002892422222259161
+        },
+        {
+          "part": "Acoustic grille 7",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004507814298153614,
+          "sampled_p95_mm": 0.003035429471340076
+        },
+        {
+          "part": "Acoustic grille 8",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004458715110681287,
+          "sampled_p95_mm": 0.003105872323827576
+        },
+        {
+          "part": "Acoustic grille 9",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.004517570599346838,
+          "sampled_p95_mm": 0.003005560183490293
+        },
+        {
+          "part": "Acoustic grille 10",
+          "before": 1240,
+          "after": 808,
+          "sampled_max_mm": 0.0043998014418000445,
+          "sampled_p95_mm": 0.003016172931102767
+        },
+        {
+          "part": "Aluminum unibody with integral camera plateau",
+          "before": 17364,
+          "after": 10660,
+          "sampled_max_mm": 0.005558005125324997,
+          "sampled_p95_mm": 1.421638431405179e-14
+        },
+        {
+          "part": "Top RF window",
+          "before": 332,
+          "after": 156,
+          "sampled_max_mm": 0.005222971766057244,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "Receiver perforated grille",
+          "before": 2768,
+          "after": 1376,
+          "sampled_max_mm": 0.004582906480522671,
+          "sampled_p95_mm": 0.0
+        },
+        {
+          "part": "Lens 1 aluminum rim",
+          "before": 4608,
+          "after": 2448,
+          "sampled_max_mm": 0.008754806308133172,
+          "sampled_p95_mm": 0.006223570414418897
+        },
+        {
+          "part": "Lens 1 black surround",
+          "before": 1024,
+          "after": 544,
+          "sampled_max_mm": 0.007474782971491533,
+          "sampled_p95_mm": 0.006570722476519658
+        },
+        {
+          "part": "Lens 1 optical well",
+          "before": 9728,
+          "after": 1904,
+          "sampled_max_mm": 0.007389868333856651,
+          "sampled_p95_mm": 0.0053672308639436265
+        },
+        {
+          "part": "Lens 1 coated objective",
+          "before": 7680,
+          "after": 672,
+          "sampled_max_mm": 0.007170605542712603,
+          "sampled_p95_mm": 0.0038922339177066482
+        },
+        {
+          "part": "Lens 1 inner lens",
+          "before": 8192,
+          "after": 432,
+          "sampled_max_mm": 0.007574159072130846,
+          "sampled_p95_mm": 0.006595903139963579
+        },
+        {
+          "part": "Lens 2 aluminum rim",
+          "before": 4608,
+          "after": 2448,
+          "sampled_max_mm": 0.008446445267816469,
+          "sampled_p95_mm": 0.00605673055585637
+        },
+        {
+          "part": "Lens 2 black surround",
+          "before": 1024,
+          "after": 544,
+          "sampled_max_mm": 0.007571865072742602,
+          "sampled_p95_mm": 0.0067124006126641515
+        },
+        {
+          "part": "Lens 2 optical well",
+          "before": 9728,
+          "after": 1904,
+          "sampled_max_mm": 0.007262950038919302,
+          "sampled_p95_mm": 0.0054026561473178554
+        },
+        {
+          "part": "Lens 2 coated objective",
+          "before": 7680,
+          "after": 672,
+          "sampled_max_mm": 0.007386414699966171,
+          "sampled_p95_mm": 0.004158165893754872
+        },
+        {
+          "part": "Lens 2 inner lens",
+          "before": 8192,
+          "after": 504,
+          "sampled_max_mm": 0.007789454681523977,
+          "sampled_p95_mm": 0.007127370157366547
+        },
+        {
+          "part": "Lens 3 aluminum rim",
+          "before": 4608,
+          "after": 2448,
+          "sampled_max_mm": 0.008158672411004063,
+          "sampled_p95_mm": 0.006138477236145385
+        },
+        {
+          "part": "Lens 3 black surround",
+          "before": 1024,
+          "after": 544,
+          "sampled_max_mm": 0.007524058283899943,
+          "sampled_p95_mm": 0.006612952462986706
+        },
+        {
+          "part": "Lens 3 optical well",
+          "before": 9728,
+          "after": 1904,
+          "sampled_max_mm": 0.007220194601559486,
+          "sampled_p95_mm": 0.005254380817019357
+        },
+        {
+          "part": "Lens 3 coated objective",
+          "before": 7680,
+          "after": 672,
+          "sampled_max_mm": 0.006852177390820565,
+          "sampled_p95_mm": 0.004086465437300971
+        },
+        {
+          "part": "Lens 3 inner lens",
+          "before": 8192,
+          "after": 448,
+          "sampled_max_mm": 0.0071438238387935395,
+          "sampled_p95_mm": 0.006634673034522144
+        },
+        {
+          "part": "Flash bezel",
+          "before": 1280,
+          "after": 480,
+          "sampled_max_mm": 0.007258734917291195,
+          "sampled_p95_mm": 0.006335552782998084
+        },
+        {
+          "part": "Flash diffuser",
+          "before": 28928,
+          "after": 264,
+          "sampled_max_mm": 0.007430054519131676,
+          "sampled_p95_mm": 0.0050430522387404555
+        },
+        {
+          "part": "LiDAR surround",
+          "before": 1280,
+          "after": 480,
+          "sampled_max_mm": 0.007116197056706608,
+          "sampled_p95_mm": 0.006271856011859292
+        },
+        {
+          "part": "LiDAR cover",
+          "before": 768,
+          "after": 176,
+          "sampled_max_mm": 0.0073010206739488066,
+          "sampled_p95_mm": 0.0023939292005585896
+        },
+        {
+          "part": "Rear microphone rim",
+          "before": 1280,
+          "after": 160,
+          "sampled_max_mm": 0.00642012378786465,
+          "sampled_p95_mm": 0.006197255218728591
+        },
+        {
+          "part": "Rear microphone aperture",
+          "before": 512,
+          "after": 64,
+          "sampled_max_mm": 0.005757795896316376,
+          "sampled_p95_mm": 0.0035500893884500757
+        },
+        {
+          "part": "SIM tray gasket",
+          "before": 672,
+          "after": 272,
+          "sampled_max_mm": 0.0071647292002006615,
+          "sampled_p95_mm": 0.005260049595838057
+        },
+        {
+          "part": "SIM eject recess",
+          "before": 192,
+          "after": 64,
+          "sampled_max_mm": 0.005977008309750347,
+          "sampled_p95_mm": 0.0024274330253921447
+        }
+      ]
+    }
+  },
+  "visual_review": {
+    "final_frames": 70,
+    "sheets": {
+      "final-colors-soft-lit.png": "f42d0c095f73ae253dcba4bdec4c43ec2a0ba6081de4c3f6f33b99223f4082d6",
+      "final-contrast-details.png": "9415920b8578ba56b1e06a41d260af242005c3690a7829b3ea9c034db11bfd59",
+      "final-colors-contrast-off.png": "0e1307b6b72351fcfd6fec2a9c56e8cc539559d156d5db6c58129964c1c85e3a",
+      "final-soft-body.png": "64413d97db8c1b045daab6b0a58ee708b9e622d217d003cd974eaa545a328861",
+      "final-colors-soft-off.png": "5812d6f2baeccc542d7e0e25cb88dbb6d40f8f7f0265c0ece3e2b71620d55e81",
+      "final-contrast-body.png": "6d01c2c3cbc30580595ac32267f49074d03ebc8e31351ef36357ba66c58e532f",
+      "final-soft-details.png": "db6a65a2ac3edd9b5195b1b061ca9783b340bfd207eed3c876719a0e3d3d0cfe",
+      "final-colors-contrast-lit.png": "f7834479cbd86654e7391d94aa7cc61068d866186fa952ec362a2aa7ffa7d360"
+    },
+    "comparison_sheets": {
+      "original-final-comparison.png": "10b5f9a50d737cf6dec6349823f590c628b5a803d7a5b43734938102a8d42b73",
+      "opt2-comparison.png": "cba45ee06c3b946764391562ae7dc88e7ef54c4cb19ce0cbec84138f89dcd3af",
+      "compare-high-contrast.png": "3d14a89dcb59bc84699e42be98cc3a8863a3c05a8914427346de7c56c39e3297",
+      "compare-high-soft.png": "d355a06e69bb6ed7ff616793f93feeef54ea92f626ae9b3e20df3fc7b99853c4"
+    },
+    "findings": "No visible loss at reviewed scale; minor subpixel specular differences; no proof of equality at arbitrary extreme magnification."
+  },
+  "limitations": "Materials approximate; physical optical refraction absent. No measured target-engine FPS, certified CAD, case fit, or RenderStudio integration. 75 primitives and texture memory unchanged; macro-oriented mesh."
+}

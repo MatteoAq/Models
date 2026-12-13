@@ -1,12 +1,12 @@
 {
   "id": "R008B",
   "parent_catalog_id": "R008",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "name": "iPhone 17 Pro – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -121,62 +121,116 @@
     }
   },
   "metrics": {
-    "parts": 106,
-    "triangles": 86472,
-    "generator_bytes": 10387,
-    "test_bytes": 4199,
-    "shared_profile_bytes": 7512,
-    "shared_builder_bytes": 13663,
-    "shared_primitives_bytes": 14578,
-    "shared_helpers_bytes": 18396,
-    "glb_orange_off_bytes": 2782572,
-    "glb_orange_on_bytes": 2878464
+    "parts": 75,
+    "triangles": 53096,
+    "exported_vertices": 47076,
+    "material_count_orange_off": 34,
+    "mesh_primitives": 75,
+    "generator_bytes": 23519,
+    "glb_orange_off_bytes": 3965624,
+    "glb_orange_on_bytes": 4060356,
+    "optimization_baseline_triangles": 182024,
+    "optimization_reduction_pct": 70.83
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model.py --color orange --screen off --out exports/iphone17pro.glb",
-    "test": "python test_model.py",
-    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone17pro.glb --out renders/r008b",
-    "material_preview": "python ../iphone-17/material_preview.py exports/iphone17pro.glb --out renders/materials"
+    "generate": "python model_v2.py --color orange --screen off --out exports/iphone17pro-v2.glb",
+    "test": "python test_v2.py --out exports",
+    "preview": "python audit_preview_17pro.py exports/orange-off.glb --out renders/soft --rig soft",
+    "contrast": "python audit_preview_17pro.py exports/orange-off.glb --out renders/contrast --rig contrast",
+    "baseline": "patch -o model_high_audit.py model_v2.py < audit_baseline.patch; python model_high_audit.py --out high.glb"
   },
   "qa": {
-    "date": "2026-12-12",
-    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
-    "geometry": "PASS: 106 separate watertight, consistently wound positive-volume parts; finite vertices and nondegenerate faces; integral single-component unibody with camera plateau and rear blind seat; insert section containment; body and camera positions/diameter/protrusion; Camera Control blind pocket; real USB-C and 10 acoustic recesses, disjoint front surface interiors and perforated grilles.",
-    "export": "PASS: all six variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
-    "determinism": "PASS: byte-identical repeated exports of all six combinations",
-    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views orange on/off, front and rear perspectives of three colors, broad and softbox studio lighting, top and bottom macro views, camera plateau and Camera Control close-up opened. Corrected overly copper-dark aluminum, optical material and curvature, lower antenna overlay intersecting last port, insert seat clearance; generated final sheets again after naming correction. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
-    "previous_models": "No previous source files modified; shared dependency blob hashes verified against main.",
+    "date": "2026-12-13",
+    "geometry": "PASS 75 watertight positive-volume parts; checked unibody/seat, 16.20 mm camera rims, ten recesses, control pocket, non-overlapping front panels.",
+    "export": "PASS six variants, normals, UV, PBR, round-trip welded watertightness and triangle budget.",
+    "determinism": "PASS byte-identical repeated exports all six variants; high baseline reconstructed byte-identically.",
+    "visual": "PASS matched comparison 16 frames at 640x800; 70 final frames, eight final sheets and four comparison sheets inspected; scope macro product visualization. No visually significant loss in evaluated renders.",
+    "optimization": "See optimization_report.json for per-part surface deviations, image differences and metrics.",
     "variant_sha256": {
-      "orange_off": "4a519af93e1b33b201c2307d39c039653204a2351c394fe2d224d85dc1515724",
-      "orange_on": "293ee44db88182a2e72749d24981eadec705d58c2ea818eb7ce12da47ff3390a",
-      "silver_off": "fa1aac5e8737d92ddf18ed9e237f927f2646fdb9abed12b1a5ea0927a8ff48f9",
-      "silver_on": "985d51dde6c6f880790011bed23871e08db099e449faaa59574fea7ac9cbfb2e",
-      "deep-blue_off": "94d0820173e1dc150593d449f5867f47ec425c79878b974323e5ceba0b4aa0dc",
-      "deep-blue_on": "e9b2396307a5a862c0334fdb65657920c2b740a0d0860bba896fd06534f9083a"
+      "deep-blue_off": "e92599aa1a83d8950096cec17417fbfecdcf1c97d9507d085d65c2fa2c1d4f59",
+      "deep-blue_on": "f6bb67b9d3b8e4000df7b25eb4a32c0de48c7cdc63ddd8edeb24e2c07b604a09",
+      "orange_off": "483b4a7398cd6d27a0a235a3fa84f1a023135ef8305549c8e6c311ceafda7ba3",
+      "orange_on": "4cfdea2db8544d6f25a457baa3ed6448db5148476dc192493909b355f8d435f9",
+      "silver_off": "17fd04b19705b05368da9b69fe2057efb4c410c1e0d5d7fc36b61a40e83a43b8",
+      "silver_on": "35d990bb8fefa7fa7b7449d15fa4965919f667c8d368a6a839281ab293377a42"
     },
-    "sha256": {
-      "orange_off_glb": "4a519af93e1b33b201c2307d39c039653204a2351c394fe2d224d85dc1515724",
-      "orange_on_glb": "293ee44db88182a2e72749d24981eadec705d58c2ea818eb7ce12da47ff3390a",
-      "orange_off_contact_sheet": "f840b7599b65e8f148ca66826d5f50802eb7759651fdfd9b428647a5ae41998e",
-      "orange_on_contact_sheet": "71b2a563d293e08e814e976b78e4b72a43fb82864fddcb0cedc746fc5d0cb2a8",
-      "colors_contact_sheet": "3f704058f58c58bec1e8549a030e7d8d781c8ecf7727cf21fec24b054de2519e",
-      "edge_contact_sheet": "2c93da884a93587a7b0065aee31683962da55f96350dba8dc781c3538fecbb60",
-      "camera_control_macro": "8e9c399d271572a0e0d94d1f91dc7aa7aed81b5de16f1a51ef884bc27721dd88",
-      "camera_plateau_macro": "28de763cfb9cb5220d9fd75c49789803e72942ca35cb7ed07c1d132b2fe4d8cd",
-      "material_contact_sheet": "c01a42f136fe2d77b35b3e5f44ac931b2520803be52f375eeda4506af3c29caa"
-    },
-    "r008c_refactor": {
-      "previous_generator_git_blob": "b83722a83ddb806e345aca8eb4d86201ef020aad",
-      "current_generator_git_blob": "1cdd01ca4a840225457d12f8d2f9da1b066ba6b7",
-      "regression": "All six previous GLB SHA-256 hashes matched after introducing per-device profile overrides."
+    "source_git_blobs": {
+      "model_v2.py": "50ec2020305787477c214c563784301ac0e9e4ed",
+      "test_v2.py": "77929f02121f902535acdff63e6e86fcbca331fd",
+      "audit_preview_17pro.py": "20714019fee30079f08c9820d9f0d5e93c51b0bc",
+      "audit_baseline.patch": "324d08bf0f761493c6d70502c90793ff4bcaecbc",
+      "optimization_report.json": "9fba0d229573524ec0ab476afa6f89a90cc943be"
     }
   },
   "limitations": [
-    "Nominal dimensions and major camera features measured; local contour, plateau/insert outline, antenna positions, finishes and colors approximated.",
-    "International SIM-tray layout. SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Top dielectric window and antenna bands are visual skins. Camera Control frame pocket and rear glass seat are real blind geometry but not functional hardware.",
-    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation, or game LOD.",
-    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
-    "Shared R007A/R005/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
-  ]
+    "External visual proxy, not certified CAD; local geometry and colors approximate.",
+    "Optics without physical transmission/refraction; possible small differences in highlights under extreme macro; tested at 640×800 and two studio light rigs.",
+    "53,096 triangles is macro-oriented; no separate game LOD or performance benchmark, 75 primitives and 34 materials retained. Texture memory unchanged.",
+    "Case fit and RenderStudio integration not verified; no logo, internal components or official wallpaper.",
+    "Historical shared generator retained unchanged for R008C."
+  ],
+  "historical_v1": {
+    "version": "1.0.1",
+    "model": "model.py",
+    "metrics": {
+      "parts": 106,
+      "triangles": 86472,
+      "generator_bytes": 10387,
+      "test_bytes": 4199,
+      "shared_profile_bytes": 7512,
+      "shared_builder_bytes": 13663,
+      "shared_primitives_bytes": 14578,
+      "shared_helpers_bytes": 18396,
+      "glb_orange_off_bytes": 2782572,
+      "glb_orange_on_bytes": 2878464
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "generate": "python model.py --color orange --screen off --out exports/iphone17pro.glb",
+      "test": "python test_model.py",
+      "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone17pro.glb --out renders/r008b",
+      "material_preview": "python ../iphone-17/material_preview.py exports/iphone17pro.glb --out renders/materials"
+    },
+    "qa": {
+      "date": "2026-12-12",
+      "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+      "geometry": "PASS: 106 separate watertight, consistently wound positive-volume parts; finite vertices and nondegenerate faces; integral single-component unibody with camera plateau and rear blind seat; insert section containment; body and camera positions/diameter/protrusion; Camera Control blind pocket; real USB-C and 10 acoustic recesses, disjoint front surface interiors and perforated grilles.",
+      "export": "PASS: all six variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
+      "determinism": "PASS: byte-identical repeated exports of all six combinations",
+      "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views orange on/off, front and rear perspectives of three colors, broad and softbox studio lighting, top and bottom macro views, camera plateau and Camera Control close-up opened. Corrected overly copper-dark aluminum, optical material and curvature, lower antenna overlay intersecting last port, insert seat clearance; generated final sheets again after naming correction. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+      "previous_models": "No previous source files modified; shared dependency blob hashes verified against main.",
+      "variant_sha256": {
+        "orange_off": "4a519af93e1b33b201c2307d39c039653204a2351c394fe2d224d85dc1515724",
+        "orange_on": "293ee44db88182a2e72749d24981eadec705d58c2ea818eb7ce12da47ff3390a",
+        "silver_off": "fa1aac5e8737d92ddf18ed9e237f927f2646fdb9abed12b1a5ea0927a8ff48f9",
+        "silver_on": "985d51dde6c6f880790011bed23871e08db099e449faaa59574fea7ac9cbfb2e",
+        "deep-blue_off": "94d0820173e1dc150593d449f5867f47ec425c79878b974323e5ceba0b4aa0dc",
+        "deep-blue_on": "e9b2396307a5a862c0334fdb65657920c2b740a0d0860bba896fd06534f9083a"
+      },
+      "sha256": {
+        "orange_off_glb": "4a519af93e1b33b201c2307d39c039653204a2351c394fe2d224d85dc1515724",
+        "orange_on_glb": "293ee44db88182a2e72749d24981eadec705d58c2ea818eb7ce12da47ff3390a",
+        "orange_off_contact_sheet": "f840b7599b65e8f148ca66826d5f50802eb7759651fdfd9b428647a5ae41998e",
+        "orange_on_contact_sheet": "71b2a563d293e08e814e976b78e4b72a43fb82864fddcb0cedc746fc5d0cb2a8",
+        "colors_contact_sheet": "3f704058f58c58bec1e8549a030e7d8d781c8ecf7727cf21fec24b054de2519e",
+        "edge_contact_sheet": "2c93da884a93587a7b0065aee31683962da55f96350dba8dc781c3538fecbb60",
+        "camera_control_macro": "8e9c399d271572a0e0d94d1f91dc7aa7aed81b5de16f1a51ef884bc27721dd88",
+        "camera_plateau_macro": "28de763cfb9cb5220d9fd75c49789803e72942ca35cb7ed07c1d132b2fe4d8cd",
+        "material_contact_sheet": "c01a42f136fe2d77b35b3e5f44ac931b2520803be52f375eeda4506af3c29caa"
+      },
+      "r008c_refactor": {
+        "previous_generator_git_blob": "b83722a83ddb806e345aca8eb4d86201ef020aad",
+        "current_generator_git_blob": "1cdd01ca4a840225457d12f8d2f9da1b066ba6b7",
+        "regression": "All six previous GLB SHA-256 hashes matched after introducing per-device profile overrides."
+      }
+    },
+    "limitations": [
+      "Nominal dimensions and major camera features measured; local contour, plateau/insert outline, antenna positions, finishes and colors approximated.",
+      "International SIM-tray layout. SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Top dielectric window and antenna bands are visual skins. Camera Control frame pocket and rear glass seat are real blind geometry but not functional hardware.",
+      "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation, or game LOD.",
+      "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+      "Shared R007A/R005/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+    ]
+  }
 }

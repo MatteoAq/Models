@@ -1,0 +1,99 @@
+--- model_v2.py
++++ model_high_audit.py
+@@ -96,8 +96,7 @@
+     return PBRMaterial(name=name,baseColorFactor=[*lin,1],metallicFactor=metal,roughnessFactor=rough)
+ 
+ def rounded(w,h,r,x=0,y=0):
+-    n=max(5,radial_segments(r)//4)
+-    return translate(Polygon(base.outline(w,h,r,n)),xoff=x,yoff=y)
++    return translate(Polygon(base.outline(w,h,r)),xoff=x,yoff=y)
+ 
+ def extrude(poly,z0,z1):
+     poly=orient(poly,1)
+@@ -128,13 +127,13 @@
+ 
+ def grille(radius,pitch=.225,hole=.067):
+     holes=[]
+-    count=3
++    count=math.ceil(radius/pitch)
+     for i in range(-count,count+1):
+         for j in range(-count,count+1):
+             x=(i+.5*(j%2))*pitch;y=j*pitch*math.sqrt(3)/2
+-            if math.hypot(x,y)<radius-.115:
+-                holes.append(Point(x,y).buffer(hole,quad_segs=2).exterior.coords)
+-    return extrude(Polygon(Point(0,0).buffer(radius,quad_segs=8).exterior.coords,holes),0,.07)
++            if math.hypot(x,y)<radius-hole-.045:
++                holes.append(Point(x,y).buffer(hole,quad_segs=4).exterior.coords)
++    return extrude(Polygon(Point(0,0).buffer(radius,quad_segs=24).exterior.coords,holes),0,.065)
+ 
+ def edge_band(nx,ny,centre,width):
+     edge=W/2 if nx else H/2
+@@ -207,7 +206,7 @@
+             k=(j+1)%len(a);q=np.array([[*a[j],za],[*a[k],za],[*b[k],zb],[*b[j],zb]])
+             faces.extend([q[[0,1,2]],q[[0,2,3]]])
+     prev=plateau;last=Z
+-    for u in np.linspace(1/16,1,16):
++    for u in np.linspace(1/48,1,48):
+         q=legacy.ring_outline(legacy.PLATEAU,3.8*u)
+         z=Z+legacy.PLATEAU_HEIGHT*(.5-.5*math.cos(math.pi*u))
+         join(prev,q,last,z);prev,last=q,z
+@@ -223,26 +222,6 @@
+     floor=legacy.ring_outline(INSERT,.075);join(seat,floor,Z,Z-POCKET_DEPTH)
+     faces+=list(base.triangulate(Polygon(floor),Z-POCKET_DEPTH))
+     return base.mesh(faces)
+-
+-
+-def radial_profile(points,tolerance=.006):
+-    """Simplify only meridian curves, preserving endpoints and sharp corners.
+-    Maximum sampled point-to-chord error is measured in construction mm.
+-    """
+-    p=np.asarray(points,float)
+-    def reduce(a,b):
+-        if b<=a+1:return [a,b]
+-        v=p[b]-p[a];d=float(v@v)
+-        q=p[a+1:b];t=np.clip((q-p[a])@v/d,0,1) if d else np.zeros(len(q))
+-        err=np.linalg.norm(q-p[a]-t[:,None]*v,axis=1);i=int(np.argmax(err))+a+1
+-        if err.max()>tolerance:return reduce(a,i)[:-1]+reduce(i,b)
+-        return [a,b]
+-    return [tuple(p[i]) for i in reduce(0,len(p)-1)]
+-
+-
+-def radial_segments(radius,error=.008):
+-    # Inscribed polygon sagitta <= error; multiples of 4 preserve extents.
+-    return max(16,4*math.ceil(math.pi/math.acos(1-min(error/radius,.9))/4))
+ 
+ 
+ def build(color='orange',screen='off'):
+@@ -266,21 +245,11 @@
+         m.visual=TextureVisuals(material=material)
+         if name in s.geometry:s.geometry[name]=m
+         else:s.add_geometry(m,node_name=name,geom_name=name)
+-    def ring(name,p,material,loc,rot=None,n=128):
+-        p=radial_profile(p);n=min(n,radial_segments(max(r for r,z in p)))
+-        put(name,base.revolved(p,n),material,loc,rot)
++    def ring(name,p,material,loc,rot=None,n=128):put(name,base.revolved(list(p),n),material,loc,rot)
+     def plate(name,w,h,r,z0,z1,b,material,loc=(0,0,0),rot=None):
+         b=min(b,(z1-z0)*.49,r*.7)
+-        profiles=[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]
+-        n=max(5,radial_segments(r)//4);loops=[base.outline(w-2*d,h-2*d,r-d,n) for z,d in profiles]
+-        faces=list(base.triangulate(Polygon(loops[0]),z0,True))+list(base.triangulate(Polygon(loops[-1]),z1))
+-        for (a,bb),(lo,hi) in zip(zip(profiles,profiles[1:]),zip(loops,loops[1:])):
+-            for i in range(len(lo)):
+-                j=(i+1)%len(lo);q=np.array([[*lo[i],a[0]],[*lo[j],a[0]],[*hi[j],bb[0]],[*hi[i],bb[0]]]);faces.extend([q[[0,1,2]],q[[0,2,3]]])
+-        put(name,base.mesh(faces),material,loc,rot)
++        put(name,base.loft(w,h,r,[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]),material,loc,rot)
+     put(SHELL,frame_mesh(),frame)
+-    for i,x in enumerate(PORTS,1):
+-        put('Acoustic grille '+str(i),grille(.71),mat('acoustic_mesh',(38,41,43),.35,.53),(x,-H/2+.24,0),(math.pi/2,[1,0,0]))
+     m=s.geometry[SHELL];m.visual=TextureVisuals(uv=body_uv(m.vertices),material=frame)
+     for name,side,y,length,width in CONTROLS:
+         rot=(side*math.pi/2,[0,1,0]);loc=(side*W/2,y,0)
+@@ -306,7 +275,7 @@
+     plate('Receiver slit',14.18,.34,.165,-Z+.045,-Z+.065,.007,dark,(0,RECEIVER,0))
+     for name in list(s.geometry):
+         if name.startswith('Receiver mesh ') or name.startswith('Lens ') or name.startswith('Flash Fresnel lip '):s.delete_geometry(name)
+-    receiver_mesh=Polygon(base.outline(14.08,.29,.14),[Point(-6.72+i*.48,0).buffer(.065,quad_segs=2).exterior.coords for i in range(29)])
++    receiver_mesh=Polygon(base.outline(14.08,.29,.14),[Point(-6.72+i*.48,0).buffer(.065,quad_segs=5).exterior.coords for i in range(29)])
+     put('Receiver perforated grille',extrude(receiver_mesh,0,.025),mat('receiver_mesh',(45,49,54),.25,.60),(0,RECEIVER,-Z+.04),front)
+     for i,((x,y),pupil,shoulder) in enumerate(zip(LENSES,PUPILS,SHOULDERS),1):
+         p=f'Lens {i} '
