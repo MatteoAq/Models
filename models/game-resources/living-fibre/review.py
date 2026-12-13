@@ -99,7 +99,7 @@ def main():
     source = (HERE/'model.svg').read_bytes()
     root = ET.fromstring(source)
     assert root.tag == NS+'svg' and root.get('viewBox') == '0 0 64 64'
-    assert all(n.tag.split('}')[-1] in {'svg','title','defs','linearGradient','stop','path','g'} for n in root.iter())
+    assert all(n.tag.split('}')[-1] in {'svg','title','defs','linearGradient','stop','path','g','clipPath'} for n in root.iter())
     assert len(root.findall('.//'+NS+'path')) >= 15
     ims = {}; errors = []
     with sync_playwright() as pw:
