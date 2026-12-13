@@ -1,11 +1,11 @@
 {
   "id": "R002",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "name": "iPhone 13 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -30,9 +30,19 @@
       "https://support.apple.com/en-gb/guide/iphone/iphff32752d4/ios",
       "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-13.pdf",
       "https://www.tomsguide.com/reviews/iphone-13",
-      "https://www.digitaltrends.com/phones/apple-iphone-13-review/"
+      "https://www.digitaltrends.com/phones/apple-iphone-13-review/",
+      "https://www.androidauthority.com/apple-iphone-13-review-3031081/",
+      "https://www.apple.com/pl/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
+      "https://swappa.com/listing/view/LADR63225"
     ],
-    "note": "Independent procedural model; no copied CAD, brand logo, photographs or wallpapers."
+    "note": "Independent procedural model; no copied CAD, brand logo, photographs or wallpapers.",
+    "previous_version_commit": "b637cdaa50952ed5a2d4d182935ebc865f2a0f4c",
+    "source_project_head": "101607e75096e006b8e9b0504b6445802668c8de",
+    "current_source_blobs": {
+      "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
+      "README.md": "05a1b559b4a09be4bd30d3d62ba0ca541ea34690"
+    }
   },
   "units": "m",
   "axis": "Z-up authoring; glTF Y-up, rear +Z",
@@ -62,48 +72,68 @@
     }
   },
   "metrics": {
-    "parts": 82,
-    "triangles": 42544,
-    "generator_bytes": 18396,
-    "test_bytes": 2536,
-    "shared_generator_bytes": 14578,
-    "glb_blue_off_bytes": 1256056,
-    "glb_blue_on_bytes": 1333700,
-    "generator_bytes_before_family_refactor": 12074
+    "parts": 71,
+    "triangles": 106396,
+    "generator_bytes": 14436,
+    "legacy_family_generator_bytes": 18396,
+    "shared_primitives_bytes": 14578,
+    "test_bytes": 6651,
+    "glb_blue_off_bytes": 3222936,
+    "glb_blue_on_bytes": 3300720
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model.py --color blue --screen off --out exports/iphone13.glb",
-    "test": "python test_model.py",
-    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone13.glb --out renders/r002"
+    "generate": "python model_v2.py --color blue --screen off --out exports/iphone13-v2.glb",
+    "test": "python test_v2.py --out qa",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/audit_preview.py exports/iphone13-v2.glb --out renders/r002 --rig soft",
+    "full_audit": "python test_v2.py --out qa --render"
   },
   "qa": {
-    "date": "2026-12-12",
-    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
-    "geometry": "PASS: 82 separate parts, finite coordinates, positive volumes, consistent winding, watertight, no degenerate faces; body envelope and camera locations checked; notch shape, blind bottom recess, eight acoustic ports, eight Lightning contacts",
-    "export": "PASS: all six colors, off/on, PBR materials, normals, lit texture UV, round-trip extents, triangle count, topology after welding split normal seams",
-    "determinism": "PASS: byte-identical blue off/on re-export",
-    "visual": "PASS for external visual-proxy scope: actual imported GLB in VTK, nine views of blue on/off and rear views of all six colors opened; corrected lens baffle occlusion, notch shoulders, screws, and glass/frame interface. Minor fine edge aliasing remains in close-ups.",
-    "sha256": {
-      "blue_off_glb": "85af54894deb10c9d20b1fe8f357020f4e9c310a03230612244284026e1e79b9",
-      "blue_on_glb": "ed409802f0f39d47b8c3f0dc8b8cc675465c9c6d510b100af247b33f68b186ca",
-      "blue_off_contact_sheet": "829adf217f6b9b7504aa0031c4b4b3a7774dffd79aed8ccfa3faf2a409f7ad6c",
-      "blue_on_contact_sheet": "2d234363586d2527286539bb61b54c3cb9471b358fbbf155a1bfc7b76922aa20",
-      "colors_contact_sheet": "ab4e5e7a1dd4c9d9fc1cddc5c53a0927f62b3a37031bdf716a008328f4b0911f"
+    "date": "2026-12-13",
+    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2, Pillow 12.3.0",
+    "geometry": "PASS: all 71 parts finite, watertight, consistent winding, positive volume and nondegenerate faces; body envelope, lens centers and 2.5mm projection; actual frame recesses for three buttons, silent switch, SIM tray, Lightning and eight acoustic ports; front surfaces do not overlap; rear glass aperture and 28.84mm upper camera surface; eight Lightning contacts, notch and no Dynamic Island or USB-C.",
+    "export": "PASS: 12 GLB variants, 71 meshes and 106396 triangles after round trip; PBR materials, normals, camera UV with baseColorTexture and metallicRoughnessTexture, lit screen emissive texture/UV; watertight topology after welding normal seams.",
+    "determinism": "PASS: each of all 12 variants exported twice byte-for-byte identically; incremental recovery after command timeout. Legacy blue-off matches historical SHA256; shared model.py and ../iphone-15/model.py unchanged.",
+    "visual": "PASS for external visual-proxy scope: actual GLB imports rendered in VTK under unchanged R001 soft/contrast rigs at 1280x1600 and downsampled to 640x800. Inspected same-scale v1/v2 sheets, six off colors and six lit screens under both rigs, edge/detail sheets. Rejected initial flat optical discs, separate-looking plateau, surface-overlay buttons, then revised lens junction and glass overlap to reduce fine rim artifacts. Rejected separate matte top as sticker-like; final continuous mesh with procedural pigment and roughness maps follows rounded-square distance field. Compared Apple dimensional drawings and blue phone photographs; 33.97mm base, 28.84mm plateau top, continuous shoulder, smaller 13.69mm lens rims, actual visible recessed optics, coherent material transition, Lightning sleeve and perforated grilles. Dark midnight finish loses subtle details in contrast rig; fine grazing edges can still alias. Optics and finishes are approximations, not measured optical transmission or color calibration.",
+    "tested_git_blobs": {
+      "model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "model_v2.py": "e51c24e96e0990be1ecda095e67b2d059f73ce42",
+      "test_v2.py": "4cf5c088cafc2057cf819cdd957b4930b133015c",
+      "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
     },
-    "family_refactor": {
-      "date": "2026-12-12",
-      "previous_model_blob": "804eb25393df9cde322ef60e84ba642720ed11b1",
-      "current_model_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
-      "result": "PASS: R002 all 6 colors x 2 screen states exported byte-for-byte identical against version 1.0.0; original R002 tests and R001 tests pass. R003 optional fields do not affect default PROFILE_13."
+    "legacy_baseline_blue_off_sha256": "85af54894deb10c9d20b1fe8f357020f4e9c310a03230612244284026e1e79b9",
+    "variant_sha256": {
+      "blue-off": "021a06dade8504eeaeedb51af58b6814c06653f65810ba8cb98b1ee2e61d6af2",
+      "blue-on": "6a5240db4c43a28fcdff9f7097698459bc26bf8229290fcf180865ab0cf955fa",
+      "midnight-off": "aa758a03e93b237be2b48e8eab8214784596129fc1940098251a5fdb8bd5b9ce",
+      "midnight-on": "b3fe5c37315b6655b82c702dd9210282cf645e4746440a150db00774c48c2c35",
+      "starlight-off": "d343b9718918f71847411ce1f1a6b876fcd780700863428e66780d2ba753e995",
+      "starlight-on": "f40914d714b20ca01383ecba718566c1547c77097d6a1608f1b887cbf0a97d82",
+      "pink-off": "a17ec16cbe24162594ad36033c7cea4bdc23cf88ae9e08502af320f54ad07a5e",
+      "pink-on": "6a21779f720185b3c00381fc6a98ecf059d9121f7ceb144123be94804d0462bd",
+      "red-off": "5fc7cc36099a126ae61dc9519b91692bf15f4502f4c32502cecf072947da2ba8",
+      "red-on": "731b7da746ac62de236e34eb5b1560ac3815333fdb868d8e8fcb17a12b31889d",
+      "green-off": "96a9a42faffb8072bb41dbe3f7a4c5eca94d9ef30692a6eb3cc653442fc2135d",
+      "green-on": "109d898919f73fe92a887faed47b47fa1f09a1b7c285a19e61bc296edd3c02a7"
     },
-    "r004_shared_source_regression": "All twelve variants regenerated; SHA-256 matched prior QA. Shared primitives unchanged."
+    "render_sha256": {
+      "comparison-soft.png": "6c5400c6d440cc1c880bceefd950ca82f596af7702f216c86c545ce3f08a1f42",
+      "comparison-contrast.png": "b69b57de949eb2625206226bab32798812df7f1c8e283b6b303deb3c566ec823",
+      "colors-soft.png": "b835a0f434141956e8066fca0737d8afa18a081d1e9fdaf969669721bb6b5bb9",
+      "colors-contrast.png": "f0603896b2c613e3388d16355fe100e7fc440dba7694202f1b36c72c4ae18ca2",
+      "lit-soft.png": "5ce83d584fbc71dbc74990fd130df61aafbb58f76fd6fc48c102b1416c86383b",
+      "lit-contrast.png": "ae35d687cf8b02ac349640079902a280047219f7fe64523fa5bf883273207aa2",
+      "edge-comparison.png": "3a1424dbfa36f2367cc4522eecc776f9ecf4906299b7b730f4cc3bd42b6565cf"
+    }
   },
   "limitations": [
-    "Nominal body envelope based on manufacturer data; local radii, dimensions and finishes approximate.",
-    "Global layout with SIM tray, no US-only mmWave window. SIM eject mark and switch/button seams are visual details, not fully machined cutouts.",
-    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation, or game LOD.",
-    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
-    "Shared R001 primitives required from the same repo; no external application or network needed."
-  ]
+    "External unbranded visual proxy, no Apple logo or official wallpapers",
+    "Global layout with SIM tray, no US-only mmWave window; approximate local dimensions and recesses, not certified mechanical geometry",
+    "Opaque PBR visible-depth optical approximation; no physical refraction, colorimetric calibration or internal components",
+    "Separate components with intentional internal contacts/intersections; not a single printable solid",
+    "Fine grazing edges can alias; dark midnight finish has weak contrast under contrast rig",
+    "Full RenderStudio integration, case fit with updated visual mesh, and game LOD not tested; unchanged family base retained for R003 and other dependent models"
+  ],
+  "shared_base": "model.py"
 }
