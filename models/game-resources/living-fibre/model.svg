@@ -1,19 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Living fibre</title>
-  <polygon fill="#21874c" points="31,58 34,45 29,37 19,30 21,25 34,34 39,42 43,31 49,20 53,22 46,36 42,46 38,58"/>
-  <polygon fill="#267b49" points="6,9 16,7 27,9 36,15 40,23 39,32 34,38 24,36 15,31 9,23 6,16"/>
-  <polygon fill="#68ff91" points="6,9 16,7 27,9 36,15 40,23 39,32 34,38 28,25 18,16"/>
-  <polygon fill="#42c977" points="6,9 18,16 28,25 34,38 24,36 15,31 9,23 6,16"/>
-  <polygon fill="#b2ffd0" points="9,10 20,15 29,22 35,31 38,39 35,40 30,30 24,23 17,17"/>
-  <polygon fill="#237847" points="20,18 18,10 21,11 24,21 31,26 34,19 36,22 34,31 31,29"/>
-  <polygon fill="#237847" points="12,22 14,25 26,25 25,22"/>
-  <polygon fill="#237847" points="23,33 27,35 33,33 30,30"/>
-  <polygon fill="#267b49" points="37,45 34,35 36,24 42,15 51,9 58,7 58,19 56,30 50,39 44,44"/>
-  <polygon fill="#55df83" points="37,45 34,35 36,24 42,15 51,9 58,7 48,24 42,36"/>
-  <polygon fill="#349d60" points="58,7 58,19 56,30 50,39 44,44 37,45 42,36 48,24"/>
-  <polygon fill="#a4ffbd" points="57,9 49,25 43,37 39,46 36,47 40,35 46,23"/>
-  <polygon fill="#207744" points="40,23 42,20 50,21 48,24"/>
-  <polygon fill="#207744" points="48,27 55,30 53,33 46,30"/>
-  <polygon fill="#207744" points="44,35 47,39 43,42 40,39"/>
-  <polygon fill="#83ffa2" points="37,45 39,43 37,52 35,57 32,58 34,49"/>
+  <title>Living fibre – emerald vascular sprig</title>
+  <defs>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2=".25">
+      <stop stop-color="#075738"/><stop offset=".42" stop-color="#42c980"/><stop offset=".68" stop-color="#a4f9ab"/><stop offset="1" stop-color="#227149"/>
+    </linearGradient>
+    <linearGradient id="left" x1=".04" y1=".05" x2=".83" y2=".96">
+      <stop stop-color="#c0f6a0"/><stop offset=".3" stop-color="#70da8b"/><stop offset=".61" stop-color="#299b60"/><stop offset="1" stop-color="#105f48"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".18" y1=".14" x2=".86" y2=".83">
+      <stop stop-color="#9bf9ac"/><stop offset=".27" stop-color="#58d992"/><stop offset=".58" stop-color="#209a68"/><stop offset="1" stop-color="#105941"/>
+    </linearGradient>
+    <linearGradient id="foldL" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#145d42" stop-opacity=".04"/><stop offset=".65" stop-color="#12563f" stop-opacity=".32"/><stop offset="1" stop-color="#073b32" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="foldR" x1="0" y1=".3" x2="1" y2=".8">
+      <stop stop-color="#c1ffc3" stop-opacity=".35"/><stop offset=".55" stop-color="#87ffad" stop-opacity=".08"/><stop offset="1" stop-color="#d4ffe3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rib" gradientUnits="userSpaceOnUse" x1="30" y1="48" x2="23" y2="9">
+      <stop stop-color="#77d996"/><stop offset=".57" stop-color="#c0ffc0"/><stop offset="1" stop-color="#eeffcf"/>
+    </linearGradient>
+  </defs>
+  <!-- Stem and two vascular branches; deliberately continuous through the node. -->
+  <path d="M26.9 59.4 C27.4 52.3 29.5 46.7 32.2 40.1 C35.4 32.8 39.9 27.1 46.8 20.5 L49.5 23.1 C43.3 29.7 39.1 35.6 36.3 42.8 C33.9 49.2 33.2 54.9 33.3 58.8 Q30 61 26.9 59.4Z" fill="url(#stem)" stroke="#073d2d" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M32.3 45.8 C29 39.6 24.9 34.3 18.9 29.9 L21 26.6 C27.5 31.2 31.8 36.4 35.3 42.5Z" fill="url(#stem)" stroke="#13593e" stroke-width=".8"/>
+  <!-- Rear leaf: naturally tapering blade and rolled lower half. -->
+  <path d="M34.3 37.3 C21.8 42.8 10.1 34.2 7.3 24.4 C5.9 19.5 6.5 13.2 3.9 8.8 C12.1 11.6 20.2 6.7 27.1 11.5 C35.7 16 40.1 26.8 34.3 37.3Z" fill="url(#left)" stroke="#164c37" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M3.9 8.8 C11.1 17.4 22.8 20.2 34.3 37.3 C21.8 42.8 10.1 34.2 7.3 24.4 C5.9 19.5 6.5 13.2 3.9 8.8Z" fill="url(#foldL)"/>
+  <path d="M8.1 12 C14.2 14 19.7 11 25.9 14.3 C30.9 16.9 34.2 21.3 35.2 26.5" fill="none" stroke="#d3ffbf" stroke-width=".8" stroke-linecap="round" opacity=".61"/>
+  <g fill="#d3fbb1" opacity=".59">
+    <path d="M15.8 18.7 Q13.7 15.2 14.5 12.1 Q14.6 15.5 16.7 19.2Z M22 23.2 Q20.8 18.2 20.6 13.8 Q22.5 18.8 23.1 24.1Z M27.2 28.1 Q28.6 22.8 27.9 18.5 Q30 23.1 28.3 29Z"/>
+    <path d="M16 18.1 Q12.5 20.4 9 18.5 Q12.5 19.3 15.2 17.5Z M22.5 22.6 Q16.7 26.7 10.3 24.5 Q16.6 25.3 21.3 22Z M27.9 27.6 Q21.9 32.6 16.7 31.2 Q22.4 31.3 27 26.9Z M31.9 32.3 Q28.5 36.1 24.2 35.7 Q28.1 35.2 31.2 31.6Z"/>
+  </g>
+  <g fill="none" stroke="#d8fbc0" stroke-width=".24" stroke-linecap="round" opacity=".25">
+    <path d="M14 24.8 Q14.3 22.5 12.6 20.9 M19 24.3 Q16.4 21.6 16 18.9 M22.3 30 Q20.3 27.5 19.3 25.5 M24.4 27.9 Q26.2 23.9 24.3 21.6 M28.8 34.4 Q25.9 32.7 25.5 30.1"/>
+  </g>
+  <path d="M34.5 38 C28.4 28 20.2 21.4 8.2 12.9 C18.2 18.8 28.6 25.6 35.4 36.4Z" fill="url(#rib)"/>
+  <!-- Front leaf is taller, more erect and brightly lit on its raised half. -->
+  <path d="M35.8 44.1 C29.3 37.3 29.6 27.7 34.2 19.2 C39.9 8.6 49.8 8.1 59.2 4.1 C55.5 11.6 61.2 20.3 56.9 30.1 C53.1 38.8 44.7 44.7 35.8 44.1Z" fill="url(#right)" stroke="#104832" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M35.8 44.1 C29.3 37.3 29.6 27.7 34.2 19.2 C39.9 8.6 49.8 8.1 59.2 4.1 C47.5 14.5 40.2 29.3 35.8 44.1Z" fill="url(#foldR)"/>
+  <path d="M35.8 44.1 C45.1 38.1 51.8 30.7 57.1 18.6 C57.8 23.3 55.8 31.2 50.8 35.8 C46.3 40.6 41.3 43.1 35.8 44.1Z" fill="#0c543e" opacity=".23"/>
+  <path d="M35.6 39.5 C32.1 33.9 32.7 25.1 37.2 18.6 C41.2 12.8 48.5 10 54.8 7.4" fill="none" stroke="#d7ffca" stroke-width=".85" stroke-linecap="round" opacity=".65"/>
+  <g fill="#d6ffc4" opacity=".68">
+    <path d="M48.8 16.7 Q45.5 15.8 44.6 13.5 Q46.4 15.2 49.5 15.8Z M44.7 22.5 Q40.3 20.6 39.6 17.4 Q41.6 20.1 45.3 21.4Z M41.3 28.9 Q36.8 26.4 36.5 22.7 Q38 25.9 42 27.6Z M38.7 35.2 Q35.1 32.6 34.9 28.7 Q36.3 32.2 39.4 34Z"/>
+    <path d="M48.5 16.6 Q53.4 16.2 55 12.8 Q52.7 15.5 49.2 15.6Z M44.2 22.4 Q51.9 22.4 55.8 18.6 Q51.5 21.3 44.9 21.2Z M40.8 28.9 Q49.4 30.1 54.6 25.6 Q48.9 28.7 41.5 27.7Z M38.1 35.3 Q45.5 37.1 50.2 32.5 Q45 35.8 38.8 34.1Z"/>
+  </g>
+  <g fill="none" stroke="#c6ffbe" stroke-width=".28" stroke-linecap="round" opacity=".28">
+    <path d="M47.7 21.6 Q50.3 19.3 50.6 16.4 M52.5 20.7 Q53.3 22.5 52.3 24.7 M45.7 28.8 Q47.9 26.2 47.8 22 M49 28.1 Q50.5 29.5 49.6 31.6 M42.6 35.5 Q45.2 32.7 44.8 29.2 M37.3 30.8 Q38.6 28.6 38.3 26.2 M42.5 19.7 Q44.3 17.9 43.4 15.9"/>
+  </g>
+  <path d="M35.4 44.5 C39 28.1 47.1 13.9 57.1 6.6 C48.1 16.3 41.7 29.6 37.6 44.2Z" fill="url(#rib)"/>
+  <path d="M29.2 57.2 Q30.3 49.5 34.9 41.3" fill="none" stroke="#b6f9af" stroke-width=".65" stroke-linecap="round" opacity=".73"/>
 </svg>
