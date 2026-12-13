@@ -1,10 +1,10 @@
 {
   "id": "R014",
-  "version": "1.0.0",
+  "version": "2.0.0-review",
   "name": "Living fibre",
   "name_ru": "Живое волокно",
   "category": "Игровые ресурсы / растения",
-  "status": "accepted",
+  "status": "review",
   "scope": "Standalone SVG resource and derived Go Canvas adapter",
   "license": "NOASSERTION",
   "model": "model.svg",
@@ -14,19 +14,23 @@
     64,
     64
   ],
-  "base_color": "#68ff91",
   "provenance": {
     "project": "MatteoAq/AxiomFall",
     "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
     "source": "ui_icons.go/componentIcon(1)",
     "source_blob": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
-    "reference": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+    "previous_version": "af495b10ba490e3a97cf29e3b9ddf8f179d76c61",
+    "previous_acceptance": "revoked by owner 2026-12-13; inadequate visual quality",
+    "references": [
+      "https://www.pexels.com/photo/close-up-of-green-leaf-showing-detailed-veins-35976124/",
+      "https://alchemy-factory-codex.com/items/all/",
+      "https://fortressside.itch.io/hi-def-herb-leaves"
+    ]
   },
   "metrics": {
-    "polygons": 16,
-    "svg_bytes": 1377,
-    "adapter_bytes": 571,
-    "generated_go_bytes": 3708
+    "svg_bytes": 5309,
+    "adapter_bytes": 3380,
+    "generated_go_bytes": 148723
   },
   "qa": {
     "date": "2026-12-13",
@@ -39,22 +43,28 @@
       256
     ],
     "renderer_checks": 18,
-    "geometry": "PASS: all polygons valid, positive area",
-    "cairo": "PASS: repeat bytes, connected masks and margins",
-    "chromium": "PASS: connected masks and margins; max mean RGB channel delta 1.951389/255",
-    "native": "PASS: compiled standalone Canvas fixture, repeat bytes, connected masks and margins, integer/fractional translation, cache, clipping and zero radius",
-    "visual": "PASS: actual SVG and Go raster sheets inspected; fixed invalid polygons; 12 px detail merges",
-    "svg_sha256": "0c870db0e23ad3510eb7ec4e093d4aa79b6bebe40485e220a5b8ae1c38ac05c6",
-    "generated_go_sha256": "4050c3b146e28f4f31035a1bc7253af8bf22c2154958a7bc325f6850c3ebda86"
-  },
-  "commands": {
-    "export": "python export_go.py > component_fibre.go",
-    "qa": "python review.py"
+    "browser_max_mean_rgb_delta": 2.75,
+    "go_max_mean_rgb_delta": 2.6805555555555554,
+    "technical": "PASS: rendered SVG and Go fixture, connected masks, border bounds, determinism, translation, fractional positions, cache, clipping, zero radius",
+    "visual": "Before/after and native sheet inspected; curves, gradients, tapered branching veins and secondary details revised after first iteration; artistic acceptance remains open pending new audit.",
+    "sha256": {
+      "svg": "009fbf6a66d4180cd26e79a4565ade9f2c2d80718c621ae306304be577e85688",
+      "go": "f0cd97535852b679910b56955ef302462fb779522d7d295fad0eafafa01029c5",
+      "review": "b38ae0af902011235efb9aa3f88cce26f4fd9103c266f321d18ed757b971e3e1",
+      "native_review": "559ea09a1970b399055905ed29d0c4331c56b695810d20d00ecc2e4c99ff06d8"
+    },
+    "tested_git_blobs": {
+      "model.svg": "880bf9a37023e07666571264467569920b5fe597",
+      "export_go.py": "f118673caa9578e4c892b243f3878523d4a19b66",
+      "review.py": "8df0100f73c47360f290ca3487d88eec98845874",
+      "native_fixture.go": "889fd9c8aa7d1f00a17be80d596416850de887bf"
+    }
   },
   "limitations": [
+    "Artistic re-acceptance still open",
     "Full Pixels integration and performance not tested",
-    "No quantitative sibling glyph comparison",
-    "12px details merge",
-    "Not a 3D mesh"
+    "Sibling visual consistency still under audit",
+    "12px secondary detail merges",
+    "Native raster source is 512px; SVG itself is resolution-independent"
   ]
 }
