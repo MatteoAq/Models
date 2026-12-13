@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 import model as base
 import model_v2 as v2
 from audit_preview import render,sheet
-SIZES=(63,86276)
+SIZES=(65,107780)
 BASE_SHA='7e3effec6671b533f6d9fb3c411ef4aa74e04d7fcc0459c7c49e1dd7bd9f50af'
 def sha(data):return hashlib.sha256(data).hexdigest()
 def export(s):return v2.glb_scene(s).export(file_type='glb',include_normals=True)
