@@ -1,14 +1,14 @@
 {
   "id": "R013",
-  "version": "1.0.0",
+  "version": "2.0.0-review",
   "name": "Layered mineral substrate",
   "name_ru": "Слоистый минеральный субстрат",
   "category": "Игровые ресурсы / минералы",
-  "status": "accepted",
+  "status": "review",
   "scope": "Standalone 2D vector resource; optional generated Go Canvas adapter, not integrated into Pixels",
   "license": "NOASSERTION",
   "model": "model.svg",
-  "format": "SVG, opaque polygon facets on transparent background",
+  "format": "SVG with deterministic projected laminae, gradients and clipped microfacets",
   "viewBox": [
     0,
     0,
@@ -44,28 +44,32 @@
     },
     "references": [
       "https://www.bluestacks.com/apps/strategy/infinitode-2-tower-defense-on-pc.html",
-      "https://github.com/Anuken/Mindustry/issues/6370"
+      "https://github.com/Anuken/Mindustry/issues/6370",
+      "https://www.si.edu/object/muscovite%3Anmnhmineralsciences_17221027",
+      "https://vivescortadaimport.com/mineral-dictionary/minerales/moscovita/index.php",
+      "https://commonminerals.esci.umn.edu/minerals-g-m/muscovite"
     ],
-    "note": "Independent redraw based on the user’s existing original glyph; no external game assets or image generation. Other original glyphs included only as test fixtures. Source project unchanged."
+    "note": "Independent redraw based on the user’s existing original glyph; no external game assets or image generation. Other original glyphs included only as test fixtures. Source project unchanged.",
+    "previous_version": "4c8bd0b74ffc30ff0f7a44a1809581da62706c26"
   },
   "metrics": {
-    "facets": 11,
-    "layers": 3,
-    "svg_bytes": 1292,
-    "exporter_bytes": 3986,
-    "generated_go_bytes": 3123,
+    "generator_bytes": 7737,
+    "svg_bytes": 80100,
+    "vector_paths": 636,
+    "layer_intervals": 10,
+    "exporter_bytes": 5694,
+    "generated_go_bytes": 278705,
     "native_fixture_bytes": 7732,
-    "test_bytes": 4755,
-    "review_bytes": 3036
+    "test_bytes": 7436
   },
   "commands": {
+    "generate": "node generate.cjs > model.svg",
     "native_export": "python export_go.py > component_substrate.go",
-    "test": "python test_model.py --out qa --chromium /usr/bin/chromium",
-    "review": "python review.py qa review.png"
+    "test": "python test_model.py --out qa --before /tmp/r013-v1.svg",
+    "review": "python review.py qa --before /tmp/r013-v1.svg"
   },
   "qa": {
     "date": "2026-12-13",
-    "environment": "Linux, Python 3.13.5, Pillow 12.3.0, CairoSVG 2.8.2, Playwright 1.57.0, Chromium 144.0.7559.96, Go 1.23.2",
     "sizes_px": [
       12,
       20,
@@ -75,46 +79,39 @@
       256
     ],
     "renderer_checks": 18,
-    "geometry": "PASS: eleven polygon facets, nondegenerate, valid simple polygons; connected mask and unclipped margins at six SVG and native raster sizes.",
-    "cairo": "PASS: six sizes, byte-identical repeat exports.",
-    "chromium": "PASS: six sizes; max mean absolute RGB channel difference from CairoSVG after compositing on #12171c is 2.93/255.",
-    "native": "PASS: six sizes, compiled Go fixture, deterministic repeated PNGs, integer/fractional position, clipping, zero radius, repeat-cache and translation checks; distinct from all five other original component silhouettes, maximum IoU 0.885, grayscale difference >10 for every comparison.",
-    "visual": "PASS: actual raster outputs opened and inspected, initial seam width corrected, then supersampling added after native pixel discontinuities. Final review sheet inspected. 12 px has reduced detail. Context example is a reconstruction, not a game screenshot.",
-    "previous_models": "No previous library source files modified. Pixels repository not changed.",
+    "geometry": "PASS: 636 valid nondegenerate paths; deterministic generator; single opaque master silhouette; no holes or detached overdraw outside one-pixel AA margin at 640px.",
+    "browser_max_mean_rgb_delta": 4.736111111111111,
+    "go_max_mean_rgb_delta": 0.3988189697265625,
+    "technical": "PASS: CairoSVG, Chromium and Go at all six sizes, deterministic repeat, translation, cache, fractional positions, clipping and zero radius.",
+    "visual": "Inspected actual draft, macro-refined, geometry comparison, laminae comparison, final macro, edge crop, native review, three backgrounds and family comparison. Rejected decorative zigzag traces and separately shaded column facets. Replaced with continuous strips sharing layer boundaries, coherent front ridge, uneven outline, connected upper terrace and restrained microfacets. Additional thicker principal cleavage experiment produced no clear small-size improvement and was rejected. Final macro is coherent, but at 20–24px fine layers are less distinct than v1; at 12px mainly a light stone silhouette. Retain review for further targeted readability improvement.",
+    "family": {
+      "max_iou_with_original_other_glyphs": 0.8625,
+      "min_grayscale_mean_delta": 16.7425,
+      "fibre_comparison": "R014 v3.1 SVG; original glyphs and R013 v2 are native Go outputs"
+    },
+    "tested_git_blobs": {
+      "generate.cjs": "a2a1db9ee5bc640decb3462279e76b8e8310a10c",
+      "model.svg": "b467ba87b3e2dc10a6e080247c7c32b5e0b20473",
+      "export_go.py": "89045798b3eaff213879236b3f414cc63a6cff0d",
+      "test_model.py": "005df619c71c508a70e11edcbf715eae27470024",
+      "native_fixture.go": "8014d3262cef9dd94b14ed85d54f651dfb7fe66d"
+    },
     "sha256": {
-      "svg": "9dec7e89689ae58a4e711b0cdcf07cc26be934ca814c069bfbf14769d80dddb0",
-      "generated_go": "5592ae822dac999c7002af53f6aa9be5e9b470926e2175752bc204495c816c7a",
-      "review": "d9182a916c1b6d5e752de415bb4496179e9dbfd7db4aa9d95b9a8763406f7c56",
-      "cairo": {
-        "12": "674ebd6a174840b3ce9d7d343632a336d002b5d806593cdfe8fd30c0cadb65eb",
-        "20": "c07db861a20f566a0b731305eb5cc89e3b184ab525b3e010680648fe35182914",
-        "24": "632bcd3427b37e1686ad9aa198878d3e780ea3f8642edc41ae95beb7a869462a",
-        "32": "7f1be8309f89506e8fc3102b6a565ac9f7a8a058d8e0fa9e3b7517bd6c0801a6",
-        "64": "97a700f777ac825b27e631b647c9d600f1e1cae3979ad4e208c9a0397d752e9e",
-        "256": "2b139553ad79f1908bc629df41d2b84cfc2001c72361a3e1f6f954de0bad3f67"
-      },
-      "browser": {
-        "12": "41635f71a56201ee42d39629ae7341325c8aef33de8dbc71c6e8cbe86e29d088",
-        "20": "f8cbf755d8abb88de3c83a6348af6b7d3534b37524867611035eb1355a64d844",
-        "24": "5e27a94d0c577115a3138c6d3945734eb825b7b7f83b73105821f670c45ecfb8",
-        "32": "7f7ed636d06e7a9b644cb8088ebce983cbefa68392424ceb653f3cc41dc61297",
-        "64": "b36ef4bde2309234b477364036655cdfa4cd942b97704a868cb921cc8e340a70",
-        "256": "c9c603b4231a09cd379689a69e50f33584946d7c9a1792085bff59acc3910cf6"
-      },
-      "native": {
-        "12": "1521aa69b5727e40af9f8c986176c27b4c987aa1f7329524d050f624313b76dd",
-        "20": "95e2a8badedc6ad47d17b338b51c2023cd492ad5e8e9ddcb81435b2c58d5fc97",
-        "24": "39f535dc9f55f8baf77bf618a79608d07fe3e3dfe2fd6d8530d6ddecd75ed813",
-        "32": "15156eb47abaf531281fac12e42a211255b59d3a444ff7f34a8e75dfdfdcae6b",
-        "64": "c481b44800751acb19a3c230fa776e3feca659f71e576a604b8bcce32d209329",
-        "256": "0d9287e7c21cdd12afd74352474a7458283219641ea603b2cfb1549471142a72"
-      }
+      "svg": "465baa75c352c9f2b8e7a31d2fd5a0ff41dd0ad21bd3e11458018e7c8475ccf1",
+      "go": "535a74e73d61ee75c1ef2805f9dc5c380b4b8489ef06bc33e1ee647838734abd",
+      "macro": "9557048279c21658177c58e1ec16b1c0cbe144d79a377ecb7f1bafa2f5b178f6",
+      "edges": "6264dc28c96b8ce52e48fdb3676b6ace10cceee937d4ef5908e0f020ffdd82b0",
+      "review": "3c85aaadcbbb44161a774bc16915ea0e1667e90a7431576e0bdb7e886761a285",
+      "native_review": "2c9e668de63a01ab3bf2003dc224090e0f291e8237b7b5a4bc9ee75838f2b18e",
+      "backgrounds": "d2f951001069f8dff084090f127a7c751e1dfeaba135fd91f2b5968298d77e45",
+      "family": "7af5e8efb0be32ba627feadecd520510180c6a106ab0dd226fe3eed37cc4a33e"
     }
   },
   "limitations": [
-    "Standalone vector asset only; no full Pixels integration or in-game performance test.",
-    "Native fixture adapts the source Canvas raster routines; it is not the entire game renderer.",
-    "Designed for dark game UI; small details at 12 px merge.",
-    "No physical mineral measurements, 3D mesh, game-field texture or unrelated resources."
-  ]
+    "Review remains open: principal cleavage readability at 20–24px needs improvement",
+    "Full Pixels integration and performance not measured",
+    "SVG is a stylized mica-inspired game asset, not a mineralogical reconstruction or 3D mesh",
+    "Go uses direct small atlas and area-integrated 512px source for fractional/larger sizes; about 4.2MB summed-area table excluding textures/cache"
+  ],
+  "generator": "generate.cjs"
 }
