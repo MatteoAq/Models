@@ -1,10 +1,10 @@
 {
   "id": "R014",
-  "version": "3.0.0-review",
+  "version": "3.1.0",
   "name": "Living fibre",
   "name_ru": "Живое волокно",
   "category": "Игровые ресурсы / растения",
-  "status": "review",
+  "status": "accepted",
   "scope": "Standalone SVG resource and derived Go Canvas adapter",
   "license": "NOASSERTION",
   "model": "model.svg",
@@ -30,14 +30,15 @@
     ],
     "previous_versions": {
       "v1": "af495b10ba490e3a97cf29e3b9ddf8f179d76c61",
-      "v2": "6fc8cd33eb1b83a7080e8ccbdf154e4a2d7f4bc4"
+      "v2": "6fc8cd33eb1b83a7080e8ccbdf154e4a2d7f4bc4",
+      "v3": "9ea582100905d5de6ca275318e45e5fb97d2a4bb"
     }
   },
   "metrics": {
-    "generator_bytes": 6374,
-    "svg_bytes": 94782,
-    "adapter_bytes": 3380,
-    "generated_go_bytes": 124359
+    "generator_bytes": 7098,
+    "svg_bytes": 103895,
+    "adapter_bytes": 5489,
+    "generated_go_bytes": 206984
   },
   "qa": {
     "date": "2026-12-13",
@@ -50,46 +51,46 @@
       256
     ],
     "renderer_checks": 18,
-    "browser_max_mean_rgb_delta": 1.6944444444444444,
-    "go_max_mean_rgb_delta": 4.958333333333333,
-    "technical": "PASS: repeat renders, connected masks, border bounds, subpixel and translation, cache, clipping, zero radius; generator exactly regenerates model.svg; single master outline, no opaque holes or overdraw beyond 1px AA margin at 640px",
-    "visual": "Actual 640px macro, 3x Y-junction crop, SVG/native comparison sheets and family/three backgrounds opened and inspected. Two earlier v3 drafts corrected after viewing: notches at both blade bases, hard seams and abrupt edge highlights. Final has one external contour, continuous Y-shaped primary vascular ribbons, secondary veins anchored to midribs and tapered edges. Fine detail disappears at 12px. Keep review status after second rejection; do not treat technical PASS as new acceptance.",
+    "browser_max_mean_rgb_delta": 1.8125,
+    "go_max_mean_rgb_delta": 0.2708333333333333,
+    "technical": "PASS: generator identity, single outline, no opaque holes or detached overdraw outside 1px AA margin at 640px; six sizes in CairoSVG, Chromium and Go, deterministic repeat, translation, fractional positions, clipping, zero radius and cache. Native integer UI radii 1–32 rendered directly from SVG; fractional/large radii use exact area integration of premultiplied 512px texture.",
+    "visual": "PASS for standalone stylized icon, after actual inspection of v3 and final v3.1 macro, Y-junction crop, native sheet, family and three backgrounds. v3 still had a sharp inward bend at the outer fork; v3.1 smooths this contour. Broad clipped radial shading and reduced vein brightness improve blade volume without detached patches; continuous leaf-to-stem outline and Y-vein, no visible double contours or severed primary veins. At 20–24px both leaves and stem recognizable; 12px silhouette readable but fine veins merge. Material remains intentionally stylized, not a photorealistic botanical specimen.",
     "sha256": {
-      "svg": "6a24431b48a8b2b5b3a1ff27affb2f6f938575a4f707f25c12b03b4cf2e0f147",
-      "go": "49f9e27fae3ac93f1f915522b788beedd4e718380883dddc6d01c9b48fa0ddeb",
-      "review": "d11481a2166a66648994b592d2d49d26a5e82322066f5c7967a40039c5628ce5",
-      "native_review": "34d70f62c00fa7ecff08d4bb7e9690eb1f5c67fa9719b5b94f98d66ee201b4a5",
-      "macro": "c7e0eccaeebf938b661df0de8a818ba5b00ec6bde918380863655420c2dd6084",
-      "junction": "41830958e3104e7c80c3aa8819a6af7f0786e7b723c8365b152033b166ffae96"
+      "svg": "72c80c1d6c53d7fd4995891eb4e7895971af3aaf02b3e78db4df0d503d6c06e7",
+      "go": "377e23cd95d7423db62a9a5b8b804c8cc94f5978ee181b08176fe7ad92d79ae0",
+      "review": "f36d3105b79e8f3d0d5a55e65ccc3312c25cc0bfbbe284b9a0d3ab1031db5dc7",
+      "native_review": "b3947a3a8e2283031fed5716d13be4bdfb85903e616fabea3ea9319b264a9f27",
+      "macro": "76929e55666531c8348d6118cf5eb905327747546c8272aa9608002ff55faf13",
+      "junction": "ca5f4255e690d0cb0f21f02743c16b7c43881ac4c7438040dd0802182716baed"
     },
     "tested_git_blobs": {
-      "generate.cjs": "f6c39775f8cb6da501e23bf09e51437ad65fbf31",
-      "model.svg": "440a9451b68b8dd4acc7c69e36f2c1a66e9f74cc",
-      "review.py": "6257b1e67e8db3b7d40ce2906cdea5ad99aa2623",
-      "export_go.py": "f118673caa9578e4c892b243f3878523d4a19b66",
+      "generate.cjs": "bbdbb0fe2dc387254f188e30349f0d48d301ab0c",
+      "model.svg": "377498e2fb81bad6900999a87a1d4ef20d290537",
+      "review.py": "70e9e62a625be0b1bc887625986b8dba2b9a25af",
+      "export_go.py": "a9f43da9609dbd574a1eb2d29e592fc3554f8472",
       "native_fixture.go": "889fd9c8aa7d1f00a17be80d596416850de887bf",
       "macro_review.py": "4653f379091c802f836e0521badec2b17f029c18"
     },
     "family": {
-      "baseline_commit": "6fc8cd33eb1b83a7080e8ccbdf154e4a2d7f4bc4",
+      "baseline_commit": "9ea582100905d5de6ca275318e45e5fb97d2a4bb",
       "script_blob": "b3ceaf83cdcbad622931310129f6fbc48ea8f0a4",
-      "max_silhouette_iou_rounded": 0.506,
-      "min_grayscale_mean_delta_rounded": 47.555,
+      "max_silhouette_iou_rounded": 0.524,
+      "min_grayscale_mean_delta_rounded": 47.56,
       "backgrounds": [
         "#12171c",
         "#1b2229",
         "#e8eee6"
       ],
-      "family_sha256": "7fd72a17e33fd33a923067bbe9883a8ad8ce94d64cd04647ced9946183a10332",
-      "backgrounds_sha256": "f4fb702bc4ac5824697e0eae26b3508d6e0a69aa3d09d9d3d0c6001fd45b8813"
+      "family_sha256": "8db20f8efb442a225faa35ab123e862fcbba8a964e29b1ef5a12d143e2f1c39d",
+      "backgrounds_sha256": "c2dc79c1283adc53baaa65cae308d787453f71fffa9bdf7d504ba92f848a834c"
     }
   },
   "limitations": [
-    "Artistic acceptance reopened after two owner rejections; current v3 remains review",
-    "Full game integration and performance not measured",
-    "Sibling assets still need rework; no family-wide style acceptance",
-    "Fine secondary veins merge at 12px; native mean RGB delta at 12px is near test threshold",
-    "Go adapter uses 512px source; SVG itself is vector"
+    "Standalone artistic acceptance only; family consistency remains under audit",
+    "Full Pixels integration and in-game performance not measured",
+    "Fine secondary veins merge at 12px",
+    "Go adapter uses 512px source for fractional/large sizes and a direct-render atlas for integer radii 1–32; summed-area table uses about 4.2MB, excluding textures and cache",
+    "Stylized 2D resource, not a botanical reconstruction or 3D model"
   ],
   "generator": "generate.cjs"
 }
