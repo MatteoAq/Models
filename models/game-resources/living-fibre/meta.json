@@ -1,10 +1,10 @@
 {
   "id": "R014",
-  "version": "2.0.0-review",
+  "version": "2.0.0",
   "name": "Living fibre",
   "name_ru": "Живое волокно",
   "category": "Игровые ресурсы / растения",
-  "status": "review",
+  "status": "accepted",
   "scope": "Standalone SVG resource and derived Go Canvas adapter",
   "license": "NOASSERTION",
   "model": "model.svg",
@@ -46,7 +46,7 @@
     "browser_max_mean_rgb_delta": 2.75,
     "go_max_mean_rgb_delta": 2.6805555555555554,
     "technical": "PASS: rendered SVG and Go fixture, connected masks, border bounds, determinism, translation, fractional positions, cache, clipping, zero radius",
-    "visual": "Before/after and native sheet inspected; curves, gradients, tapered branching veins and secondary details revised after first iteration; artistic acceptance remains open pending new audit.",
+    "visual": "PASS for standalone stylized resource: inspected before/after, native family and three backgrounds; organic asymmetric silhouettes, continuous curving veins, clear leaf overlap and stem; gradients and edge highlights establish volume without blocky facets; readable at 20–24 px. Family consistency with future redesigned resources remains subject to audit.",
     "sha256": {
       "svg": "009fbf6a66d4180cd26e79a4565ade9f2c2d80718c621ae306304be577e85688",
       "go": "f0cd97535852b679910b56955ef302462fb779522d7d295fad0eafafa01029c5",
@@ -58,10 +58,30 @@
       "export_go.py": "f118673caa9578e4c892b243f3878523d4a19b66",
       "review.py": "8df0100f73c47360f290ca3487d88eec98845874",
       "native_fixture.go": "889fd9c8aa7d1f00a17be80d596416850de887bf"
+    },
+    "family": {
+      "baseline_commit": "097397ac666b1b6a1ca2d24ee41ca2a61f6799f9",
+      "script_blob": "b3ceaf83cdcbad622931310129f6fbc48ea8f0a4",
+      "native_sizes_px": [
+        12,
+        20,
+        24,
+        32,
+        64,
+        256
+      ],
+      "max_silhouette_iou": 0.624,
+      "min_grayscale_mean_delta": 40.623,
+      "backgrounds": [
+        "#12171c",
+        "#1b2229",
+        "#e8eee6"
+      ],
+      "family_sha256": "faf78635104cfc5c85c6b856f944c849fe4e00e67561a868e5b69d7e06274ef0",
+      "backgrounds_sha256": "f6cce72500a22969c2a5b2cbb6d741590a0ef31b397db3dfc3271cfcd922b6be"
     }
   },
   "limitations": [
-    "Artistic re-acceptance still open",
     "Full Pixels integration and performance not tested",
     "Sibling visual consistency still under audit",
     "12px secondary detail merges",
