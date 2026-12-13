@@ -1,0 +1,120 @@
+{
+  "id": "R013",
+  "version": "1.0.0",
+  "name": "Layered mineral substrate",
+  "name_ru": "Слоистый минеральный субстрат",
+  "category": "Игровые ресурсы / минералы",
+  "status": "accepted",
+  "scope": "Standalone 2D vector resource; optional generated Go Canvas adapter, not integrated into Pixels",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "format": "SVG, opaque polygon facets on transparent background",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "center": [
+    32,
+    32
+  ],
+  "base_color": "#e2e9f2",
+  "ui_backgrounds": [
+    "#12171c",
+    "#1b2229"
+  ],
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "project_commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "project_version": "Pixels 0.32 TEST R5",
+    "source": "ui_icons.go / componentIcon(0)",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "render.go": "f785664aa39de68eebd2255de4ff18eb4b5d80ae",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "components.go": "bdb4ea37655bbf85cafc09d8020124bc8788cea2",
+      "research_compact.go": "d3d95afdbda82a6e0b0ccafa8942d69d461261f0",
+      "contract_ui.go": "22c406a4935027182b4f619f47d96687a90e131f",
+      "ui_icons_test.go": "53e0b9a8a9bfbc37e5a464fd8b35fc65532579ca",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de",
+      "AGENTS.md": "3c5fa275a20cea88e1770fff617930c6a8bf6254",
+      "README.md": "8dfdbc357ec40dbc5b4ef3abc9f1cc23ebbb1d4c"
+    },
+    "references": [
+      "https://www.bluestacks.com/apps/strategy/infinitode-2-tower-defense-on-pc.html",
+      "https://github.com/Anuken/Mindustry/issues/6370"
+    ],
+    "note": "Independent redraw based on the user’s existing original glyph; no external game assets or image generation. Other original glyphs included only as test fixtures. Source project unchanged."
+  },
+  "metrics": {
+    "facets": 11,
+    "layers": 3,
+    "svg_bytes": 1292,
+    "exporter_bytes": 3986,
+    "generated_go_bytes": 3123,
+    "native_fixture_bytes": 7732,
+    "test_bytes": 4755,
+    "review_bytes": 3036
+  },
+  "commands": {
+    "native_export": "python export_go.py > component_substrate.go",
+    "test": "python test_model.py --out qa --chromium /usr/bin/chromium",
+    "review": "python review.py qa review.png"
+  },
+  "qa": {
+    "date": "2026-12-13",
+    "environment": "Linux, Python 3.13.5, Pillow 12.3.0, CairoSVG 2.8.2, Playwright 1.57.0, Chromium 144.0.7559.96, Go 1.23.2",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256
+    ],
+    "renderer_checks": 18,
+    "geometry": "PASS: eleven polygon facets, nondegenerate, valid simple polygons; connected mask and unclipped margins at six SVG and native raster sizes.",
+    "cairo": "PASS: six sizes, byte-identical repeat exports.",
+    "chromium": "PASS: six sizes; max mean absolute RGB channel difference from CairoSVG after compositing on #12171c is 2.93/255.",
+    "native": "PASS: six sizes, compiled Go fixture, deterministic repeated PNGs, integer/fractional position, clipping, zero radius, repeat-cache and translation checks; distinct from all five other original component silhouettes, maximum IoU 0.885, grayscale difference >10 for every comparison.",
+    "visual": "PASS: actual raster outputs opened and inspected, initial seam width corrected, then supersampling added after native pixel discontinuities. Final review sheet inspected. 12 px has reduced detail. Context example is a reconstruction, not a game screenshot.",
+    "previous_models": "No previous library source files modified. Pixels repository not changed.",
+    "sha256": {
+      "svg": "9dec7e89689ae58a4e711b0cdcf07cc26be934ca814c069bfbf14769d80dddb0",
+      "generated_go": "5592ae822dac999c7002af53f6aa9be5e9b470926e2175752bc204495c816c7a",
+      "review": "d9182a916c1b6d5e752de415bb4496179e9dbfd7db4aa9d95b9a8763406f7c56",
+      "cairo": {
+        "12": "674ebd6a174840b3ce9d7d343632a336d002b5d806593cdfe8fd30c0cadb65eb",
+        "20": "c07db861a20f566a0b731305eb5cc89e3b184ab525b3e010680648fe35182914",
+        "24": "632bcd3427b37e1686ad9aa198878d3e780ea3f8642edc41ae95beb7a869462a",
+        "32": "7f1be8309f89506e8fc3102b6a565ac9f7a8a058d8e0fa9e3b7517bd6c0801a6",
+        "64": "97a700f777ac825b27e631b647c9d600f1e1cae3979ad4e208c9a0397d752e9e",
+        "256": "2b139553ad79f1908bc629df41d2b84cfc2001c72361a3e1f6f954de0bad3f67"
+      },
+      "browser": {
+        "12": "41635f71a56201ee42d39629ae7341325c8aef33de8dbc71c6e8cbe86e29d088",
+        "20": "f8cbf755d8abb88de3c83a6348af6b7d3534b37524867611035eb1355a64d844",
+        "24": "5e27a94d0c577115a3138c6d3945734eb825b7b7f83b73105821f670c45ecfb8",
+        "32": "7f7ed636d06e7a9b644cb8088ebce983cbefa68392424ceb653f3cc41dc61297",
+        "64": "b36ef4bde2309234b477364036655cdfa4cd942b97704a868cb921cc8e340a70",
+        "256": "c9c603b4231a09cd379689a69e50f33584946d7c9a1792085bff59acc3910cf6"
+      },
+      "native": {
+        "12": "1521aa69b5727e40af9f8c986176c27b4c987aa1f7329524d050f624313b76dd",
+        "20": "95e2a8badedc6ad47d17b338b51c2023cd492ad5e8e9ddcb81435b2c58d5fc97",
+        "24": "39f535dc9f55f8baf77bf618a79608d07fe3e3dfe2fd6d8530d6ddecd75ed813",
+        "32": "15156eb47abaf531281fac12e42a211255b59d3a444ff7f34a8e75dfdfdcae6b",
+        "64": "c481b44800751acb19a3c230fa776e3feca659f71e576a604b8bcce32d209329",
+        "256": "0d9287e7c21cdd12afd74352474a7458283219641ea603b2cfb1549471142a72"
+      }
+    }
+  },
+  "limitations": [
+    "Standalone vector asset only; no full Pixels integration or in-game performance test.",
+    "Native fixture adapts the source Canvas raster routines; it is not the entire game renderer.",
+    "Designed for dark game UI; small details at 12 px merge.",
+    "No physical mineral measurements, 3D mesh, game-field texture or unrelated resources."
+  ]
+}

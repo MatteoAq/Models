@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Layered mineral substrate</title>
+  <!-- Opaque polygon facets, ordered back to front; no raster assets or filters. -->
+  <g>
+    <polygon fill="#263541" points="32,5 55,17 59,22 58,30 55,33 58,37 57,45 53,50 32,60 8,47 5,42 7,37 5,33 5,25 8,20"/>
+    <!-- Lower bed and its shaded face. -->
+    <polygon fill="#a0afbd" points="9,39 32,51 55,39 55,44 51,48 32,57 10,45 8,42"/>
+    <polygon fill="#75899d" points="32,51 55,39 55,44 51,48 32,57"/>
+    <!-- Middle bed. The continuous dark core forms the fracture seams. -->
+    <polygon fill="#c4d0dc" points="8,28 32,41 55,29 54,33 56,36 32,47 9,35 7,32"/>
+    <polygon fill="#91a5b8" points="32,41 55,29 54,33 56,36 32,47"/>
+    <!-- Upper bed: broad bright cleavage plane, two vertical faces. -->
+    <polygon fill="#c7d4e0" points="8,21 32,32 57,21 56,27 53,29 32,37 7,25"/>
+    <polygon fill="#94a8bb" points="32,32 57,21 56,27 53,29 32,37"/>
+    <polygon fill="#e2e9f2" points="32,7 53,18 57,21 32,32 8,21 12,17"/>
+    <polygon fill="#f1f5f9" points="32,7 53,18 39,20 21,13"/>
+    <polygon fill="#d5e0eb" points="8,21 32,32 39,20 21,13 12,17"/>
+    <polygon fill="#b9c9d8" points="39,20 53,18 57,21 32,32"/>
+  </g>
+</svg>
