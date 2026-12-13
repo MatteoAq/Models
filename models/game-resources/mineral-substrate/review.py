@@ -15,7 +15,7 @@ def main():
     fontpath='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
     f=ImageFont.truetype(fontpath,15)
     canvas=Image.new('RGB',(960,440),BG);d=ImageDraw.Draw(canvas)
-    for i,(src,label) in enumerate([(args.before,'R013 v1'),(HERE/'model.svg','R013 v2'),(args.fibre,'R014 v3.1')]):
+    for i,(src,label) in enumerate([(args.before,'R013 v2'),(HERE/'model.svg','R013 v2.1'),(args.fibre,'R014 v3.1')]):
         x=8+i*320;d.text((x+10,9),label,font=f,fill='white')
         for y,b in [(34,'#12171c'),(158,'#1b2229'),(282,'#e8eee6')]:
             d.rectangle((x,y,x+305,y+117),fill=b)
@@ -24,7 +24,7 @@ def main():
                 canvas.paste(im,(x+dx,y+9+(96-n)//2),im)
     canvas.save(out/'backgrounds.png')
     canvas=Image.new('RGB',(980,390),BG);d=ImageDraw.Draw(canvas)
-    names=['Original mineral','Original fibre','Contact','Prism','Alloy','Thermal core','R013 v2','R014 v3.1']
+    names=['Original mineral','Original fibre','Contact','Prism','Alloy','Thermal core','R013 v2.1','R014 v3.1']
     for i,name in enumerate(names):
         x=i*122;d.text((x+3,10),name,font=ImageFont.truetype(fontpath,12),fill='white')
         for k,n in enumerate([256,32,24,20,12]):
