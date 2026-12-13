@@ -1,11 +1,11 @@
 {
   "id": "R002",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "iPhone 13 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
-  "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model_v2.py",
+  "scope": "external product and macro visualization; optimized mesh, not manufacturer CAD or game-specific LOD",
+  "model": "model_v21.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -42,7 +42,9 @@
       "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
       "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
       "README.md": "05a1b559b4a09be4bd30d3d62ba0ca541ea34690"
-    }
+    },
+    "optimization_baseline_commit": "8631c6168f5b906021f58116367b0b67ac9e8061",
+    "historical_v2_model": "model_v2.py"
   },
   "units": "m",
   "axis": "Z-up authoring; glTF Y-up, rear +Z",
@@ -73,37 +75,52 @@
   },
   "metrics": {
     "parts": 71,
-    "triangles": 106396,
-    "generator_bytes": 14436,
+    "triangles": 52412,
+    "generator_bytes": 15914,
     "legacy_family_generator_bytes": 18396,
     "shared_primitives_bytes": 14578,
-    "test_bytes": 6651,
-    "glb_blue_off_bytes": 3222936,
-    "glb_blue_on_bytes": 3300720
+    "test_bytes": 5900,
+    "glb_blue_off_bytes": 1855080,
+    "glb_blue_on_bytes": 1932892,
+    "glb_export_vertices": 47546,
+    "optimization_audit_bytes": 7374,
+    "previous_v2": {
+      "parts": 71,
+      "triangles": 106396,
+      "generator_bytes": 14436,
+      "legacy_family_generator_bytes": 18396,
+      "shared_primitives_bytes": 14578,
+      "test_bytes": 6651,
+      "glb_blue_off_bytes": 3222936,
+      "glb_blue_on_bytes": 3300720
+    }
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model_v2.py --color blue --screen off --out exports/iphone13-v2.glb",
-    "test": "python test_v2.py --out qa",
-    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/audit_preview.py exports/iphone13-v2.glb --out renders/r002 --rig soft",
-    "full_audit": "python test_v2.py --out qa --render"
+    "generate": "python model_v21.py --color blue --screen off --out exports/iphone13-v21.glb",
+    "test": "python test_v21.py --out qa",
+    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/audit_preview.py exports/iphone13-v21.glb --out renders/r002 --rig soft",
+    "full_audit": "python audit_optimization.py --out comparison --qa qa --geometry; python audit_optimization.py --out comparison --qa qa --materials; run both rigs and states as documented"
   },
   "qa": {
     "date": "2026-12-13",
     "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2, Pillow 12.3.0",
-    "geometry": "PASS: all 71 parts finite, watertight, consistent winding, positive volume and nondegenerate faces; body envelope, lens centers and 2.5mm projection; actual frame recesses for three buttons, silent switch, SIM tray, Lightning and eight acoustic ports; front surfaces do not overlap; rear glass aperture and 28.84mm upper camera surface; eight Lightning contacts, notch and no Dynamic Island or USB-C.",
-    "export": "PASS: 12 GLB variants, 71 meshes and 106396 triangles after round trip; PBR materials, normals, camera UV with baseColorTexture and metallicRoughnessTexture, lit screen emissive texture/UV; watertight topology after welding normal seams.",
-    "determinism": "PASS: each of all 12 variants exported twice byte-for-byte identically; incremental recovery after command timeout. Legacy blue-off matches historical SHA256; shared model.py and ../iphone-15/model.py unchanged.",
-    "visual": "PASS for external visual-proxy scope: actual GLB imports rendered in VTK under unchanged R001 soft/contrast rigs at 1280x1600 and downsampled to 640x800. Inspected same-scale v1/v2 sheets, six off colors and six lit screens under both rigs, edge/detail sheets. Rejected initial flat optical discs, separate-looking plateau, surface-overlay buttons, then revised lens junction and glass overlap to reduce fine rim artifacts. Rejected separate matte top as sticker-like; final continuous mesh with procedural pigment and roughness maps follows rounded-square distance field. Compared Apple dimensional drawings and blue phone photographs; 33.97mm base, 28.84mm plateau top, continuous shoulder, smaller 13.69mm lens rims, actual visible recessed optics, coherent material transition, Lightning sleeve and perforated grilles. Dark midnight finish loses subtle details in contrast rig; fine grazing edges can still alias. Optics and finishes are approximations, not measured optical transmission or color calibration.",
+    "geometry": "PASS: 71 parts finite, watertight, consistently wound, positive volume and nondegenerate faces; unchanged envelope, camera projection and centers, true pockets, disjoint front surfaces, identical Euler characteristic per named mesh. Sampled bidirectional maximum deviation 0.006723 mm, 583396 points on changed meshes.",
+    "export": "PASS: all 12 GLB variants, 71 meshes and 52412 triangles after import; finite position/normal/UV attributes, unit normals, bounded UV, intact materials, camera and screen maps. All previous variant material definitions and embedded image hashes identical.",
+    "determinism": "PASS: all 12 variants tested twice, then repeated with final test script; final variant SHA256 matches the actual rendered GLB. All 12 historical v2 GLB SHA256 reproduced; v1 baseline and shared family generators unchanged.",
+    "visual": "PASS for exterior visual-proxy scope: matched body, sides, camera shoulder, both optical wells and domes, grilles, buttons, Lightning, display and all six finishes. Slight differences in thin contrast specular rings; no substantial degradation in reviewed product/macro scale. No new silhouette or seam defects observed; pre-existing grazing-edge aliasing and weak midnight contrast remain.",
     "tested_git_blobs": {
       "model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
       "model_v2.py": "e51c24e96e0990be1ecda095e67b2d059f73ce42",
+      "model_v21.py": "fd7fcc6b527d40c17ada18cda36929bf30ff1d3c",
       "test_v2.py": "4cf5c088cafc2057cf819cdd957b4930b133015c",
+      "test_v21.py": "b665cf065159224e435260f90164543c3568647e",
+      "audit_optimization.py": "6593b02d0e2dfe5b854b5ae729afb457afc4cd08",
       "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
       "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
     },
     "legacy_baseline_blue_off_sha256": "85af54894deb10c9d20b1fe8f357020f4e9c310a03230612244284026e1e79b9",
-    "variant_sha256": {
+    "optimization_baseline_variant_sha256": {
       "blue-off": "021a06dade8504eeaeedb51af58b6814c06653f65810ba8cb98b1ee2e61d6af2",
       "blue-on": "6a5240db4c43a28fcdff9f7097698459bc26bf8229290fcf180865ab0cf955fa",
       "midnight-off": "aa758a03e93b237be2b48e8eab8214784596129fc1940098251a5fdb8bd5b9ce",
@@ -117,14 +134,71 @@
       "green-off": "96a9a42faffb8072bb41dbe3f7a4c5eca94d9ef30692a6eb3cc653442fc2135d",
       "green-on": "109d898919f73fe92a887faed47b47fa1f09a1b7c285a19e61bc296edd3c02a7"
     },
+    "variant_sha256": {
+      "blue-off": "af487af1f6395b87703fb85ad827b03eecaeed4d4933969c3de9921efa191e2c",
+      "blue-on": "52c329521277939ce83fb4d48c701f30e7947762d915e5bec7834d6760dd60f7",
+      "midnight-off": "b87b88821d2be4815a1f011e8191dec2e7a99857a41a3cafc468a9ee0a3e213f",
+      "midnight-on": "394cba94a896bdb5ed04a1d08f114f3873a6e703adc1e02ca2abf423b48749ba",
+      "starlight-off": "d857d497898aada61c9f5e77d2611c66b47cd4f328657a67bf63687b884fe22d",
+      "starlight-on": "eb9cc1d7ae20b211459dfc6fb257f315f6fe5531134a58b383e80d9f2a114f55",
+      "pink-off": "fc4594902a55fac5f54d5fdb1b24bf3cf662e64b88786a41bac99e2f56769ded",
+      "pink-on": "86bfb81cf3c3b19a934ea0a809b7d54dae6dd84a49c61a4d03d9e51909f196cb",
+      "red-off": "b04a855faecb58d014bd878edd16516d4e047d8f38c84a5ff9d8fcaebbbb85c9",
+      "red-on": "5d43bf129447bec805ca97b2e5ac1d5784216973b94e1322ebda184380a0dfda",
+      "green-off": "9b8743c1a537aee9aa17145b667d07b6f6e238a5d8e614d2cbb86a23251df748",
+      "green-on": "30a50e2e415f75d23f6a04b20bd866e7e842b3df566fff057acacf1fd8f50e57"
+    },
     "render_sha256": {
-      "comparison-soft.png": "6c5400c6d440cc1c880bceefd950ca82f596af7702f216c86c545ce3f08a1f42",
-      "comparison-contrast.png": "b69b57de949eb2625206226bab32798812df7f1c8e283b6b303deb3c566ec823",
-      "colors-soft.png": "b835a0f434141956e8066fca0737d8afa18a081d1e9fdaf969669721bb6b5bb9",
-      "colors-contrast.png": "f0603896b2c613e3388d16355fe100e7fc440dba7694202f1b36c72c4ae18ca2",
-      "lit-soft.png": "5ce83d584fbc71dbc74990fd130df61aafbb58f76fd6fc48c102b1416c86383b",
-      "lit-contrast.png": "ae35d687cf8b02ac349640079902a280047219f7fe64523fa5bf883273207aa2",
-      "edge-comparison.png": "3a1424dbfa36f2367cc4522eecc776f9ecf4906299b7b730f4cc3bd42b6565cf"
+      "compare-soft-body.png": "f09c23823681d515d866c1c20b10f3383963f9ed88ad331b8d33603e15921c85",
+      "compare-soft-details.png": "45cb3b37612965e16975bcff203117eea957e85ecd8fe259f7c377b3ec5f533f",
+      "compare-contrast-body.png": "f67be0fc7ca18df5b7ebbfafca6d09dc5c24e016dc6fb7a69d44ea39dd3b4f64",
+      "compare-contrast-details.png": "3623f5e71a44800ffa0d7d16c62311a6b8d0a5c7f2b7bd56a533f5304ea7ea97",
+      "colors-off-soft.png": "479acb0be28f2836da47b1586bf53aefd5357112ca99e6d956f79a4d8398942c",
+      "colors-off-contrast.png": "e7511e970b2b2425caf10e370fcd4601a600fb0fedce8b5c8d97077df7576d3c",
+      "colors-on-soft.png": "fa381203bdd2066349f6c35a26da8b4ee32d1ec328fdbcaca0c79d93ffaa0c2f",
+      "colors-on-contrast.png": "71b011439e2253f10d97640857ce3dad1cf5843a32b7057d0c1544483319a3bc",
+      "macro-soft.png": "e09d167670960644cfca4eb0135f06fc9d0ed8d6e47b467a08d7ff7344b49a32",
+      "macro-contrast.png": "606901b1d1397e210380a0a91a2f2a146b05132c42bbe4d5dd133984e85ad621"
+    },
+    "optimization_report": "optimization_report.json",
+    "previous_v2_qa": {
+      "date": "2026-12-13",
+      "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2, Pillow 12.3.0",
+      "geometry": "PASS: all 71 parts finite, watertight, consistent winding, positive volume and nondegenerate faces; body envelope, lens centers and 2.5mm projection; actual frame recesses for three buttons, silent switch, SIM tray, Lightning and eight acoustic ports; front surfaces do not overlap; rear glass aperture and 28.84mm upper camera surface; eight Lightning contacts, notch and no Dynamic Island or USB-C.",
+      "export": "PASS: 12 GLB variants, 71 meshes and 106396 triangles after round trip; PBR materials, normals, camera UV with baseColorTexture and metallicRoughnessTexture, lit screen emissive texture/UV; watertight topology after welding normal seams.",
+      "determinism": "PASS: each of all 12 variants exported twice byte-for-byte identically; incremental recovery after command timeout. Legacy blue-off matches historical SHA256; shared model.py and ../iphone-15/model.py unchanged.",
+      "visual": "PASS for external visual-proxy scope: actual GLB imports rendered in VTK under unchanged R001 soft/contrast rigs at 1280x1600 and downsampled to 640x800. Inspected same-scale v1/v2 sheets, six off colors and six lit screens under both rigs, edge/detail sheets. Rejected initial flat optical discs, separate-looking plateau, surface-overlay buttons, then revised lens junction and glass overlap to reduce fine rim artifacts. Rejected separate matte top as sticker-like; final continuous mesh with procedural pigment and roughness maps follows rounded-square distance field. Compared Apple dimensional drawings and blue phone photographs; 33.97mm base, 28.84mm plateau top, continuous shoulder, smaller 13.69mm lens rims, actual visible recessed optics, coherent material transition, Lightning sleeve and perforated grilles. Dark midnight finish loses subtle details in contrast rig; fine grazing edges can still alias. Optics and finishes are approximations, not measured optical transmission or color calibration.",
+      "tested_git_blobs": {
+        "model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+        "model_v2.py": "e51c24e96e0990be1ecda095e67b2d059f73ce42",
+        "test_v2.py": "4cf5c088cafc2057cf819cdd957b4930b133015c",
+        "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      },
+      "legacy_baseline_blue_off_sha256": "85af54894deb10c9d20b1fe8f357020f4e9c310a03230612244284026e1e79b9",
+      "variant_sha256": {
+        "blue-off": "021a06dade8504eeaeedb51af58b6814c06653f65810ba8cb98b1ee2e61d6af2",
+        "blue-on": "6a5240db4c43a28fcdff9f7097698459bc26bf8229290fcf180865ab0cf955fa",
+        "midnight-off": "aa758a03e93b237be2b48e8eab8214784596129fc1940098251a5fdb8bd5b9ce",
+        "midnight-on": "b3fe5c37315b6655b82c702dd9210282cf645e4746440a150db00774c48c2c35",
+        "starlight-off": "d343b9718918f71847411ce1f1a6b876fcd780700863428e66780d2ba753e995",
+        "starlight-on": "f40914d714b20ca01383ecba718566c1547c77097d6a1608f1b887cbf0a97d82",
+        "pink-off": "a17ec16cbe24162594ad36033c7cea4bdc23cf88ae9e08502af320f54ad07a5e",
+        "pink-on": "6a21779f720185b3c00381fc6a98ecf059d9121f7ceb144123be94804d0462bd",
+        "red-off": "5fc7cc36099a126ae61dc9519b91692bf15f4502f4c32502cecf072947da2ba8",
+        "red-on": "731b7da746ac62de236e34eb5b1560ac3815333fdb868d8e8fcb17a12b31889d",
+        "green-off": "96a9a42faffb8072bb41dbe3f7a4c5eca94d9ef30692a6eb3cc653442fc2135d",
+        "green-on": "109d898919f73fe92a887faed47b47fa1f09a1b7c285a19e61bc296edd3c02a7"
+      },
+      "render_sha256": {
+        "comparison-soft.png": "6c5400c6d440cc1c880bceefd950ca82f596af7702f216c86c545ce3f08a1f42",
+        "comparison-contrast.png": "b69b57de949eb2625206226bab32798812df7f1c8e283b6b303deb3c566ec823",
+        "colors-soft.png": "b835a0f434141956e8066fca0737d8afa18a081d1e9fdaf969669721bb6b5bb9",
+        "colors-contrast.png": "f0603896b2c613e3388d16355fe100e7fc440dba7694202f1b36c72c4ae18ca2",
+        "lit-soft.png": "5ce83d584fbc71dbc74990fd130df61aafbb58f76fd6fc48c102b1416c86383b",
+        "lit-contrast.png": "ae35d687cf8b02ac349640079902a280047219f7fe64523fa5bf883273207aa2",
+        "edge-comparison.png": "3a1424dbfa36f2367cc4522eecc776f9ecf4906299b7b730f4cc3bd42b6565cf"
+      }
     }
   },
   "limitations": [
@@ -133,7 +207,8 @@
     "Opaque PBR visible-depth optical approximation; no physical refraction, colorimetric calibration or internal components",
     "Separate components with intentional internal contacts/intersections; not a single printable solid",
     "Fine grazing edges can alias; dark midnight finish has weak contrast under contrast rig",
-    "Full RenderStudio integration, case fit with updated visual mesh, and game LOD not tested; unchanged family base retained for R003 and other dependent models"
+    "Full RenderStudio integration, case fit with updated visual mesh, and game LOD not tested; unchanged family base retained for R003 and other dependent models",
+    "Optimized tessellation preserves surface shape within sampled error vs v2, not identical thin specular reflections at extreme macro. No game performance benchmarks."
   ],
   "shared_base": "model.py"
 }
