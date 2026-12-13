@@ -1,11 +1,11 @@
 {
   "id": "R001",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "name": "iPhone 15 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "external product visualization; not manufacturer CAD, manufacturing geometry or optimized game LOD",
-  "model": "model_v2.py",
+  "model": "model_v22.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -63,56 +63,61 @@
   },
   "metrics": {
     "parts": 65,
-    "triangles": 107780,
-    "generator_bytes": 15451,
+    "triangles": 48980,
+    "generator_bytes": 16063,
     "shared_base_bytes": 14578,
-    "test_bytes": 5139,
-    "preview_bytes": 5247,
+    "test_bytes": 4207,
+    "preview_bytes": 5317,
     "requirements_bytes": 125,
-    "glb_blue_off_bytes": 3446524,
-    "glb_blue_on_bytes": 3536648
+    "glb_blue_off_bytes": 1727564,
+    "glb_blue_on_bytes": 1817700,
+    "exported_vertices": 45168
   },
   "commands": {
     "install": "python -m pip install -r requirements.txt",
-    "generate": "python model_v2.py --color blue --screen off --out exports/iphone15-v21.glb",
-    "test": "python test_v2.py --out qa",
-    "preview": "python -m pip install vtk==9.6.2 && python audit_preview.py exports/iphone15-v21.glb --out renders/r001 --rig soft",
-    "full_audit": "python test_v2.py --out qa --render"
+    "generate": "python model_v22.py --color blue --screen off --out exports/iphone15-v22.glb",
+    "test": "python test_v22.py --out qa",
+    "geometry_audit": "python audit_optimization.py --out audit --geometry",
+    "preview": "python audit_optimization.py --out audit --qa qa --rig soft",
+    "colors": "python audit_optimization.py --out audit --qa qa --rig soft --state on"
   },
   "qa": {
     "date": "2026-12-13",
-    "geometry": "PASS: all 65 parts watertight, consistently wound, finite, positive volumes, nondegenerate faces; body envelope and 3.48mm camera projection; real blind pockets for USB, acoustic ports, controls and mmWave window; no overlapping front exterior regions; rear camera plateau occupies the matching glass aperture.",
-    "export": "PASS: all 10 combinations, 65 meshes and 107780 triangles after GLB round trip; PBR materials, normals, textures and UV for lit state, topology after welding normal seams.",
-    "determinism": "PASS: every one of ten GLBs generated twice, byte-identical. Nine finished in initial command; black-on independently completed after time limit. Original shared blue-off export still matches historical SHA. Shared model.py unchanged.",
-    "visual": "PASS for external visual-proxy scope after inspecting actual GLB renders under soft and contrast rigs. v1 flat optical discs, separate-looking plateau, surface-overlay controls; v2 matching glass aperture and smooth 25-ring shoulder, improved finishes, actual pockets, recessed port/grilles, flush display regions. v2 still visually flat at soft camera macro. v2.1: outer concave optical well, separate matching-radius inner coated annulus and curved central objective, with actual depth changes. Original lighting unchanged. Compared v2 vs v2.1 at same scale and both rigs; macro and oblique views show new inner depth and changing highlights rather than flat discs. Final color sheets and lit states, front/rear/sides, top/bottom, USB-C/buttons/front detail opened and inspected. Dark finish remains subtle under contrast rig. VTK 9.6.2 offscreen, X warning did not prevent outputs. Opaque PBR visible-depth proxy, not true transmission or a photographic/optical calibration.",
+    "geometry": "PASS all 10 combinations: previous section and envelope tests, watertight topology, normals, positive volumes; bidirectional sampled surface max 0.0090763 mm across 566312 samples on changed meshes.",
+    "export": "PASS: 65 meshes and 48980 triangles, GLB round trip, normals and UV; 10 combinations. Blue-off and blue-on material definitions and image hashes unchanged.",
+    "determinism": "PASS twice per all 10 variants; rerun in two five-variant batches with final test_v22.py, hashes identical to rendered inputs. Legacy shared blue-off SHA unchanged.",
+    "visual": "PASS: actual VTK GLBs under identical soft/contrast rigs, 26 matched before/after views and 60 final color/state views; all 8 sheets inspected. Slight thin highlight differences in camera macro, no significant quality loss observed at tested scale.",
+    "variant_sha256": {
+      "blue-off": "77a1626137365155a34cf1e50bb51a90accae632aff14d2c14fe3cd4f09eb869",
+      "blue-on": "b90e255f61d08a2cf1f6ac5ab0c297dd37cdb9ac5756a819eac9f938435ef370",
+      "pink-off": "e5fdbea0cd77d782954679d6c88146a3af16812d0b53893cf274b2216a599d0c",
+      "pink-on": "961346b321251f14f0bbd52aab7d648ce8b7a7d832fe21bb40f3a6aca3c97775",
+      "green-off": "4bc763c9383f49f16cff19485a0510ead49eb5735fbecfbb76a6a8d6857d95c4",
+      "green-on": "4bbb8ff587ec79fc307b0373724cdc7761c56d048d3fe824d0fb1387f915e080",
+      "yellow-off": "53fa8cf3daceeb9a4f2d48b3cba31c4ad7cf28591568fa2aa6346ed4de35c905",
+      "yellow-on": "3cdb1464b94ae964813ed821461faf03651ac9380c2d13b5c192670086b10410",
+      "black-off": "c9835d82e295cd7ea6acf1f93dfd24b372ff6c108f22e17bb4cd1a1f544b4f5b",
+      "black-on": "0b0d355c8517a8a82f6b3c9ed1f0ab92bbe4e1529445e7001e5867c882139dd2"
+    },
+    "render_sha256": {
+      "colors-off-contrast.png": "b2818172ce2da55b06e3fa5ae75e33c701d250da0b431c7d55d2cccddfd3a398",
+      "colors-off-soft.png": "294ae61f1dd332eda9d0633e1f3f3cd1d8a2a0649649e17718f63130fdae13e7",
+      "colors-on-contrast.png": "1a8f624a784d9c39494e135ab2ab7d4ba276c4213f31925846dbb72122ae408d",
+      "colors-on-soft.png": "99f2a57a0c9427a5b016023f5f35821d69ed82e46172ed2ba7d4788951f53a4c",
+      "compare-contrast-body.png": "d2328763cde842026ad4147514b5271c61b1ec594bb7b8f6df3936290f093139",
+      "compare-contrast-details.png": "d937abf81412b7a7b9fb84533b81b493ba3f65c1bcbd8812e40e759d3a8b4fa7",
+      "compare-soft-body.png": "aab361d8fc2b5c4463bc5f09775ba927e02dd52d2b10c8806c88c11ec29028f8",
+      "compare-soft-details.png": "0f5454786c86968039f0fdf032dc67a1eee5919bdd53a68da500305fdc4e3e4f"
+    },
     "tested_git_blobs": {
       "model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
       "model_v2.py": "98ee5f8d28bdddbd4326eb3fcc05ac9821d7f7d3",
-      "test_v2.py": "8ad6d783e8093cd2fd8682eed235192240a171ad",
-      "audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
-    },
-    "variant_sha256": {
-      "blue-off": "89a4fd49315bc3e5dffe1dd792b1e07f8bbbfcb11facd86c83d4df03d1b3ff07",
-      "blue-on": "1abd64840c7cf0cbd012912ad2a6dde83cfc5626bb767f3854bd39904f26753c",
-      "pink-off": "2f9efcc7c9e2bb840cbe1b59927495170dc3dd776df65f7953971d1329d60a9c",
-      "pink-on": "5f5bd3ae0d24601ac32a3b52db8f1fc33385a0bd8602ba23646de5232f23a69a",
-      "green-off": "ff02032dadb60e8ef6506c9c3d5979ae739bf6793737591b36eb1129fef7b1a3",
-      "green-on": "8cf1a661464ef5a92ff966c3debe930503715f601b435d9c38fb154d220a4ba3",
-      "yellow-off": "1c8bc03f8a485a48cef07d0b0abd7757b902341852493d3ed5a5fa427069b361",
-      "yellow-on": "9b8b7f72c1004907b87eaa7b647ddcddf46d24b83903905bead6139b49d8a70b",
-      "black-off": "ff7a9b298f8673bbd277e2584b6d4093903d9067ade575da520c47024c7ce72f",
-      "black-on": "271d4ffff798e3f9552b61a48fad1c2e4bba61b4a9a77ad1c9803fc7c863b3c4"
-    },
-    "render_sha256": {
-      "optics-soft.png": "9fd70460ccbc16c6aa8e76fbeffd7007d2abf244d5e3246053782372b645510f",
-      "optics-contrast.png": "d39cfc8a02c355d522184eea0f56a16681aecc58854f9c1fc0814dc01f978b4d",
-      "colors-soft.png": "0fc67fc862dbdf87b622d6e78ddb567a777064fddfac5403444bbe76ab28a200",
-      "colors-contrast.png": "4e433c1460bcf4924d9d3fb6b1aab0f16ec3dc7808cdf35fc0a62e4bfd975ff8",
-      "lit-soft.png": "59f1bc5bffd8600cbc6fb5e5e5d185d85e654254a36ec1f6fdaeab4a96e8033c",
-      "lit-contrast.png": "ca631e47b56ff0e24487ae39893479bb3c30a5c7ff1d2b463529cb44f65cd8b1",
-      "edges.png": "91ac7cd4a8cb1325f16fbf7eed197beb6458462bafe4bc3f572bf865feebc54b"
-    },
-    "legacy_baseline_blue_off_sha256": "7e3effec6671b533f6d9fb3c411ef4aa74e04d7fcc0459c7c49e1dd7bd9f50af"
+      "model_v22.py": "648bae6919add0cfbb75a80abe91018f87156b2b",
+      "test_v22.py": "d2450e2d9ff52dd82d33ad5256fb3be4f96c5d26",
+      "audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e",
+      "audit_optimization.py": "c229d258ff9f781312a2523296d5d9664ee51742",
+      "optimization_report.json": "075dcb010adc8e14fea5822f9d347ec0ca43825a"
+    }
   },
   "limitations": [
     "Unbranded external product visualization; no Apple logo or official wallpapers",
@@ -123,5 +128,70 @@
     "Full RenderStudio integration, case fit with updated visual mesh, and in-game LOD not tested; unchanged shared base retained for dependent models and previous case checks",
     "Dark finish can lose subtle detail in contrast lighting; studio VTK renders are not photographs"
   ],
-  "shared_base": "model.py"
+  "shared_base": "model.py",
+  "history_v2_1": {
+    "version": "2.1.0",
+    "model": "model_v2.py",
+    "metrics": {
+      "parts": 65,
+      "triangles": 107780,
+      "generator_bytes": 15451,
+      "shared_base_bytes": 14578,
+      "test_bytes": 5139,
+      "preview_bytes": 5247,
+      "requirements_bytes": 125,
+      "glb_blue_off_bytes": 3446524,
+      "glb_blue_on_bytes": 3536648
+    },
+    "commands": {
+      "install": "python -m pip install -r requirements.txt",
+      "generate": "python model_v2.py --color blue --screen off --out exports/iphone15-v21.glb",
+      "test": "python test_v2.py --out qa",
+      "preview": "python -m pip install vtk==9.6.2 && python audit_preview.py exports/iphone15-v21.glb --out renders/r001 --rig soft",
+      "full_audit": "python test_v2.py --out qa --render"
+    },
+    "qa": {
+      "date": "2026-12-13",
+      "geometry": "PASS: all 65 parts watertight, consistently wound, finite, positive volumes, nondegenerate faces; body envelope and 3.48mm camera projection; real blind pockets for USB, acoustic ports, controls and mmWave window; no overlapping front exterior regions; rear camera plateau occupies the matching glass aperture.",
+      "export": "PASS: all 10 combinations, 65 meshes and 107780 triangles after GLB round trip; PBR materials, normals, textures and UV for lit state, topology after welding normal seams.",
+      "determinism": "PASS: every one of ten GLBs generated twice, byte-identical. Nine finished in initial command; black-on independently completed after time limit. Original shared blue-off export still matches historical SHA. Shared model.py unchanged.",
+      "visual": "PASS for external visual-proxy scope after inspecting actual GLB renders under soft and contrast rigs. v1 flat optical discs, separate-looking plateau, surface-overlay controls; v2 matching glass aperture and smooth 25-ring shoulder, improved finishes, actual pockets, recessed port/grilles, flush display regions. v2 still visually flat at soft camera macro. v2.1: outer concave optical well, separate matching-radius inner coated annulus and curved central objective, with actual depth changes. Original lighting unchanged. Compared v2 vs v2.1 at same scale and both rigs; macro and oblique views show new inner depth and changing highlights rather than flat discs. Final color sheets and lit states, front/rear/sides, top/bottom, USB-C/buttons/front detail opened and inspected. Dark finish remains subtle under contrast rig. VTK 9.6.2 offscreen, X warning did not prevent outputs. Opaque PBR visible-depth proxy, not true transmission or a photographic/optical calibration.",
+      "tested_git_blobs": {
+        "model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "model_v2.py": "98ee5f8d28bdddbd4326eb3fcc05ac9821d7f7d3",
+        "test_v2.py": "8ad6d783e8093cd2fd8682eed235192240a171ad",
+        "audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      },
+      "variant_sha256": {
+        "blue-off": "89a4fd49315bc3e5dffe1dd792b1e07f8bbbfcb11facd86c83d4df03d1b3ff07",
+        "blue-on": "1abd64840c7cf0cbd012912ad2a6dde83cfc5626bb767f3854bd39904f26753c",
+        "pink-off": "2f9efcc7c9e2bb840cbe1b59927495170dc3dd776df65f7953971d1329d60a9c",
+        "pink-on": "5f5bd3ae0d24601ac32a3b52db8f1fc33385a0bd8602ba23646de5232f23a69a",
+        "green-off": "ff02032dadb60e8ef6506c9c3d5979ae739bf6793737591b36eb1129fef7b1a3",
+        "green-on": "8cf1a661464ef5a92ff966c3debe930503715f601b435d9c38fb154d220a4ba3",
+        "yellow-off": "1c8bc03f8a485a48cef07d0b0abd7757b902341852493d3ed5a5fa427069b361",
+        "yellow-on": "9b8b7f72c1004907b87eaa7b647ddcddf46d24b83903905bead6139b49d8a70b",
+        "black-off": "ff7a9b298f8673bbd277e2584b6d4093903d9067ade575da520c47024c7ce72f",
+        "black-on": "271d4ffff798e3f9552b61a48fad1c2e4bba61b4a9a77ad1c9803fc7c863b3c4"
+      },
+      "render_sha256": {
+        "optics-soft.png": "9fd70460ccbc16c6aa8e76fbeffd7007d2abf244d5e3246053782372b645510f",
+        "optics-contrast.png": "d39cfc8a02c355d522184eea0f56a16681aecc58854f9c1fc0814dc01f978b4d",
+        "colors-soft.png": "0fc67fc862dbdf87b622d6e78ddb567a777064fddfac5403444bbe76ab28a200",
+        "colors-contrast.png": "4e433c1460bcf4924d9d3fb6b1aab0f16ec3dc7808cdf35fc0a62e4bfd975ff8",
+        "lit-soft.png": "59f1bc5bffd8600cbc6fb5e5e5d185d85e654254a36ec1f6fdaeab4a96e8033c",
+        "lit-contrast.png": "ca631e47b56ff0e24487ae39893479bb3c30a5c7ff1d2b463529cb44f65cd8b1",
+        "edges.png": "91ac7cd4a8cb1325f16fbf7eed197beb6458462bafe4bc3f572bf865feebc54b"
+      },
+      "legacy_baseline_blue_off_sha256": "7e3effec6671b533f6d9fb3c411ef4aa74e04d7fcc0459c7c49e1dd7bd9f50af"
+    }
+  },
+  "optimization": {
+    "status": "accepted",
+    "report": "optimization_report.json",
+    "baseline_triangles": 107780,
+    "final_triangles": 48980,
+    "reduction_fraction": 0.5455557617368714,
+    "purpose": "product visualization including audited macro; not a runtime game LOD"
+  }
 }

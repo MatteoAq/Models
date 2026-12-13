@@ -1,0 +1,622 @@
+{
+  "model": "R001",
+  "version": "2.2.0",
+  "baseline_version": "2.1.0",
+  "baseline_commit": "1b0f02218bc67c0ef6a29ac5c083c80d01e81fa7",
+  "baseline_blue_off_sha256": "89a4fd49315bc3e5dffe1dd792b1e07f8bbbfcb11facd86c83d4df03d1b3ff07",
+  "geometry": {
+    "stats": {
+      "off": {
+        "before": {
+          "bytes": 3446524,
+          "vertices": 81016,
+          "triangles": 107780,
+          "materials": 32,
+          "primitives": 65,
+          "textures": 0
+        },
+        "after": {
+          "bytes": 1727564,
+          "vertices": 45168,
+          "triangles": 48980,
+          "materials": 32,
+          "primitives": 65,
+          "textures": 0
+        }
+      },
+      "on": {
+        "before": {
+          "bytes": 3536648,
+          "vertices": 81016,
+          "triangles": 107780,
+          "materials": 34,
+          "primitives": 65,
+          "textures": 2
+        },
+        "after": {
+          "bytes": 1817700,
+          "vertices": 45168,
+          "triangles": 48980,
+          "materials": 34,
+          "primitives": 65,
+          "textures": 2
+        }
+      }
+    },
+    "parts": {
+      "Aluminium enclosure": {
+        "triangles_before": 5228,
+        "triangles_after": 5228,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Rear matte glass": {
+        "triangles_before": 1344,
+        "triangles_after": 1344,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Front black glass": {
+        "triangles_before": 1684,
+        "triangles_after": 1684,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "OLED inactive surface": {
+        "triangles_before": 672,
+        "triangles_after": 672,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Dynamic Island sensor mask": {
+        "triangles_before": 332,
+        "triangles_after": 332,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Front camera optical glass": {
+        "triangles_before": 576,
+        "triangles_after": 288,
+        "max_sample_error_mm": 0.0022481305994770913,
+        "samples": 3892
+      },
+      "Receiver slit": {
+        "triangles_before": 1004,
+        "triangles_after": 236,
+        "max_sample_error_mm": 0.0028587821548227456,
+        "samples": 5584
+      },
+      "Camera glass plateau": {
+        "triangles_before": 4364,
+        "triangles_after": 2348,
+        "max_sample_error_mm": 0.007768817231024231,
+        "samples": 30208
+      },
+      "Lens 1 aluminium rim": {
+        "triangles_before": 2816,
+        "triangles_after": 1408,
+        "max_sample_error_mm": 0.009076237494031796,
+        "samples": 19008
+      },
+      "Lens 1 dark baffle": {
+        "triangles_before": 1792,
+        "triangles_after": 896,
+        "max_sample_error_mm": 0.008202943242785674,
+        "samples": 12096
+      },
+      "Lens 1 optical stack": {
+        "triangles_before": 8704,
+        "triangles_after": 1792,
+        "max_sample_error_mm": 0.007697034848962384,
+        "samples": 47232
+      },
+      "Lens 1 inner lens": {
+        "triangles_before": 6144,
+        "triangles_after": 1152,
+        "max_sample_error_mm": 0.0022163605824882713,
+        "samples": 32836
+      },
+      "Lens 2 aluminium rim": {
+        "triangles_before": 2816,
+        "triangles_after": 1408,
+        "max_sample_error_mm": 0.009076237494034784,
+        "samples": 19008
+      },
+      "Lens 2 dark baffle": {
+        "triangles_before": 1792,
+        "triangles_after": 896,
+        "max_sample_error_mm": 0.00820294324278389,
+        "samples": 12096
+      },
+      "Lens 2 optical stack": {
+        "triangles_before": 8704,
+        "triangles_after": 1792,
+        "max_sample_error_mm": 0.007697034848956063,
+        "samples": 47232
+      },
+      "Lens 2 inner lens": {
+        "triangles_before": 6144,
+        "triangles_after": 1152,
+        "max_sample_error_mm": 0.0015297706194396564,
+        "samples": 32836
+      },
+      "Flash bezel": {
+        "triangles_before": 1152,
+        "triangles_after": 768,
+        "max_sample_error_mm": 0.0033619405517910216,
+        "samples": 8640
+      },
+      "Flash diffuser": {
+        "triangles_before": 960,
+        "triangles_after": 640,
+        "max_sample_error_mm": 0.002976495138211027,
+        "samples": 7204
+      },
+      "Flash center": {
+        "triangles_before": 256,
+        "triangles_after": 128,
+        "max_sample_error_mm": 0.0037559131956939307,
+        "samples": 1732
+      },
+      "Rear microphone": {
+        "triangles_before": 384,
+        "triangles_after": 192,
+        "max_sample_error_mm": 0.002226719831862921,
+        "samples": 2596
+      },
+      "Power gasket": {
+        "triangles_before": 672,
+        "triangles_after": 672,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Power": {
+        "triangles_before": 1004,
+        "triangles_after": 476,
+        "max_sample_error_mm": 0.004946892480733285,
+        "samples": 6664
+      },
+      "Volume up gasket": {
+        "triangles_before": 672,
+        "triangles_after": 672,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Volume up": {
+        "triangles_before": 1004,
+        "triangles_after": 476,
+        "max_sample_error_mm": 0.004965918990273825,
+        "samples": 6664
+      },
+      "Volume down gasket": {
+        "triangles_before": 672,
+        "triangles_after": 672,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Volume down": {
+        "triangles_before": 1004,
+        "triangles_after": 476,
+        "max_sample_error_mm": 0.0049659189902728825,
+        "samples": 6664
+      },
+      "Mute switch pocket": {
+        "triangles_before": 1004,
+        "triangles_after": 428,
+        "max_sample_error_mm": 0.00489986463846923,
+        "samples": 6448
+      },
+      "Mute switch orange indicator": {
+        "triangles_before": 1004,
+        "triangles_after": 332,
+        "max_sample_error_mm": 0.0047908776306670635,
+        "samples": 6016
+      },
+      "Mute switch lever": {
+        "triangles_before": 1004,
+        "triangles_after": 332,
+        "max_sample_error_mm": 0.005560840107024458,
+        "samples": 6016
+      },
+      "USB dark recess floor": {
+        "triangles_before": 1004,
+        "triangles_after": 1004,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "USB tongue": {
+        "triangles_before": 1004,
+        "triangles_after": 1004,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 1": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 2": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 3": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 4": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 5": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 6": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 7": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Acoustic cavity 8": {
+        "triangles_before": 96,
+        "triangles_after": 96,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Bottom fastener 1": {
+        "triangles_before": 128,
+        "triangles_after": 128,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Fastener drive 1": {
+        "triangles_before": 36,
+        "triangles_after": 36,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Bottom fastener 2": {
+        "triangles_before": 128,
+        "triangles_after": 128,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Fastener drive 2": {
+        "triangles_before": 36,
+        "triangles_after": 36,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Front camera pupil": {
+        "triangles_before": 256,
+        "triangles_after": 128,
+        "max_sample_error_mm": 0.0020224147976916234,
+        "samples": 1732
+      },
+      "Receiver perforated grille": {
+        "triangles_before": 2684,
+        "triangles_after": 1340,
+        "max_sample_error_mm": 0.004747457079428718,
+        "samples": 18000
+      },
+      "Lens 1 base seal": {
+        "triangles_before": 1280,
+        "triangles_after": 640,
+        "max_sample_error_mm": 0.008889533205842293,
+        "samples": 8640
+      },
+      "Lens 1 inner optical glass": {
+        "triangles_before": 6656,
+        "triangles_after": 1408,
+        "max_sample_error_mm": 0.004155676092167552,
+        "samples": 36288
+      },
+      "Lens 2 base seal": {
+        "triangles_before": 1280,
+        "triangles_after": 640,
+        "max_sample_error_mm": 0.008889533205837935,
+        "samples": 8640
+      },
+      "Lens 2 inner optical glass": {
+        "triangles_before": 6656,
+        "triangles_after": 1408,
+        "max_sample_error_mm": 0.0036738585742292335,
+        "samples": 36288
+      },
+      "Flash second emitter": {
+        "triangles_before": 256,
+        "triangles_after": 128,
+        "max_sample_error_mm": 0.00308177492979884,
+        "samples": 1732
+      },
+      "Rear microphone perforated mesh": {
+        "triangles_before": 5344,
+        "triangles_after": 2816,
+        "max_sample_error_mm": 0.004034384776910616,
+        "samples": 36432
+      },
+      "Antenna separator 1": {
+        "triangles_before": 76,
+        "triangles_after": 76,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Antenna separator 2": {
+        "triangles_before": 76,
+        "triangles_after": 76,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Antenna separator 3": {
+        "triangles_before": 76,
+        "triangles_after": 76,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "Antenna separator 4": {
+        "triangles_before": 76,
+        "triangles_after": 76,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      },
+      "mmWave dielectric window": {
+        "triangles_before": 1004,
+        "triangles_after": 524,
+        "max_sample_error_mm": 0.005194292659682821,
+        "samples": 6880
+      },
+      "Acoustic grille 1": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321745266,
+        "samples": 11376
+      },
+      "Acoustic grille 2": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321745381,
+        "samples": 11376
+      },
+      "Acoustic grille 3": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321745444,
+        "samples": 11376
+      },
+      "Acoustic grille 4": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.0051000713217453815,
+        "samples": 11376
+      },
+      "Acoustic grille 5": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321745423,
+        "samples": 11376
+      },
+      "Acoustic grille 6": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321747066,
+        "samples": 11376
+      },
+      "Acoustic grille 7": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321747202,
+        "samples": 11376
+      },
+      "Acoustic grille 8": {
+        "triangles_before": 1672,
+        "triangles_after": 872,
+        "max_sample_error_mm": 0.005100071321747207,
+        "samples": 11376
+      },
+      "USB connector inner sleeve": {
+        "triangles_before": 672,
+        "triangles_after": 672,
+        "max_sample_error_mm": 0.0,
+        "samples": 0
+      }
+    },
+    "max_sample_error_mm": 0.009076237494034784,
+    "samples": 566312,
+    "materials_and_embedded_image_hashes_equal": true
+  },
+  "pixels": {
+    "soft": {
+      "rear": {
+        "mean_abs_channel": 0.029041015625,
+        "fraction_pixels_any_channel_gt10": 0.000517578125
+      },
+      "front": {
+        "mean_abs_channel": 0.000724609375,
+        "fraction_pixels_any_channel_gt10": 1.953125e-06
+      },
+      "rear-3q": {
+        "mean_abs_channel": 0.027115234375,
+        "fraction_pixels_any_channel_gt10": 0.0005078125
+      },
+      "front-3q": {
+        "mean_abs_channel": 0.00076953125,
+        "fraction_pixels_any_channel_gt10": 9.765625e-06
+      },
+      "power-side": {
+        "mean_abs_channel": 0.003152994791666667,
+        "fraction_pixels_any_channel_gt10": 1.953125e-06
+      },
+      "volume-side": {
+        "mean_abs_channel": 0.008119140625,
+        "fraction_pixels_any_channel_gt10": 0.000263671875
+      },
+      "top": {
+        "mean_abs_channel": 0.005619140625,
+        "fraction_pixels_any_channel_gt10": 3.90625e-06
+      },
+      "bottom": {
+        "mean_abs_channel": 0.015791666666666666,
+        "fraction_pixels_any_channel_gt10": 1.5625e-05
+      },
+      "camera": {
+        "mean_abs_channel": 0.18151888020833334,
+        "fraction_pixels_any_channel_gt10": 0.003150390625
+      },
+      "camera-edge": {
+        "mean_abs_channel": 0.116599609375,
+        "fraction_pixels_any_channel_gt10": 0.00210546875
+      },
+      "port": {
+        "mean_abs_channel": 0.026409505208333333,
+        "fraction_pixels_any_channel_gt10": 0.000513671875
+      },
+      "buttons": {
+        "mean_abs_channel": 0.020485677083333334,
+        "fraction_pixels_any_channel_gt10": 0.000279296875
+      },
+      "screen-detail": {
+        "mean_abs_channel": 0.001205078125,
+        "fraction_pixels_any_channel_gt10": 3.125e-05
+      }
+    },
+    "contrast": {
+      "rear": {
+        "mean_abs_channel": 0.023895833333333335,
+        "fraction_pixels_any_channel_gt10": 0.000396484375
+      },
+      "front": {
+        "mean_abs_channel": 0.00179296875,
+        "fraction_pixels_any_channel_gt10": 2.9296875e-05
+      },
+      "rear-3q": {
+        "mean_abs_channel": 0.028888020833333333,
+        "fraction_pixels_any_channel_gt10": 0.0005625
+      },
+      "front-3q": {
+        "mean_abs_channel": 0.000685546875,
+        "fraction_pixels_any_channel_gt10": 1.953125e-06
+      },
+      "power-side": {
+        "mean_abs_channel": 0.00248828125,
+        "fraction_pixels_any_channel_gt10": 1.953125e-06
+      },
+      "volume-side": {
+        "mean_abs_channel": 0.0037845052083333333,
+        "fraction_pixels_any_channel_gt10": 3.3203125e-05
+      },
+      "top": {
+        "mean_abs_channel": 0.006623046875,
+        "fraction_pixels_any_channel_gt10": 2.5390625e-05
+      },
+      "bottom": {
+        "mean_abs_channel": 0.008642578125,
+        "fraction_pixels_any_channel_gt10": 6.0546875e-05
+      },
+      "camera": {
+        "mean_abs_channel": 0.4150755208333333,
+        "fraction_pixels_any_channel_gt10": 0.01071484375
+      },
+      "camera-edge": {
+        "mean_abs_channel": 0.15548372395833332,
+        "fraction_pixels_any_channel_gt10": 0.00244921875
+      },
+      "port": {
+        "mean_abs_channel": 0.040244140625,
+        "fraction_pixels_any_channel_gt10": 0.001060546875
+      },
+      "buttons": {
+        "mean_abs_channel": 0.03953515625,
+        "fraction_pixels_any_channel_gt10": 0.000923828125
+      },
+      "screen-detail": {
+        "mean_abs_channel": 0.0003958333333333333,
+        "fraction_pixels_any_channel_gt10": 7.8125e-06
+      }
+    }
+  },
+  "max_mean_abs_channel": 0.4150755208333333,
+  "max_fraction_pixels_any_channel_gt10": 0.01071484375,
+  "texture_memory": {
+    "blue_on_unique_image_dimensions": [
+      354,
+      768
+    ],
+    "unique_rgba8_bytes_no_mips": 1087488,
+    "unique_embedded_png_bytes": 83960,
+    "note": "Two image references share a buffer view; actual runtime duplication and mip allocation depend on renderer. Blue-on image hashes and material definitions are identical before/after."
+  },
+  "variant_sha256": {
+    "blue-off": {
+      "bytes": 1727564,
+      "sha256": "77a1626137365155a34cf1e50bb51a90accae632aff14d2c14fe3cd4f09eb869"
+    },
+    "blue-on": {
+      "bytes": 1817700,
+      "sha256": "b90e255f61d08a2cf1f6ac5ab0c297dd37cdb9ac5756a819eac9f938435ef370"
+    },
+    "pink-off": {
+      "bytes": 1727572,
+      "sha256": "e5fdbea0cd77d782954679d6c88146a3af16812d0b53893cf274b2216a599d0c"
+    },
+    "pink-on": {
+      "bytes": 1817708,
+      "sha256": "961346b321251f14f0bbd52aab7d648ce8b7a7d832fe21bb40f3a6aca3c97775"
+    },
+    "green-off": {
+      "bytes": 1727596,
+      "sha256": "4bc763c9383f49f16cff19485a0510ead49eb5735fbecfbb76a6a8d6857d95c4"
+    },
+    "green-on": {
+      "bytes": 1817732,
+      "sha256": "4bbb8ff587ec79fc307b0373724cdc7761c56d048d3fe824d0fb1387f915e080"
+    },
+    "yellow-off": {
+      "bytes": 1727620,
+      "sha256": "53fa8cf3daceeb9a4f2d48b3cba31c4ad7cf28591568fa2aa6346ed4de35c905"
+    },
+    "yellow-on": {
+      "bytes": 1817756,
+      "sha256": "3cdb1464b94ae964813ed821461faf03651ac9380c2d13b5c192670086b10410"
+    },
+    "black-off": {
+      "bytes": 1727628,
+      "sha256": "c9835d82e295cd7ea6acf1f93dfd24b372ff6c108f22e17bb4cd1a1f544b4f5b"
+    },
+    "black-on": {
+      "bytes": 1817764,
+      "sha256": "0b0d355c8517a8a82f6b3c9ed1f0ab92bbe4e1529445e7001e5867c882139dd2"
+    }
+  },
+  "render_sha256": {
+    "colors-off-contrast.png": "b2818172ce2da55b06e3fa5ae75e33c701d250da0b431c7d55d2cccddfd3a398",
+    "colors-off-soft.png": "294ae61f1dd332eda9d0633e1f3f3cd1d8a2a0649649e17718f63130fdae13e7",
+    "colors-on-contrast.png": "1a8f624a784d9c39494e135ab2ab7d4ba276c4213f31925846dbb72122ae408d",
+    "colors-on-soft.png": "99f2a57a0c9427a5b016023f5f35821d69ed82e46172ed2ba7d4788951f53a4c",
+    "compare-contrast-body.png": "d2328763cde842026ad4147514b5271c61b1ec594bb7b8f6df3936290f093139",
+    "compare-contrast-details.png": "d937abf81412b7a7b9fb84533b81b493ba3f65c1bcbd8812e40e759d3a8b4fa7",
+    "compare-soft-body.png": "aab361d8fc2b5c4463bc5f09775ba927e02dd52d2b10c8806c88c11ec29028f8",
+    "compare-soft-details.png": "0f5454786c86968039f0fdf032dc67a1eee5919bdd53a68da500305fdc4e3e4f"
+  },
+  "matched_frames": 26,
+  "final_color_state_frames": 60,
+  "limitations": [
+    "Minor thin specular highlight differences, especially camera macro; no significant loss observed at the audited scale. Extreme close-ups and game FPS not measured.",
+    "Sampled bidirectional surface distances are not exact Hausdorff or manufacturing tolerances.",
+    "Retained existing approximate colors, opaque optics, dark finish low contrast, no case-fit or RenderStudio integration verification."
+  ]
+}
