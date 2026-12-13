@@ -3,15 +3,26 @@ The embedded PNG is a derived premultiplied source, never a second editable asse
 """
 from pathlib import Path
 import base64
+import io
+from PIL import Image
 import cairosvg
 
 SOURCE = Path(__file__).with_name('model.svg')
 
 
 def generate(source=SOURCE):
-    texture = cairosvg.svg2png(bytestring=source.read_bytes(), output_width=512, output_height=512)
+    svg = source.read_bytes()
+    texture = cairosvg.svg2png(bytestring=svg, output_width=512, output_height=512)
     encoded = base64.b64encode(texture).decode('ascii')
-    return 'package main\n\nimport ("encoding/base64"; "image"; "image/png"; "math"; "strings"; "sync")\n\nconst fibrePNG = `'+encoded+'`\n'+RASTER
+    # Render common UI sizes directly, preserving the vector renderer's coverage.
+    atlas = Image.new('RGBA', (64, 1056))
+    for r in range(1, 33):
+        n = r*2
+        raw = cairosvg.svg2png(bytestring=svg, output_width=n, output_height=n)
+        atlas.paste(Image.open(io.BytesIO(raw)).convert('RGBA'), (0, r*(r-1)))
+    buf = io.BytesIO(); atlas.save(buf, format='PNG', optimize=True)
+    small = base64.b64encode(buf.getvalue()).decode('ascii')
+    return 'package main\n\nimport ("encoding/base64"; "image"; "image/png"; "math"; "strings"; "sync")\n\nconst fibrePNG = `'+encoded+'`\nconst fibreAtlasPNG = `'+small+'`\n'+RASTER
 
 
 RASTER = r'''
@@ -19,6 +30,8 @@ RASTER = r'''
 var fibreOnce sync.Once
 var fibreImage *image.RGBA
 var fibreCache sync.Map
+var fibreIntegral []uint32
+var fibreAtlas *image.NRGBA
 type fibrePixel struct { col uint32; alpha int }
 
 func fibreTexture() *image.RGBA {
@@ -28,25 +41,43 @@ func fibreTexture() *image.RGBA {
         b := raw.Bounds()
         fibreImage = image.NewRGBA(b)
         for y := b.Min.Y; y < b.Max.Y; y++ { for x := b.Min.X; x < b.Max.X; x++ { fibreImage.Set(x,y,raw.At(x,y)) } }
+        // Summed-area table of premultiplied RGBA. Fractional cell integrals
+        // are interpolated exactly for the piecewise-constant texels.
+        atlas, err := png.Decode(base64.NewDecoder(base64.StdEncoding, strings.NewReader(fibreAtlasPNG)))
+        if err != nil { panic(err) }
+        fibreAtlas = image.NewNRGBA(atlas.Bounds())
+        for y:=0;y<atlas.Bounds().Dy();y++ {for x:=0;x<atlas.Bounds().Dx();x++ {fibreAtlas.Set(x,y,atlas.At(x,y))}}
+        w,h := b.Dx(),b.Dy()
+        stride := (w+1)*4
+        fibreIntegral = make([]uint32,(h+1)*stride)
+        for y:=1;y<=h;y++ { for x:=1;x<=w;x++ {
+            dst := y*stride+x*4; o:=fibreImage.PixOffset(x-1,y-1)
+            for k:=0;k<4;k++ { fibreIntegral[dst+k] = uint32(fibreImage.Pix[o+k])+fibreIntegral[dst+k-4]+fibreIntegral[dst+k-stride]-fibreIntegral[dst+k-stride-4] }
+        } }
     })
     return fibreImage
 }
 
-// Integrate premultiplied samples before unpremultiplication: no black fringes.
+// Integrate exact area coverage, including fractional and clipped texels.
+// This avoids missing fine veins or silhouettes with a fixed sample grid.
+func fibrePrefix(w,h int, x,y float64, k int) float64 {
+    x=math.Max(0,math.Min(float64(w),x));y=math.Max(0,math.Min(float64(h),y))
+    ix,iy:=int(x),int(y); nx,ny:=min(w,ix+1),min(h,iy+1)
+    fx,fy:=x-float64(ix),y-float64(iy); stride:=(w+1)*4
+    a:=float64(fibreIntegral[iy*stride+ix*4+k]);b:=float64(fibreIntegral[iy*stride+nx*4+k]);c:=float64(fibreIntegral[ny*stride+ix*4+k]);d:=float64(fibreIntegral[ny*stride+nx*4+k])
+    return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy
+}
 func fibreSample(im *image.RGBA, x, y int, left, top, size float64) fibrePixel {
-    const ss = 4
-    var red, green, blue, alpha uint32
-    w, h := im.Bounds().Dx(), im.Bounds().Dy()
-    for sy := 0; sy < ss; sy++ { for sx := 0; sx < ss; sx++ {
-        u := (float64(x)+(float64(sx)+.5)/ss-left)/size
-        v := (float64(y)+(float64(sy)+.5)/ss-top)/size
-        if u < 0 || u >= 1 || v < 0 || v >= 1 { continue }
-        o := im.PixOffset(int(u*float64(w)),int(v*float64(h)))
-        red += uint32(im.Pix[o]); green += uint32(im.Pix[o+1]); blue += uint32(im.Pix[o+2]); alpha += uint32(im.Pix[o+3])
-    } }
-    if alpha == 0 { return fibrePixel{} }
-    rgb := func(v uint32) uint32 { return min(uint32(255),(v*255+alpha/2)/alpha) }
-    return fibrePixel{rgb(red)<<16|rgb(green)<<8|rgb(blue),int((alpha+ss*ss/2)/(ss*ss))}
+    w,h:=im.Bounds().Dx(),im.Bounds().Dy()
+    u0:=(float64(x)-left)*float64(w)/size; u1:=u0+float64(w)/size
+    v0:=(float64(y)-top)*float64(h)/size; v1:=v0+float64(h)/size
+    area:=(u1-u0)*(v1-v0)
+    if !(area>0) || u1<=0 || v1<=0 || u0>=float64(w) || v0>=float64(h) { return fibrePixel{} }
+    sum:=func(k int)float64{return fibrePrefix(w,h,u1,v1,k)-fibrePrefix(w,h,u0,v1,k)-fibrePrefix(w,h,u1,v0,k)+fibrePrefix(w,h,u0,v0,k)}
+    alpha:=sum(3); if alpha<=0 { return fibrePixel{} }
+    a:=int(math.Round(math.Min(255,alpha/area))); if a<=0 {return fibrePixel{}}
+    rgb:=func(k int)uint32{return uint32(math.Round(math.Max(0,math.Min(255,sum(k)*255/alpha))))}
+    return fibrePixel{rgb(0)<<16|rgb(1)<<8|rgb(2),a}
 }
 
 func (c *Canvas) componentFibre(cx,cy,r float64) {
@@ -58,7 +89,10 @@ func (c *Canvas) componentFibre(cx,cy,r float64) {
         value, ok := fibreCache.Load(k)
         if !ok {
             pix := make([]fibrePixel,n*n)
-            for y:=0;y<n;y++ { for x:=0;x<n;x++ { pix[y*n+x]=fibreSample(tex,x,y,0,0,float64(n)) } }
+            for y:=0;y<n;y++ { for x:=0;x<n;x++ {
+                o:=fibreAtlas.PixOffset(x,y+k*(k-1)); p:=fibreAtlas.Pix[o:o+4]
+                pix[y*n+x]=fibrePixel{uint32(p[0])<<16|uint32(p[1])<<8|uint32(p[2]),int(p[3])}
+            } }
             value,_=fibreCache.LoadOrStore(k,pix)
         }
         for i,p := range value.([]fibrePixel) { if p.alpha>0 { c.dot(int(cx)-k+i%n,int(cy)-k+i/n,p.col,p.alpha) } }
