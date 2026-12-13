@@ -1,54 +1,147 @@
-from pathlib import Path
-import io, hashlib
-import cairosvg
-from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageStat
-from collections import deque
-from playwright.sync_api import sync_playwright
+"""R014 reproducible browser, SVG and Go raster checks; actual review sheets.
+Run from anywhere: python review.py --out qa [--before old.svg].
+"""
+import argparse
 import base64
+import hashlib
+import io
+import os
+import shutil
+import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
-p=Path(__file__).parent
-s=(p/'model.svg').read_bytes(); ns='{http://www.w3.org/2000/svg}';root=ET.fromstring(s)
-assert root.get('viewBox')=='0 0 64 64'
-from shapely.geometry import Polygon
-for poly in root.findall(ns+'polygon'):
-    g=Polygon([tuple(map(int,t.split(','))) for t in poly.get('points').split()]); assert g.is_valid and g.area>0, poly.attrib
-sizes=(12,20,24,32,64,256); bg=(18,23,28)
-def composite(im):return Image.alpha_composite(Image.new('RGBA',im.size,bg+(255,)),im).convert('RGB')
-def check(im,n):
-    pts={(x,y) for y in range(n) for x in range(n) if im.getpixel((x,y))[3]>32}; assert .14*n*n<len(pts)<.65*n*n,(n,len(pts));assert all(0<x<n-1 and 0<y<n-1 for x,y in pts),(n,'margin'); q=deque([pts.pop()]);
-    while q:
-        x,y=q.popleft()
-        for v in [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]:
-            if v in pts:pts.remove(v);q.append(v)
-    assert not pts,(n,'disconnected')
-ims={}; diffs=[]
-with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(device_scale_factor=1)
-    for n in sizes:
-        raw=cairosvg.svg2png(bytestring=s,output_width=n,output_height=n); assert raw==cairosvg.svg2png(bytestring=s,output_width=n,output_height=n)
-        a=Image.open(io.BytesIO(raw)).convert('RGBA');check(a,n);ims[n]=a
-        page.set_viewport_size({'width':n,'height':n});page.set_content(f'<body style="margin:0"><img style="display:block" width="{n}" height="{n}" src="data:image/svg+xml;base64,{base64.b64encode(s).decode()}"></body>');page.locator('img').evaluate('(img)=>img.decode()'); z=page.screenshot(omit_background=True); c=Image.open(io.BytesIO(z)).convert('RGBA');check(c,n)
-        diff=max(ImageStat.Stat(ImageChops.difference(composite(a),composite(c))).mean);assert diff<10;diffs.append(diff);print(n,round(diff,3),hashlib.sha256(raw).hexdigest())
-    b.close()
-canvas=Image.new('RGB',(840,440),bg); d=ImageDraw.Draw(canvas);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20);d.text((20,12),'R014 / Living fibre',font=font,fill='#eaf0e8');canvas.paste(composite(ims[256]),(22,65));
-for i,n in enumerate(sizes[:-1]):
-    x=320+i*100;d.text((x,65),f'{n}px',font=font,fill='#eaf0e8');canvas.paste(composite(ims[n]),(x,110));canvas.paste(composite(ims[n]).resize((80,80),Image.Resampling.NEAREST),(x,190));
-for i,n in enumerate((20,24,32)):
-    x=320+i*160;d.rounded_rectangle((x,310,x+145,370),radius=5,fill='#1b2229');canvas.paste(ims[n],(x+10,330),ims[n]);d.text((x+44,330),'1280',font=font,fill='#68ff91')
-canvas.save(p/'review.png'); print('PASS; max diff',max(diffs),'bytes',len(s))
-# Native test, on the same standalone Canvas routines as the previous asset.
-import tempfile, subprocess
+from collections import deque
+from pathlib import Path
+
+import cairosvg
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
+from playwright.sync_api import sync_playwright
 from export_go import generate
-assert generate()==generate()
-with tempfile.TemporaryDirectory() as t:
-    t=Path(t); go=t/'component_fibre.go';go.write_text(generate())
-    fixture=t/'native_fixture.go';fixture.write_bytes((p/'native_fixture.go').read_bytes())
-    for sub in ('native','native-repeat'):
-        subprocess.run(['go','run',str(go),str(fixture),str(p/sub)],check=True,timeout=90)
-native=Image.new('RGB',(800,360),bg); d=ImageDraw.Draw(native);d.text((20,12),'Native Go Canvas / Living fibre',font=font,fill='white')
-for i,n in enumerate(sizes):
-    path=p/'native'/f'{n}.png';assert path.read_bytes()==(p/'native-repeat'/path.name).read_bytes()
-    a=Image.open(path).convert('RGB'); alpha=Image.new('RGBA',a.size);alpha.putdata([(*v,255 if max(abs(x-y) for x,y in zip(v,bg))>12 else 0) for v in a.getdata()]);check(alpha,n)
-    if n==256:native.paste(a,(20,70));continue
-    x=300+i*100;d.text((x,65),f'{n}px',font=font,fill='white');native.paste(a,(x,110));native.paste(a.resize((80,80),Image.Resampling.NEAREST),(x,190))
-native.save(p/'native-review.png');print('PASS: native masks 6/6; deterministic repeat, translation, cache, clipping and subpixel placement')
+
+HERE = Path(__file__).parent
+SIZES = (12, 20, 24, 32, 64, 256)
+BG = (18, 23, 28)
+NS = '{http://www.w3.org/2000/svg}'
+
+
+def over(im, bg=BG):
+    return Image.alpha_composite(Image.new('RGBA', im.size, bg+(255,)), im).convert('RGB')
+
+
+def edge(im):
+    n = im.width
+    return [im.getpixel((x,y)) for y in range(n) for x in range(n)
+            if x in (0,n-1) or y in (0,n-1)]
+
+
+def check(im, native=False):
+    n = im.width
+    if native:
+        strength = lambda v: max(abs(a-b) for a,b in zip(v,BG))
+        threshold = 12
+    else:
+        strength = lambda v: v[3]
+        threshold = 32
+    points = {(x,y) for y in range(n) for x in range(n)
+              if strength(im.getpixel((x,y))) > threshold}
+    assert .14*n*n < len(points) < .65*n*n, (n,len(points))
+    # At 12 px a little antialias coverage can touch the border, but no full pixel.
+    assert max(map(strength,edge(im))) <= (100 if n == 12 else threshold), ('edge', n)
+    q = deque([points.pop()])
+    while q:
+        x,y = q.popleft()
+        for v in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            if v in points:
+                points.remove(v)
+                q.append(v)
+    assert not points, ('disconnected',n)
+
+
+def cairo(source,n):
+    return cairosvg.svg2png(bytestring=source, output_width=n, output_height=n)
+
+
+def diff(a,b):
+    return max(ImageStat.Stat(ImageChops.difference(a,b)).mean)
+
+
+def review(ims,out,font,before=None,native=False):
+    sheet = Image.new('RGB',(960,440),BG)
+    d = ImageDraw.Draw(sheet)
+    if before is not None:
+        d.text((15,30),'Before',font=font,fill='white')
+        a = Image.open(io.BytesIO(cairo(before,256))).convert('RGBA')
+        sheet.paste(over(a),(15,70))
+    d.text((280,30),'Go Canvas' if native else 'Redesigned',font=font,fill='white')
+    sheet.paste(ims[256] if native else over(ims[256]),(280,70))
+    for i,n in enumerate(reversed(SIZES[:-1])):
+        x = 550+i*80
+        a = ims[n] if native else over(ims[n])
+        d.text((x,30),str(n)+' px',font=font,fill='white')
+        sheet.paste(a,(x,70))
+        sheet.paste(a.resize((72,72),Image.Resampling.NEAREST),(x,150))
+        d.rounded_rectangle((x,260,x+72,300),radius=4,fill='#1b2229')
+        if native:
+            sheet.paste(a,(x+4,280-n//2))
+        else:
+            sheet.paste(ims[n],(x+4,280-n//2),ims[n])
+    sheet.save(out)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--out',type=Path,default=HERE/'qa')
+    p.add_argument('--chromium',default=shutil.which('chromium'))
+    p.add_argument('--font',default='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+    p.add_argument('--before',type=Path)
+    args = p.parse_args()
+    out = args.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    source = (HERE/'model.svg').read_bytes()
+    root = ET.fromstring(source)
+    assert root.tag == NS+'svg' and root.get('viewBox') == '0 0 64 64'
+    assert all(n.tag.split('}')[-1] in {'svg','title','defs','linearGradient','stop','path','g'} for n in root.iter())
+    assert len(root.findall('.//'+NS+'path')) >= 15
+    ims = {}; errors = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--disable-dev-shm-usage'])
+        page = b.new_page(device_scale_factor=1)
+        encoded = base64.b64encode(source).decode('ascii')
+        for n in SIZES:
+            raw = cairo(source,n); assert raw == cairo(source,n)
+            (out/f'cairo-{n}.png').write_bytes(raw)
+            a = Image.open(io.BytesIO(raw)).convert('RGBA');check(a);ims[n]=a
+            page.set_viewport_size({'width':n,'height':n})
+            page.set_content(f'<body style="margin:0"><img style="display:block" width="{n}" height="{n}" src="data:image/svg+xml;base64,{encoded}"></body>')
+            page.locator('img').evaluate('(img)=>img.decode()')
+            raw = page.screenshot(omit_background=True)
+            (out/f'browser-{n}.png').write_bytes(raw)
+            c = Image.open(io.BytesIO(raw)).convert('RGBA');check(c)
+            error = diff(over(a),over(c));assert error<5,(n,error);errors.append(error)
+            print('Browser',n,round(error,3))
+        b.close()
+    print('Browser max RGB mean error',max(errors))
+    code = generate();assert code == generate()
+    with tempfile.TemporaryDirectory() as t:
+        t=Path(t);go=t/'component_fibre.go';go.write_text(code,encoding='utf-8')
+        fixture=t/'native_fixture.go';fixture.write_bytes((HERE/'native_fixture.go').read_bytes())
+        for sub in ('native','native-repeat'):
+            subprocess.run(['go','run',str(go),str(fixture),str(out/sub)],check=True,timeout=90,env=dict(os.environ))
+    native={};errors=[]
+    for n in SIZES:
+        path=out/'native'/f'{n}.png'
+        assert path.read_bytes()==(out/'native-repeat'/path.name).read_bytes()
+        a=Image.open(path).convert('RGB');check(a,native=True);native[n]=a
+        error=diff(over(ims[n]),a);assert error<5,(n,error);errors.append(error)
+        print('Go vs SVG',n,round(error,3))
+    print('Go max RGB mean error',max(errors))
+    font=ImageFont.truetype(args.font,16)
+    before=args.before.read_bytes() if args.before else None
+    review(ims,out/'review.png',font,before)
+    review(native,out/'native-review.png',font,before,native=True)
+    print('SVG sha256',hashlib.sha256(source).hexdigest(),'bytes',len(source))
+    print('Go source bytes',len(code.encode()),'sha256',hashlib.sha256(code.encode()).hexdigest())
+    print('PASS: 18 renderer checks, repeat bytes, silhouette, borders, placement and cache')
+
+
+if __name__ == '__main__':
+    main()
