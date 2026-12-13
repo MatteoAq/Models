@@ -1,12 +1,12 @@
 {
   "id": "R007A",
   "parent_catalog_id": "R007",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "iPhone 16 Pro – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -44,9 +44,19 @@
       "https://support.apple.com/en-euro/guide/iphone/iph689bcd137/ios",
       "https://www.lux.camera/the-iphone-16-pro-camera-review-control/",
       "https://gizmodo.com/iphone-16-pro-hands-on-its-not-brown-its-desert-titanium-2000496643",
-      "https://www.techadvisor.com/article/2492537/apple-iphone-16-pro-review.html"
+      "https://www.techadvisor.com/article/2492537/apple-iphone-16-pro-review.html",
+      "https://gizmodo.com/iphone-16-pro-hands-on-its-not-brown-its-desert-titanium-2000496643",
+      "https://www.notebookcheck.net/Apple-iPhone-16-Pro-smartphone-review-The-small-Pro-phone-with-the-big-display.899301.0.html"
     ],
-    "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper."
+    "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper.",
+    "previous_version_commit": "96396367b0c5d3208778515a2c1554c16e48bfe4",
+    "source_project_head": "1c48e01a4dd428c50159d5ee630d2ef478d35999",
+    "current_source_blobs": {
+      "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
+      "README.md": "30ca31887dc3ec923aba6c6a3da7dba53f957ea0",
+      "external_phone.py": "a272b465cb2ecc52918c2deb0b3bbed6b6335a26"
+    }
   },
   "units": "m",
   "axis": "Z-up authoring; glTF Y-up, rear +Z",
@@ -80,14 +90,26 @@
     ],
     "flash_diameter": 6.92,
     "microphone_diameter": 0.75,
-    "lidar_diameter_approximate": 6.4
+    "lidar_diameter_approximate": 6.4,
+    "plateau_base": [
+      44.18,
+      45.5
+    ],
+    "plateau_top": [
+      36.86,
+      38.18
+    ],
+    "plateau_base_radius_approx": 13.2,
+    "lidar_recess_depth_approx": 0.14,
+    "microphone_recess_depth_approx": 0.2
   },
   "camera_control_mm": {
     "centre_from_top": 98.19,
     "width": 3.03,
     "length": 17.1,
     "pocket_depth": 0.18,
-    "chamfer_width": 0.63
+    "chamfer_width": 0.63,
+    "sapphire_recess_approx": 0.004
   },
   "parameters": {
     "color": [
@@ -106,56 +128,77 @@
     }
   },
   "metrics": {
-    "parts": 104,
-    "triangles": 82752,
-    "profile_generator_bytes": 7512,
-    "shared_builder_bytes": 13663,
-    "shared_builder_incremental_bytes": 1751,
-    "test_bytes": 4627,
-    "shared_primitives_bytes": 14578,
-    "shared_helpers_bytes": 18396,
-    "glb_desert_off_bytes": 2745680,
-    "glb_desert_on_bytes": 2833268
+    "parts": 73,
+    "triangles": 175308,
+    "generator_bytes": 20808,
+    "legacy_profile_bytes": 7512,
+    "legacy_builder_bytes": 13663,
+    "test_bytes": 10401,
+    "preview_bytes": 3143,
+    "review_bytes": 2245,
+    "glb_desert_off_bytes": 6781712,
+    "glb_desert_on_bytes": 6869324
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model.py --color desert --screen off --out exports/iphone16pro.glb",
-    "test": "python test_model.py",
-    "preview": "python -m pip install vtk==9.6.2 && python ../iphone-15/pbr_preview.py exports/iphone16pro.glb --out renders/r007a"
+    "generate": "python model_v2.py --color desert --screen off --out exports/iphone16pro-v2.glb",
+    "test": "python test_v2.py --out qa",
+    "preview": "python -m pip install vtk==9.6.2 && python audit_preview_pro.py exports/iphone16pro-v2.glb --out renders/r007a --rig soft",
+    "full_audit": "python test_v2.py --out qa --render",
+    "resume_same_revision": "python test_v2.py --out qa --resume; python test_v2.py --out qa --render-only --resume",
+    "sheets": "python review_v2.py --qa qa --before ."
   },
   "qa": {
-    "date": "2026-12-12",
-    "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
-    "geometry": "PASS: 104 separately watertight, consistently wound positive-volume parts; finite vertices, nondegenerate faces, body extents, camera centers/diameter/height, real bottom recesses, measured blind side-pocket floor area/depth, camera control parts below flush, disjoint front surface interiors and perforated grilles.",
-    "export": "PASS: eight variants, PBR materials, frame texture and display UV, normals, round-trip extents and triangles, topology after welding split normal seams",
-    "determinism": "PASS: byte-identical repeated exports of all eight combinations",
-    "regression": "PASS: all eight R005 GLB SHA-256 hashes match prior release after shared builder parameterization.",
-    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK, nine views desert on/off, rear and front perspective of all four colors, top and bottom macro views and Camera Control close-up opened. Corrected inner lens materials, optical profiles and internal pupil backing; added per-color original procedural displays and reopened final sheets. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
-    "sha256": {
-      "desert_off_glb": "733aa60316b424b232702b961ccc6ee74ef89e95c592ac03810baafab459964e",
-      "desert_on_glb": "4e60df5c80b44c813257d22ae5f5babbbb9fb91091a75f11b8713090f20967fe",
-      "desert_off_contact_sheet": "46dc42848890f14cd00c69b933a93f0c3c1ba85a0ebcb8013dd376dddca1d7ab",
-      "desert_on_contact_sheet": "a4dc8139c932b8f4170c6d1a6044169dd4be17986d8d4f374d3e44ac3853eeca",
-      "colors_contact_sheet": "38bb70bacadaee9b6fa129e4ffd38343f090d9f804f64f9743a66681a543986b",
-      "edge_contact_sheet": "d2aafb35bab5bed2b4c714065ab193169ab80100f664b7b701b98a912df415fc",
-      "camera_control_macro": "c638f7a28bfa7d9565a35f8fd5ea7cce6f76c96c12e47150201bcc41615eda97"
+    "date": "2026-12-13",
+    "environment": "Linux, Python 3.13, NumPy, Shapely, trimesh, VTK 9.6.2, Pillow",
+    "geometry": "PASS: all 73 individually closed, consistently wound positive-volume meshes, nondegenerate faces and finite vertices; measured body and active display envelope; 16.20 mm rings at measured centres, 4.28 mm protrusion, 2.05 mm plateau; complete footprint support, matching rear glass aperture and optical junctions; blind LiDAR and mic seats; actual side pockets for controls, SIM and Camera Control, four chamfer depth profiles, sapphire below flush, actual SIM eject aperture; nonoverlapping front display regions and actual selfie aperture; eight acoustic ports, grilles and USB-C.",
+    "export": "PASS: all eight GLB variants, 73 meshes and 175308 triangles after round trip; PBR, normals, UVs and paired pigment/roughness maps for titanium and rear glass; flash pigment and lit display emissive maps; watertight topology after welding seams.",
+    "determinism": "PASS: all eight variants exported twice byte-identically. Historical desert-off reproduced exact SHA-256. Exact R007A legacy profile, R005 builder and R001 primitives matched local Git blobs; relevant R002 helper functions copied from current source, not a reconstruction of entire local R002 source. Historical repository files unchanged.",
+    "visual": "PASS for standalone external visual-proxy scope. Actual exported GLBs rendered under same soft and contrast light rigs at 1280x1600 and downsampled to 640x800. Inspected old model and three candidates; old flat discs with tiny bright seams, overlay-like Camera Control chamfer and visible flash rings. Rebuilt three independent optics with smooth rim profiles, common radial boundaries and scaled depth to retain 4.28mm protrusion. Intermediate excessive annular reflections reduced by changing well profile and roughness; flash relief reduced and procedural warm phosphor pigment added, no baked highlights. Integrated frame chamfer and blind control pockets, actual LiDAR/mic seats, fine isotropic satin titanium and rear glass maps. Final 88 intact variant frames and 10 comparison, colour, lit, edge and body sheets opened and inspected. Dark Black finish loses fine details in dark rig; thin grazing edge aliasing remains possible; optical highlights and colours approximate. No physical transmission, calibrated color or photographic equivalence.",
+    "tested_git_blobs": {
+      "model.py": "816b726d071ea79cc115b6d22d50e9533f4a26e2",
+      "model_v2.py": "28f2e1b611f0eeb357dfe1d57d7e6bbf461ef73f",
+      "test_v2.py": "708efcff85a99f721e73ad228ece7bcb58ef3348",
+      "audit_preview_pro.py": "ccc84128e9a1d85ccb4697dbc525e3f8e8a12b28",
+      "review_v2.py": "8a4a43a37efb82939f3ac650c540dfc1a4aa1eb9",
+      "../iphone-15-pro/model.py": "5806e7339eec583c08a891be9d83100e9a35eb33",
+      "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
     },
+    "legacy_baseline_desert_off_sha256": "733aa60316b424b232702b961ccc6ee74ef89e95c592ac03810baafab459964e",
+    "source_id": "b5f80fc3a6262b9298a06e4d9f20686ffb8e2f2e28639475fc6996b3ef08f7e6",
     "variant_sha256": {
-      "desert_off": "733aa60316b424b232702b961ccc6ee74ef89e95c592ac03810baafab459964e",
-      "desert_on": "4e60df5c80b44c813257d22ae5f5babbbb9fb91091a75f11b8713090f20967fe",
-      "natural_off": "1b1c1d55af07805c529dabb4e70552ff3b5373e291e7a90174ebd8c81c64dd35",
-      "natural_on": "b77e7b36396c2d4c2b32a7b9e3e848697a93ef5862ed75638f2765e5dba652c0",
-      "white_off": "ceb5bedcc24ed99e6d74c8ebf1935fc908f1176573842dc42a0039c684beb7c9",
-      "white_on": "eff9cd52a6c4c646373094cf3c47ce3318499e10bf9b15eb39c687c488583470",
-      "black_off": "b20cc1793333b8b426320dcd83bc38fbaaba6b7eeb80d3691b4d47516b22e93c",
-      "black_on": "abdd66fbe6b7cc225f22729d62ff52887f675c4ad9a524cd8fd78221f48797a0"
+      "desert-off": "de6d0ffe93900bb4e5eb1ae2020fe379170d0647d644dee6d9af4847dac4a2b8",
+      "desert-on": "51fa156de9b2d3165bcf1b0273e64decdfeb5e9d947a94cafaf28ac4e3814b36",
+      "natural-off": "a56e3030e8c96ea254de10421d8f84ddea75536940c562a221091314e90613e0",
+      "natural-on": "4f9f6c45788d6e174a82c76795ee1fa03190c1be95b077f9cdebb8ee5e5f430d",
+      "white-off": "cee5e6922fa38a685f1ef7e0e6f997d0c6b8a038d31e0af9ca2d7a8db3414630",
+      "white-on": "e68e6f72a30e01e1cb466c2b0e08473f32c024c96133ed8dbcf305fd57051cda",
+      "black-off": "6283e9564c2e464996bab0ba4ac9a30e64244e10a8337cbe2acbf2b87bce2df8",
+      "black-on": "e055fc3f04e3da4e4ebd4a9a8a8924e797d63a05bdbd5584040285e3bf6ad172"
+    },
+    "render_sha256": {
+      "body-contrast.png": "2adeba10c438c6dd966ac390560d3569cae5e796d45cbcdc2d80157a8b32d635",
+      "body-soft.png": "461dc6d4d799ea251337a8ba3633f84299348ad5d463a8ecd470fde7c0590f68",
+      "colors-contrast.png": "c7e7c601517a33717e4692b4732b71a55c39ae50ac1aab2799a919b13fbdfdf4",
+      "colors-soft.png": "afd6b42016f00260ee0364d35a70d67e0c698671c1f7443234814fa86f256ce5",
+      "comparison-contrast.png": "7f1dc8de021955a67c6d1b66fa3e130c719f040700b7b98273b6cbbbc55f5908",
+      "comparison-soft.png": "e20bce1efaab8fc5f480c53e00117824fd51979148dd37a39fa77ec1fbe8e4c5",
+      "edges-contrast.png": "29b12be505b78a201e4cd2e1c8a721bbf30eb0eeae2beca59e82efcecbaaa30b",
+      "edges-soft.png": "cb6354821fbf44b21505f2f4fb687c273f6eeb74f1fd68b358e7e736615016ef",
+      "lit-contrast.png": "ac667e7bdf1b23bfe281ff6cbc4d94fc7256161010f74d4b605f7b6bf051a29d",
+      "lit-soft.png": "1f44079ef9fae4fc42d088057e97d6acac1f2bcc54d5b292eb7f1739aa27943e"
     }
   },
   "limitations": [
-    "Nominal dimensions and major features measured; local contour, antenna positions, colors, finish and optical materials approximate.",
-    "International SIM-tray layout; SIM seam, eject mark, rear mic and button seams visual, not fully machined mechanisms. Camera Control frame pocket is real, but not functioning hardware.",
-    "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
-    "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
-    "Shared R005/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
-  ]
+    "Unbranded external visual proxy, no Apple logo or official wallpapers",
+    "International physical SIM layout; no functional mechanisms",
+    "Nominal dimensions and major features from public drawing; minor contours, chamfer, colors, port pitch and finishes approximate; no certified tolerances",
+    "Opaque PBR optical-depth proxy and procedural finish approximation, not physical transmission, measured BRDF or calibrated color",
+    "Separate parts with internal contacts, not single printable solid or game LOD",
+    "Black finish loses some details in dark light; fine grazing-edge aliasing possible",
+    "Full RenderStudio integration and case fit not tested; unchanged historical profile retained for R007B",
+    "GLB size increased due to smooth geometry and texture maps; binary derivatives not stored in Git"
+  ],
+  "shared_base": "model.py"
 }
