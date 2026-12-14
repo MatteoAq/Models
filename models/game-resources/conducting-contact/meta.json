@@ -1,0 +1,103 @@
+{
+  "id": "R015",
+  "version": "1.0.0",
+  "name": "Conducting contact",
+  "name_ru": "Проводящий контакт",
+  "category": "Игровые ресурсы / электроника",
+  "status": "accepted",
+  "scope": "Standalone stylized 2D vector resource",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "center": [
+    32,
+    32
+  ],
+  "base_color": "#ffd65a",
+  "tags": [
+    "2D",
+    "vector",
+    "stylized",
+    "game",
+    "electronics",
+    "chip",
+    "gold",
+    "ceramic"
+  ],
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/componentIcon(2)",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "components.go": "bdb4ea37655bbf85cafc09d8020124bc8788cea2",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de",
+      "research_compact.go": "d3d95afdbda82a6e0b0ccafa8942d69d461261f0",
+      "contract_ui.go": "22c406a4935027182b4f619f47d96687a90e131f",
+      "ui_icons_test.go": "53e0b9a8a9bfbc37e5a464fd8b35fc65532579ca"
+    },
+    "references": [
+      "https://www.practicalcomponents.com/home/print-view.cfm?prid=1023&type=pkg",
+      "https://chipscapes.com/pages/what-is-a-computer-chip",
+      "https://oldskoolsurplus.com/collections/integrated-circuits"
+    ],
+    "note": "Independent vector redrawing based on the original project glyph. Eight terminals (3+3+1+1), not three total; illustrative open ceramic package, no claim of real package footprint. Reference photographs not embedded, traced or redistributed; AxiomFall unchanged."
+  },
+  "metrics": {
+    "svg_bytes": 4789,
+    "vector_paths": 26,
+    "elements": 65,
+    "terminals": 8,
+    "test_bytes": 5641,
+    "family_test_bytes": 2825
+  },
+  "commands": {
+    "install": "python -m pip install -r requirements.txt",
+    "test": "python test_model.py --out qa --before initial.svg",
+    "family": "python family_review.py --out qa",
+    "export_png": "inkscape model.svg --export-type=png --export-filename=contact.png --export-width=64 --export-height=64"
+  },
+  "qa": {
+    "date": "2026-12-14",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256,
+      640
+    ],
+    "renderer_checks": 21,
+    "connected_silhouette": true,
+    "chromium_max_mean_premult_delta": 1.978700980392157,
+    "chromium_min_silhouette_iou": 0.9719101123595506,
+    "inkscape_max_mean_premult_delta": 0.015426470588235288,
+    "family_max_silhouette_iou": 0.8051948051948052,
+    "family_min_mean_grayscale_delta": 30.979166666666668,
+    "review": "Actual 640px macro before and after, three backgrounds at six sizes, source-glyph approximation before/after, six family sheets in colour and monochrome inspected. The eight terminals meet the body; flat lead highlights replaced rounded bar-like highlights; package side faces share vertices; die layout changed from four window-like squares to asymmetrical circuit blocks, bond pads and eight attached wires. Centred and inset to preserve edge margin. At 20–24px package and terminals readable, 12px fine structures merge. No detached visible elements or clipping at 20–640px in Cairo; at 12px weak antialiasing at border (max alpha 41).",
+    "report": "qa_report.json",
+    "tested_git_blobs": {
+      "model.svg": "8e69b45d055aabded7707b05cb46015c42d5aaca",
+      "initial.svg": "72031bd8c44fe68eefc51ee5a01ce94b798ec713",
+      "source_fixture.svg": "eee0c95f4776982480673d157acfb0e1531792bb",
+      "test_model.py": "a7c9b41a8407117262a7fca3ae950f77adaee54e",
+      "family_review.py": "38ba23b78c77a3e2d8728c3af14ffea006db7c9e"
+    },
+    "sha256": "bd5128ad279574550490397b6b9b596a92a7b044b0a93a5407d7dc45bd9a0835"
+  },
+  "limitations": [
+    "SVG-only; no 3D triangle count applicable.",
+    "Stylized fictional eight-terminal package inspired by actual ceramic packages, not a real package footprint or circuit.",
+    "Original glyph comparison is an SVG approximation, not a native Go Canvas capture. Native adapter and in-game performance not tested.",
+    "Full six-member resource family audit remains incomplete; R013/R014 canonical SVGs compared exactly.",
+    "License NOASSERTION; author-controlled project sources, no third-party art copied."
+  ]
+}
