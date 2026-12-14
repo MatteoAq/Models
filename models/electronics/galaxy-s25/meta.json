@@ -450,5 +450,16 @@
       "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
       "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
     ]
+  },
+  "candidate_v2": {
+    "status": "review",
+    "source": "model_v2.py",
+    "optics": "optics_v2.py",
+    "test": "test_v2.py",
+    "preview": "audit_preview_s25.py",
+    "report": "candidate_review.json",
+    "parts": 66,
+    "triangles": 56780,
+    "variants_tested": 14
   }
 }
