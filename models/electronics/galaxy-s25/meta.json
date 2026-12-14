@@ -15,8 +15,8 @@
       "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
     },
     "shared_family": {
-      "path": "../galaxy-s24/model.py",
-      "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+      "path": "../galaxy-s24/model_v2.py",
+      "git_blob": "9c59edbce53cc205b2b472c3139c82100248b5e1"
     },
     "shared_primitives": {
       "path": "../iphone-15/model.py",
@@ -28,16 +28,8 @@
     },
     "preview_dependencies": [
       {
-        "path": "../galaxy-s24/preview.py",
-        "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
-      },
-      {
-        "path": "../iphone-15/pbr_preview.py",
-        "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
-      },
-      {
-        "path": "../iphone-17/material_preview.py",
-        "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+        "path": "../iphone-15/audit_preview.py",
+        "git_blob": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
       }
     ],
     "references": [
@@ -153,10 +145,11 @@
     "historical_triangles": 83964
   },
   "commands": {
-    "generate": "python model_v2.py --help",
+    "generate": "python model_v2.py --color navy --screen on --out exports/galaxy-s25.glb",
     "test": "python test_v2.py --exports exports",
     "audit": "python audit_optimization.py --variants exports --out optimization_report_full.json",
-    "preview": "python audit_preview_s25.py exports/navy-off.glb --out preview --rig soft"
+    "preview": "python audit_preview_s25.py exports/navy-off.glb --out preview --rig soft",
+    "install": "python -m pip install -r ../iphone-15/requirements.txt && python -m pip install vtk==9.6.2"
   },
   "qa": {
     "date": "2026-12-14",
@@ -219,13 +212,21 @@
       "coralred_on": 2058788,
       "pinkgold_off": 1935584,
       "pinkgold_on": 2066624
+    },
+    "environment": {
+      "python": "3.13.5",
+      "numpy": "2.3.5",
+      "trimesh": "4.11.1",
+      "vtk": "9.6.2",
+      "shapely": "2.1.2"
     }
   },
   "limitations": [
     "Approximate local shape and color; opaque optical proxy; no exact sensor or teardown CAD.",
     "Dark colors have limited contrast under dark lighting.",
     "No FPS, physical case fit, or RenderStudio integration measured.",
-    "Local audit used matching relevant shared dependency routines rather than a complete repository clone; all historical hashes reproduced."
+    "Local audit used matching relevant shared dependency routines rather than a complete repository clone; all historical hashes reproduced.",
+    "International Sub6 exterior only; no internal components, branding, official wallpaper, optical transmission or certified tolerances; individual solids intentionally touch or overlap internally."
   ],
   "historical_v1": {
     "id": "R010A",
