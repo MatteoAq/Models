@@ -1,0 +1,780 @@
+{
+  "variants": {
+    "ultramarine-off": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 5321924
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 2545632
+      },
+      "baseline_sha256": "b5e2bbb428f85ce7eb7188d9edfa2660d3e9a0ac988754e7872c7e99debddada",
+      "optimized_sha256": "73c932e7899dbe36d4ef7eaa048716473ceeed2f34769ef99486f092bf6a4b50",
+      "materials_textures_topology_match": true
+    },
+    "ultramarine-on": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 5412048
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 2635760
+      },
+      "baseline_sha256": "3955b5a709b5876b9f4caa82283a5ac4dc644f519960ec4c3c03821198933832",
+      "optimized_sha256": "c19ac70983cd7726b378a8dcf393da5b17abefd36b2712b9d2b034926dfcbbfa",
+      "materials_textures_topology_match": true
+    },
+    "teal-off": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 5321760
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 2545472
+      },
+      "baseline_sha256": "fb0cfb3bc10a9c8ee326978e3e4b665b7b6993376dae6a9e6327b92efba89d59",
+      "optimized_sha256": "e2e9ae09d11cc5859d420e12f1747fe9a518601d1b80ce6fb04b1bbcbe3e614e",
+      "materials_textures_topology_match": true
+    },
+    "teal-on": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 5411880
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 2635592
+      },
+      "baseline_sha256": "7d5099d54c4c1b23a829e02f4351526f9bfa6c708b460b676bec9d30b442c272",
+      "optimized_sha256": "d326825a7506f2fd34d57ea12d8b7b93c2f911a139d1d8662dd5af697f7fa33f",
+      "materials_textures_topology_match": true
+    },
+    "pink-off": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 5321752
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 2545460
+      },
+      "baseline_sha256": "be2d21115e5e023e1d5bc12c6c37e202801468dacaf7a820c3484f27bea7cdaa",
+      "optimized_sha256": "1299fe504304c266751437aff64cf22367db8a056cd92b0978c25fdc5f990055",
+      "materials_textures_topology_match": true
+    },
+    "pink-on": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 5411868
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 2635580
+      },
+      "baseline_sha256": "5987163518d4b3c18b388e53f8b1d5f8b65d44847c859c5ccf9341aaad44e41d",
+      "optimized_sha256": "467cb89e91ca736f5f86e8244d7a6d08c5978684c51f9ad932ea7374f844c813",
+      "materials_textures_topology_match": true
+    },
+    "white-off": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 5321708
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 2545420
+      },
+      "baseline_sha256": "ba67cfdc1031b48c5541b40040ae62461394c063380b5e2eb1dcc1ebd3fff99e",
+      "optimized_sha256": "09ff426b597fdba3ee4a89624c5e43116746c73d4949d62495c1997d0c5d5652",
+      "materials_textures_topology_match": true
+    },
+    "white-on": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 5411828
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 2635540
+      },
+      "baseline_sha256": "31215ea700ee4f37558adf6cbcfa5d6438dd8ac819a2053eeb995a739ba0ab24",
+      "optimized_sha256": "5bfec2dba5eecbc4534adb07619cb8e0272fb7f11c9ca574ace384d2ae493cb8",
+      "materials_textures_topology_match": true
+    },
+    "black-off": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 5321804
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 30,
+        "primitives": 70,
+        "textures": 3,
+        "texture_bytes": 560080,
+        "bytes": 2545516
+      },
+      "baseline_sha256": "a187a31a7b2c2697aba17680d6d8661641a5d14df4184ca840616f45e853b676",
+      "optimized_sha256": "a18c4ca1e34574b91e46b58943551760ef60ad32feccf47102290c4640f8df6c",
+      "materials_textures_topology_match": true
+    },
+    "black-on": {
+      "before": {
+        "triangles": 145920,
+        "vertices": 99168,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 5411924
+      },
+      "after": {
+        "triangles": 56856,
+        "vertices": 50532,
+        "materials": 32,
+        "primitives": 70,
+        "textures": 5,
+        "texture_bytes": 728000,
+        "bytes": 2635636
+      },
+      "baseline_sha256": "05ea412db2ad91a7631209cf2a53d9e216579a29ac0bb5229deae18b79354e8e",
+      "optimized_sha256": "ad95f757e2f12a69a6698721c158682cf61a9b259ee28637e7409ec53913dc92",
+      "materials_textures_topology_match": true
+    }
+  },
+  "changed_parts": {
+    "Rear matte glass": {
+      "before_triangles": 1860,
+      "after_triangles": 1540,
+      "sample_points": 15296,
+      "max_sampled_mm": 0.00671290116547527
+    },
+    "Receiver slit": {
+      "before_triangles": 1004,
+      "after_triangles": 332,
+      "sample_points": 6016,
+      "max_sampled_mm": 0.0014115978733274621
+    },
+    "Vertical camera glass plateau": {
+      "before_triangles": 6220,
+      "after_triangles": 3772,
+      "sample_points": 44968,
+      "max_sampled_mm": 0.006155829702427861
+    },
+    "Flash bezel": {
+      "before_triangles": 1280,
+      "after_triangles": 480,
+      "sample_points": 7920,
+      "max_sampled_mm": 0.006722981030793329
+    },
+    "Flash diffuser": {
+      "before_triangles": 28928,
+      "after_triangles": 1056,
+      "sample_points": 134932,
+      "max_sampled_mm": 0.006037836467139943
+    },
+    "Rear microphone rim": {
+      "before_triangles": 1280,
+      "after_triangles": 200,
+      "sample_points": 6660,
+      "max_sampled_mm": 0.0061558297024253495
+    },
+    "Rear microphone aperture": {
+      "before_triangles": 512,
+      "after_triangles": 80,
+      "sample_points": 2668,
+      "max_sampled_mm": 0.003570381227411526
+    },
+    "Power": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.004965918990273825
+    },
+    "Action": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.0049659189902725685
+    },
+    "Volume up": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.0049659189902725685
+    },
+    "Volume down": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.0049659189902722545
+    },
+    "Camera Control sapphire": {
+      "before_triangles": 1004,
+      "after_triangles": 524,
+      "sample_points": 6880,
+      "max_sampled_mm": 0.004408212761630601
+    },
+    "Acoustic grille 1": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004510975315004357
+    },
+    "Acoustic grille 2": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004526114884630628
+    },
+    "Acoustic grille 3": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004526787036131814
+    },
+    "Acoustic grille 4": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004526118490676436
+    },
+    "Acoustic grille 5": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.0045206749272909885
+    },
+    "Acoustic grille 6": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004525163646892277
+    },
+    "Acoustic grille 7": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.00452483302176413
+    },
+    "Acoustic grille 8": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.0045243416378657475
+    },
+    "Acoustic grille 9": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004507821198206024
+    },
+    "Acoustic grille 10": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004520065084688557
+    },
+    "Receiver perforated grille": {
+      "before_triangles": 2768,
+      "after_triangles": 1376,
+      "sample_points": 18536,
+      "max_sampled_mm": 0.004747193083705659
+    },
+    "Lens 1 aluminium rim": {
+      "before_triangles": 5120,
+      "after_triangles": 2880,
+      "sample_points": 36000,
+      "max_sampled_mm": 0.007614227345140802
+    },
+    "Lens 1 black surround": {
+      "before_triangles": 1024,
+      "after_triangles": 576,
+      "sample_points": 7200,
+      "max_sampled_mm": 0.006786180121360754
+    },
+    "Lens 1 optical well": {
+      "before_triangles": 9728,
+      "after_triangles": 2160,
+      "sample_points": 53496,
+      "max_sampled_mm": 0.006643413358636794
+    },
+    "Lens 1 coated objective": {
+      "before_triangles": 7680,
+      "after_triangles": 1008,
+      "sample_points": 39096,
+      "max_sampled_mm": 0.0033936334640583743
+    },
+    "Lens 1 inner lens": {
+      "before_triangles": 8192,
+      "after_triangles": 1296,
+      "sample_points": 42700,
+      "max_sampled_mm": 0.0020752224569590394
+    },
+    "Lens 2 aluminium rim": {
+      "before_triangles": 5120,
+      "after_triangles": 2880,
+      "sample_points": 36000,
+      "max_sampled_mm": 0.007614227345140802
+    },
+    "Lens 2 black surround": {
+      "before_triangles": 1024,
+      "after_triangles": 576,
+      "sample_points": 7200,
+      "max_sampled_mm": 0.006786180121360754
+    },
+    "Lens 2 optical well": {
+      "before_triangles": 9728,
+      "after_triangles": 2160,
+      "sample_points": 53496,
+      "max_sampled_mm": 0.006643413358638153
+    },
+    "Lens 2 coated objective": {
+      "before_triangles": 7680,
+      "after_triangles": 1008,
+      "sample_points": 39096,
+      "max_sampled_mm": 0.0033747517999064077
+    },
+    "Lens 2 inner lens": {
+      "before_triangles": 8192,
+      "after_triangles": 1296,
+      "sample_points": 42700,
+      "max_sampled_mm": 0.0020717690441688624
+    },
+    "SIM eject recess": {
+      "before_triangles": 192,
+      "after_triangles": 64,
+      "sample_points": 1156,
+      "max_sampled_mm": 0.0059757749923850445
+    }
+  },
+  "id": "R006B",
+  "version": "2.1.0",
+  "baseline_version": "2.0.0",
+  "baseline_commit": "f71dd4f9ab101789f02d72704ab39fe75866fcb4",
+  "date": "2026-12-14",
+  "method": "Adaptive shared ring sampling by radius, bounded chord simplification of curved profiles (0.004 mm; diffuser 0.0018 mm), 20 shoulder intervals, adaptive small lofts, fewer radial segments in genuine receiver and acoustic perforations. Plus dimensions and original shared sources retained.",
+  "surface_sample_points": 722992,
+  "max_sampled_mm": 0.007614227345140802,
+  "render_comparisons": {
+    "soft/rear": {
+      "mean_abs_channel": 0.017333333333333333,
+      "pixels_over_10_percent": 0.017187499999999998
+    },
+    "soft/front": {
+      "mean_abs_channel": 0.0006145833333333333,
+      "pixels_over_10_percent": 0.0
+    },
+    "soft/rear-3q": {
+      "mean_abs_channel": 0.01239453125,
+      "pixels_over_10_percent": 0.010546875
+    },
+    "soft/front-3q": {
+      "mean_abs_channel": 0.0005227864583333333,
+      "pixels_over_10_percent": 0.0001953125
+    },
+    "soft/power-side": {
+      "mean_abs_channel": 0.0014055989583333334,
+      "pixels_over_10_percent": 0.0
+    },
+    "soft/volume-side": {
+      "mean_abs_channel": 0.0019075520833333334,
+      "pixels_over_10_percent": 0.0
+    },
+    "soft/top": {
+      "mean_abs_channel": 0.0014817708333333334,
+      "pixels_over_10_percent": 0.0
+    },
+    "soft/bottom": {
+      "mean_abs_channel": 0.003369140625,
+      "pixels_over_10_percent": 0.0
+    },
+    "soft/camera": {
+      "mean_abs_channel": 0.10576432291666667,
+      "pixels_over_10_percent": 0.14375
+    },
+    "soft/camera-edge": {
+      "mean_abs_channel": 0.079025390625,
+      "pixels_over_10_percent": 0.0658203125
+    },
+    "soft/port": {
+      "mean_abs_channel": 0.009660807291666667,
+      "pixels_over_10_percent": 0.0041015625
+    },
+    "soft/buttons": {
+      "mean_abs_channel": 0.012588541666666666,
+      "pixels_over_10_percent": 0.008593749999999999
+    },
+    "soft/sim": {
+      "mean_abs_channel": 0.00042643229166666665,
+      "pixels_over_10_percent": 0.0021484374999999997
+    },
+    "soft/camera-control": {
+      "mean_abs_channel": 0.003707682291666667,
+      "pixels_over_10_percent": 0.008007812500000001
+    },
+    "soft/screen-detail": {
+      "mean_abs_channel": 0.0012057291666666666,
+      "pixels_over_10_percent": 0.000390625
+    },
+    "contrast/rear": {
+      "mean_abs_channel": 0.014608072916666666,
+      "pixels_over_10_percent": 0.0185546875
+    },
+    "contrast/front": {
+      "mean_abs_channel": 0.00048111979166666664,
+      "pixels_over_10_percent": 0.0
+    },
+    "contrast/rear-3q": {
+      "mean_abs_channel": 0.013732421875,
+      "pixels_over_10_percent": 0.011328125000000001
+    },
+    "contrast/front-3q": {
+      "mean_abs_channel": 0.0005859375,
+      "pixels_over_10_percent": 0.0
+    },
+    "contrast/power-side": {
+      "mean_abs_channel": 0.0009602864583333333,
+      "pixels_over_10_percent": 0.0
+    },
+    "contrast/volume-side": {
+      "mean_abs_channel": 0.003166015625,
+      "pixels_over_10_percent": 0.000390625
+    },
+    "contrast/top": {
+      "mean_abs_channel": 0.0013294270833333333,
+      "pixels_over_10_percent": 0.0005859375
+    },
+    "contrast/bottom": {
+      "mean_abs_channel": 0.003564453125,
+      "pixels_over_10_percent": 0.0027343750000000003
+    },
+    "contrast/camera": {
+      "mean_abs_channel": 0.11728841145833334,
+      "pixels_over_10_percent": 0.16875
+    },
+    "contrast/camera-edge": {
+      "mean_abs_channel": 0.07802083333333333,
+      "pixels_over_10_percent": 0.075
+    },
+    "contrast/port": {
+      "mean_abs_channel": 0.013954427083333333,
+      "pixels_over_10_percent": 0.0126953125
+    },
+    "contrast/buttons": {
+      "mean_abs_channel": 0.016326171875,
+      "pixels_over_10_percent": 0.0060546875
+    },
+    "contrast/sim": {
+      "mean_abs_channel": 0.0002591145833333333,
+      "pixels_over_10_percent": 0.000390625
+    },
+    "contrast/camera-control": {
+      "mean_abs_channel": 0.0033463541666666667,
+      "pixels_over_10_percent": 0.007031249999999999
+    },
+    "contrast/screen-detail": {
+      "mean_abs_channel": 0.0004427083333333333,
+      "pixels_over_10_percent": 0.0
+    }
+  },
+  "comparison_frame_sha256": {
+    "baseline-contrast/bottom.png": "0329f24414dfb6ad5a70324715f6c41a0c9b14fe6d881b1ff5422b3571f054cc",
+    "baseline-contrast/buttons.png": "1f10d5580717519dc741fd5c85214eafd3b3fd7d6ee770e3798a4677509bebe7",
+    "baseline-contrast/camera-control.png": "d000e95a7b76ef595ceae807bda2f95f7946b314f6b76828d6186b06dd249b6b",
+    "baseline-contrast/camera-edge.png": "ba7da721e00036c31cb8ab64fe095876b9725e4966112bb585a0bd57814eaba6",
+    "baseline-contrast/camera.png": "45caedfd8f732b7d37da221308057fa1654aac96a0f8320de35d18aa95b236ef",
+    "baseline-contrast/front-3q.png": "0a26d96dbb37f14996055e40d26d2fda566f950124269229770c35c809947e3c",
+    "baseline-contrast/front.png": "b536a49dca4020e1f378b1298e4f49c98e59ee47c483d8737990e0e31a14707c",
+    "baseline-contrast/port.png": "eb4ee5c8fcb5899d6fcfe554cd73624820c5b9f6004d6d1fd82701c8d3a04517",
+    "baseline-contrast/power-side.png": "5eb5dc5328c197aa53737d89c3cdf009cd3d13b67e474695999fe62680eafe69",
+    "baseline-contrast/rear-3q.png": "435f5a2d7c3f906571965d97d0fe057b1ce461fe30f3af1aee3e43afedd5c998",
+    "baseline-contrast/rear.png": "c6c93ca50fcfed18ea6b7e150c4f8c9108b59a301a89b596e4f89a7a97b5583c",
+    "baseline-contrast/screen-detail.png": "d68eef85ec9881509322ecad3d77c125a3536e8077052d18cdc9fd3f23d6ab2b",
+    "baseline-contrast/sim.png": "17ec0035101983f15232ea24b1a929dbc20dd5f36a7c405247f7c465d7d6c036",
+    "baseline-contrast/top.png": "afb8a371d0ca1b3eddf3085b4393bff5cb58a2e769399963e4bc96c0c044c040",
+    "baseline-contrast/volume-side.png": "d59df273ccbc1420095226990070527dc058d8c69f73b8008b329cf579bc7591",
+    "baseline-soft/bottom.png": "fda4bc76586577cc19e4b983bc88288ec922d3eb8d8873f7567ac2075e141e8f",
+    "baseline-soft/buttons.png": "6f115e0a5b93cdce8b7b82efe0bc9062586f4c51fffe082f9f2f2b44444e945f",
+    "baseline-soft/camera-control.png": "b4b88433469e8fc8b71651750157821c643d61205e1625a05eceb05d99388e74",
+    "baseline-soft/camera-edge.png": "fa2e6b66b6bbbdc767c6a49a80ed7c6b776a72c68a43a53bbf8659483a133c30",
+    "baseline-soft/camera.png": "72ce913571e6e2f3ebf69e12f08d7cfe457b0e1f804731a7524f26aff1ed9ee3",
+    "baseline-soft/front-3q.png": "68c72a51c63d6c8a0004dd51f6a5c677892f64217a3857171e2fe6ef83495488",
+    "baseline-soft/front.png": "9ed9905979e161f3a8ffaecc296b4dac934f0a5658f14c17d8472a23ed6d4ac7",
+    "baseline-soft/port.png": "e7d6fad6082a11d335b85fe0ae20de5907a1e6ec1e17b2d6da3ed221102d2814",
+    "baseline-soft/power-side.png": "a977a513c1fe70e3eb5c299f1d5bb145fabe3343a20891b83195d6cbbaaeb5ab",
+    "baseline-soft/rear-3q.png": "f76fe815c64e86993e044ab2ed8877ed358dafdd6741264b56ea2fdbd829aeb5",
+    "baseline-soft/rear.png": "fed0147409552272db1a61148087090b5f65f2a64ed80b6a843b4627b3844d65",
+    "baseline-soft/screen-detail.png": "37ce0b9ab8f55737097061fc35e53b95abfd6297c648a4ff98fd2452919e7cb6",
+    "baseline-soft/sim.png": "4d3f2c9de3a98d67ecfc31a87de1dcce60b74d84c9097497d82c15d4a6d6925d",
+    "baseline-soft/top.png": "692e3163a5a65a69461beeb49289505e17b98032a35a59d572e3cf7d3db1ccb8",
+    "baseline-soft/volume-side.png": "d29d9c57ffd492cd5563bb482c54de7009d1dd4145def1ed0a2e93cc133e7c5b",
+    "candidate-contrast/bottom.png": "52d454a38dfdf51085c2c9ccd0c81c3ad609eb386f2be3f16fb82af79e3f94b0",
+    "candidate-contrast/buttons.png": "80b6f62212eedf606f403d707358ecfeef7e403f0b5c5c97c32cdab9a6c22722",
+    "candidate-contrast/camera-control.png": "b8f7c886861d478291b0b8ef9783b4f64631e15e9061bb495d3968dde48361b0",
+    "candidate-contrast/camera-edge.png": "5e68b00a5bcd2e22a8aac9c5dbc267c772bc7fe286275c921335902d63ed9a0a",
+    "candidate-contrast/camera.png": "0e7c9187e59f251d45ad655e6b9edd7c9933232d99978770a74b67b1f170271c",
+    "candidate-contrast/front-3q.png": "ae9c0db34bde4bd374c8e607ab1105171dfe90518527756b6aaebac213634c8d",
+    "candidate-contrast/front.png": "49e2de8ef71bc770d15e0fb4d370af3e8b3af950bd0dce7e156416243bae9188",
+    "candidate-contrast/port.png": "ee84882226e29d85374fff6076a3207ac9dd8c863b6146eb04f8365d01a29fd3",
+    "candidate-contrast/power-side.png": "15cf2943933f0c393a2d463be6aed66b58a5ab878a8b8d7c39e9b3dd7edd6f7c",
+    "candidate-contrast/rear-3q.png": "c2e76b4ac4e9e5e41f322110023a820e17a3ec37c623d89710ce1cb9fa644eaf",
+    "candidate-contrast/rear.png": "fe8b821854bb7ea82ce157692f460e14aa60de85a27a551ee6c558846c13816b",
+    "candidate-contrast/screen-detail.png": "97ceb0074bed364e2d2e902775d53a112524fccff8ff5e3d8bb0460180473ff5",
+    "candidate-contrast/sim.png": "83aa12c32c995efe70dae320c75ead6984804a701b2b3d84df7ad515c946e897",
+    "candidate-contrast/top.png": "ebb51dbea15196eccf4fbd3bcd6a229b0d6a359e231f1672acbe179e752fc994",
+    "candidate-contrast/volume-side.png": "dfedcace8c811b79e088fe391da2b92541c6a73d5165fc60dcc69453b9574453",
+    "candidate-soft/bottom.png": "761af02e086f616262f4f37ed1cec5488c094b31d002e060acbadb550dd252a1",
+    "candidate-soft/buttons.png": "f1989709fe6b55c91e8d0abc6eaf78ecec3be3c9bf30b09ed58b50be4f913004",
+    "candidate-soft/camera-control.png": "c7f43538782536d794ca6aa8706cfc74b2c8f074059f6029d69a40b00cd87373",
+    "candidate-soft/camera-edge.png": "9c3fbb57de883ef24dfd3c87443f36feba60d36493fb4b3427002e0a31d75144",
+    "candidate-soft/camera.png": "a05e5d67ea9bf095d41b47809dc8bc33f616e5f045efe62c08454059f627fa93",
+    "candidate-soft/front-3q.png": "c864f8b89ed033a9b5c8753c7d335bc6b101b418737eaad035f9aad647f35849",
+    "candidate-soft/front.png": "290394bf8425c3faf6f017d4d6256174547d804c1e57e019f8ec9a28fd5bbc7e",
+    "candidate-soft/port.png": "36bc55b8a48ebdba85e93d43c1a2c993c9446d0a1242010ac69c44b66e1c2b0f",
+    "candidate-soft/power-side.png": "dee95e812d52c889ae454b2f005f4881fef80d72b1d2ea8b237b95be336f19b7",
+    "candidate-soft/rear-3q.png": "b8e2d2cba001204cbe4adaa9c94b12b007394f4e07b73e07a91c8f3b94fdae2f",
+    "candidate-soft/rear.png": "c5f1785437fc17ffafaea64aa64fdbaa40e3f6774051af320a00dfb853f277e7",
+    "candidate-soft/screen-detail.png": "9ce14fca66f6f2ad049ae09112daeaa64b932b903f3312b5aa106f6509392148",
+    "candidate-soft/sim.png": "d94b47ab7aaf74c1fdf461713e6492753f87c47672d7ff05d9060338ae830029",
+    "candidate-soft/top.png": "08889e88dbb3dbeb44f4cfea1865611730b1e9e22fb0ea142d9ad427e55d3909",
+    "candidate-soft/volume-side.png": "0ada4c1129f3dc43989b777bcb4afcb0adafd83697f0b102ce3435458d2aa927"
+  },
+  "color_render_sha256": {
+    "color-black-off-contrast/camera.png": "0feb2ad905fa9b17b8a088e2c0373c20392cc52a9582f09f634e516e327e0771",
+    "color-black-off-contrast/front-3q.png": "e70f56dbe87de7baf7bde16291d2868e535ec5cda1f62e1df0fb9fbfb5b4e817",
+    "color-black-off-contrast/rear-3q.png": "41123aeeadde6b77abc47d6647ca82f51663d980e98e6a95e33a9021db1be75f",
+    "color-black-off-soft/camera.png": "ffc5c95142abc82ebc820ffffd862213544c350d63c7567ffc79df12833fa9ab",
+    "color-black-off-soft/front-3q.png": "315a32eef151324754049ad88ee4e5df34fde247ce43ce44e76ce14837af7056",
+    "color-black-off-soft/rear-3q.png": "06f17bb6bc9ab26eac1902b5f876fd71cc982cb98f336396bc85616586c27d95",
+    "color-black-on-contrast/camera.png": "0feb2ad905fa9b17b8a088e2c0373c20392cc52a9582f09f634e516e327e0771",
+    "color-black-on-contrast/front-3q.png": "57f011772f93cdf3410c429082e918f66cfa266962a8d276ab8ce9dfb5afe731",
+    "color-black-on-contrast/rear-3q.png": "41123aeeadde6b77abc47d6647ca82f51663d980e98e6a95e33a9021db1be75f",
+    "color-black-on-soft/camera.png": "ffc5c95142abc82ebc820ffffd862213544c350d63c7567ffc79df12833fa9ab",
+    "color-black-on-soft/front-3q.png": "35309d4a9d55a4460bf4cbbfa8a93207d2cb88fec5a3f7ed27f79d7361ae5f37",
+    "color-black-on-soft/rear-3q.png": "06f17bb6bc9ab26eac1902b5f876fd71cc982cb98f336396bc85616586c27d95",
+    "color-pink-off-contrast/camera.png": "0fa5c70ca71b450b2a802dcb9aac2e833f21ac10709d786c023416f48d09fc93",
+    "color-pink-off-contrast/front-3q.png": "45c391554975a1a06e096e12ab8cf6525c31c743f762425762d836cb3c4efbf4",
+    "color-pink-off-contrast/rear-3q.png": "4c5713bf05cb677fffacc1e2a20165130d3d52dfade4acb8e5123417a638ded8",
+    "color-pink-off-soft/camera.png": "d641aa77c6279d4f7dd4c2570ac65112b30c10d676880773ebc113092ccc8962",
+    "color-pink-off-soft/front-3q.png": "46aaa7c1fbbb6ac81ffe99fbd7c59a049b3740e9cc1c12f5b30ab57dc4dedb0e",
+    "color-pink-off-soft/rear-3q.png": "b5ff2416f1be160cb324b02a5a930ac23b78373a075c837258c8e4a3d04b913a",
+    "color-pink-on-contrast/camera.png": "0fa5c70ca71b450b2a802dcb9aac2e833f21ac10709d786c023416f48d09fc93",
+    "color-pink-on-contrast/front-3q.png": "16740c9e7352605860a6ca49fcf1634dbbd9ee9e199dd7c384da4f9cf612494a",
+    "color-pink-on-contrast/rear-3q.png": "4c5713bf05cb677fffacc1e2a20165130d3d52dfade4acb8e5123417a638ded8",
+    "color-pink-on-soft/camera.png": "d641aa77c6279d4f7dd4c2570ac65112b30c10d676880773ebc113092ccc8962",
+    "color-pink-on-soft/front-3q.png": "0231eb2645e4cc8df862b7547402d028875c2960250692aac43b14eb497273ca",
+    "color-pink-on-soft/rear-3q.png": "b5ff2416f1be160cb324b02a5a930ac23b78373a075c837258c8e4a3d04b913a",
+    "color-teal-off-contrast/camera.png": "dca236c2df133b26ece172b4f8c8a7b9b81e2802ce8d1b7b8fded8c6aa739c0a",
+    "color-teal-off-contrast/front-3q.png": "79e2ebc8a3e2eba469ad288f4119446c5f6c6cfb94ccea137307beb2927ae168",
+    "color-teal-off-contrast/rear-3q.png": "649b6a8f441d9a2b99329f666002543634ef0b787df7fc08592479de6812a992",
+    "color-teal-off-soft/camera.png": "0b37f28fc03fce8fcd20cc3437414bdc1971c9413f36cf5ac6a079342daafe55",
+    "color-teal-off-soft/front-3q.png": "d0c10eaa1454ec30f39d893f5d7e00f3175fa2a6c6e30e9a000b8c7ffdeedec0",
+    "color-teal-off-soft/rear-3q.png": "ea002819cc1e808cc6f69ad778bf5bd0b409bf62f7fcd701b676afc8255a3afe",
+    "color-teal-on-contrast/camera.png": "dca236c2df133b26ece172b4f8c8a7b9b81e2802ce8d1b7b8fded8c6aa739c0a",
+    "color-teal-on-contrast/front-3q.png": "41dfa8a731548f61d7b8407f8ffb4fc07aaf0520361ce5404497376d87d37a3d",
+    "color-teal-on-contrast/rear-3q.png": "649b6a8f441d9a2b99329f666002543634ef0b787df7fc08592479de6812a992",
+    "color-teal-on-soft/camera.png": "0b37f28fc03fce8fcd20cc3437414bdc1971c9413f36cf5ac6a079342daafe55",
+    "color-teal-on-soft/front-3q.png": "d15766fbb1d90cb3070d537b7329f25707c999d63f88c84d5b02eb97f0accd35",
+    "color-teal-on-soft/rear-3q.png": "ea002819cc1e808cc6f69ad778bf5bd0b409bf62f7fcd701b676afc8255a3afe",
+    "color-ultramarine-off-contrast/camera.png": "e71d1151ed586a47c2d9342be30ddac6b8fa8c3c87f401495324dfa8bd5ee756",
+    "color-ultramarine-off-contrast/front-3q.png": "256059ae0da6ebbc0317d0ef192f97ece170fc8123d430e895e1a69decf46ed4",
+    "color-ultramarine-off-contrast/rear-3q.png": "c25116b8e119c5e29b3d8d847a0ed9f70db8df9256d7b12a4cd1ed019da4eb13",
+    "color-ultramarine-off-soft/camera.png": "6715ad33b44c06bd70787292d1124e42b79dec853fad9cf606766be1be18f553",
+    "color-ultramarine-off-soft/front-3q.png": "d4aa1563e72859beed891b6a1102e9220cb4108af99a5becb0b6ffc31522baa2",
+    "color-ultramarine-off-soft/rear-3q.png": "5fdf84f260427a608ed683607da9575197d6b5f030e63160f8312165044c17b3",
+    "color-ultramarine-on-contrast/camera.png": "e71d1151ed586a47c2d9342be30ddac6b8fa8c3c87f401495324dfa8bd5ee756",
+    "color-ultramarine-on-contrast/front-3q.png": "e51443b1af6ff31833d803ec8b1c45546554031fa8e3b9bdcca52ca300fab0b4",
+    "color-ultramarine-on-contrast/rear-3q.png": "c25116b8e119c5e29b3d8d847a0ed9f70db8df9256d7b12a4cd1ed019da4eb13",
+    "color-ultramarine-on-soft/camera.png": "6715ad33b44c06bd70787292d1124e42b79dec853fad9cf606766be1be18f553",
+    "color-ultramarine-on-soft/front-3q.png": "047d2ed967e007c76b289e0683bb06977e0692b203401c4c2a9db51d5eb35c27",
+    "color-ultramarine-on-soft/rear-3q.png": "5fdf84f260427a608ed683607da9575197d6b5f030e63160f8312165044c17b3",
+    "color-white-off-contrast/camera.png": "68c17f9f20fe464d696863059e5c05d74e403acb8397add483a42634a3c6505f",
+    "color-white-off-contrast/front-3q.png": "0ce9f9aabbe3f78ba638d3313e5422e61cb143a90bcea5cfd3ad994ec4797d55",
+    "color-white-off-contrast/rear-3q.png": "3261253e62b4c1d9f1591c7d3ad54db0c2dd9b1c0b515ac144c722492d978663",
+    "color-white-off-soft/camera.png": "91e12c0f8b371f4ecadbc5e5526536749c04dca2f3728a1dad10b0f21af125c8",
+    "color-white-off-soft/front-3q.png": "1e006d582dbc089957db8244891394361df89ca7332c2ab733cdf36c11f99b86",
+    "color-white-off-soft/rear-3q.png": "c76e49e791d10d8d05faadefe393c27289dcb20e4aa31bf2d987a1b3d7693ffd",
+    "color-white-on-contrast/camera.png": "68c17f9f20fe464d696863059e5c05d74e403acb8397add483a42634a3c6505f",
+    "color-white-on-contrast/front-3q.png": "8f958fcd80ae3e984680d9f7ed465934a863099e6dd21cd0c3ea38fe0d9e8721",
+    "color-white-on-contrast/rear-3q.png": "3261253e62b4c1d9f1591c7d3ad54db0c2dd9b1c0b515ac144c722492d978663",
+    "color-white-on-soft/camera.png": "91e12c0f8b371f4ecadbc5e5526536749c04dca2f3728a1dad10b0f21af125c8",
+    "color-white-on-soft/front-3q.png": "586c1b04c1fa4c0338674883c0d45aaa57cc509144ccead7f4f5d99a034600b6",
+    "color-white-on-soft/rear-3q.png": "c76e49e791d10d8d05faadefe393c27289dcb20e4aa31bf2d987a1b3d7693ffd"
+  },
+  "inspected_sheets_sha256": {
+    "colors-off-contrast.png": "64f0341244dfb3841bcfaea16a843adedef2d581dae823b3ecd66e110d4dde36",
+    "colors-off-soft.png": "72a5e9112d4349b078a0912844d64e3d963c0986f14b73034698c7b0c34d9ae1",
+    "colors-on-contrast.png": "9b686b89a4c75b62d8dfcd99696c500d3b77e1d8d9b8039630c56135f22ab8c1",
+    "colors-on-soft.png": "c820d15f6b221aab40d04628e7cf11013c2582a51405e9e52d6efc9eea6e83d9",
+    "compare-contrast-body.png": "170c0a47d9a7ccafae1ac0685470644cd5ddaab0e97443eef1e270fb45171ece",
+    "compare-contrast-details.png": "1120fa374c6f58eee7f2907dddc6ed230e4d7441114524182d99352c37517b94",
+    "compare-soft-body.png": "011932f7d7059989a55d269ffeb3211c85682278cd2cace8a81ac713e0400c78",
+    "compare-soft-details.png": "31050c90f20289355304ec6475d8b96066b9ca07c67564059e93d9c6a4eec682"
+  },
+  "comparison_resolution": [
+    640,
+    800
+  ],
+  "comparison_supersampling_render_resolution": [
+    1280,
+    1600
+  ],
+  "color_resolution": [
+    640,
+    800
+  ],
+  "texture_memory_rgba8_base_level_bytes": {
+    "off": 4259840,
+    "on": 6434816
+  },
+  "texture_dimensions": {
+    "off": [
+      [
+        512,
+        1024
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        128,
+        128
+      ]
+    ],
+    "on": [
+      [
+        512,
+        1024
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        354,
+        768
+      ],
+      [
+        354,
+        768
+      ],
+      [
+        128,
+        128
+      ]
+    ]
+  },
+  "visual_observation": "Matching silhouettes, camera shoulder, optical rings, flash/mic seats, buttons, Camera Control, SIM and bottom openings in both light rigs. Minor thin optical reflection differences; no substantial degradation at reviewed scale. Black remains low contrast in dark rig, white flash subtle in soft rig.",
+  "limitations": [
+    "Sampled distances are not a certified maximum error bound.",
+    "Extreme macro, FPS, physical optical/color certification, RenderStudio integration and case fit not tested.",
+    "Decoded RGBA8 base level estimate excludes mipmaps."
+  ],
+  "source_git_blobs": {
+    "model.py": "e87d28f42ab92ab3b235fa0b8fb7b40219d5b983",
+    "model_v2.py": "08dedb4de8c80801e08ef003ab71b0de758d076a",
+    "model_v21.py": "b7d626b975ed9792b441b06c6827dbee6cba267b",
+    "test_v2.py": "572dc9dbcb8323bc5ce5684852ac387ed9ad8d74",
+    "test_v21.py": "8b63ff59e942ae0acb2d6b1073b0b9d69b8fd46c",
+    "audit_optimization.py": "96a747d714f4546317f18fbf3e937aa1f2282ec8",
+    "audit_preview_plus.py": "64027235ef22ef1f3a70cf498ad9124a43cbc21c",
+    "review_v2.py": "06f62a4846717a872c00643bc4de7e8eddfe679a",
+    "../iphone-16/model.py": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+    "../iphone-13/model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+    "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+    "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e",
+    "../iphone-15/pbr_preview.py": "ddc95b70a43b61134ca7f1fa4a074da258f4387e",
+    "../iphone-15/requirements.txt": "d810727c8747ecd2ba002baed970245f24c99b37"
+  }
+}
