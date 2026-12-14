@@ -1,0 +1,314 @@
+{
+  "id": "R010A",
+  "version": "2.0.0",
+  "date": "2026-12-14",
+  "audit": "test_v2.py then audit_optimization.py; complete per-part and texture statistics reproducible by the script",
+  "historical_hashes_reproduced": 14,
+  "variants_checked": 14,
+  "triangles": {
+    "historical": 83964,
+    "dense": 188468,
+    "optimized": 58820
+  },
+  "exported_vertices": {
+    "historical": 66928,
+    "dense": 124378,
+    "optimized": 50810
+  },
+  "primitives": {
+    "historical": 90,
+    "dense": 66,
+    "optimized": 66
+  },
+  "materials_off": {
+    "historical": 24,
+    "dense": 25,
+    "optimized": 25
+  },
+  "materials_on": {
+    "historical": 25,
+    "dense": 26,
+    "optimized": 26
+  },
+  "textures_off": {
+    "historical": 1,
+    "dense": 0,
+    "optimized": 0
+  },
+  "textures_on": {
+    "historical": 3,
+    "dense": 2,
+    "optimized": 2
+  },
+  "decoded_texture_rgba8_bytes_off": {
+    "historical": 65536,
+    "dense": 0,
+    "optimized": 0
+  },
+  "decoded_texture_rgba8_bytes_on": {
+    "historical": 3060736,
+    "dense": 2995200,
+    "optimized": 2995200
+  },
+  "sample_count": 1047908,
+  "max_sample_mm": 0.006165196552094071,
+  "max_sample_part": "Speaker perforated grille",
+  "method": "Bidirectional source mesh distance; all vertices, face centroids and three random barycentric points per changed triangle; seed 20261214; VTK cell locator; sampled maximum, not formal error bound.",
+  "geometry_examples": {
+    "Lens 1 outer optical cone": [
+      14400,
+      1920,
+      73440,
+      0.0035893163203775708
+    ],
+    "Lens 1 convex pupil": [
+      13824,
+      1728,
+      69988,
+      0.0009699544228576913
+    ],
+    "Speaker perforated grille": [
+      8288,
+      4544,
+      57280,
+      0.006165196552094071
+    ]
+  },
+  "geometry_example_columns": [
+    "dense_triangles",
+    "optimized_triangles",
+    "samples",
+    "max_sample_mm"
+  ],
+  "visual": {
+    "historical_vs_working_frames": 52,
+    "dense_vs_working_matched_pairs": 18,
+    "palette_frames": 56,
+    "high_resolution_macro_pairs": 2,
+    "macro_size": [
+      1000,
+      1250
+    ],
+    "max_mean_channel_delta_480x600": 0.416,
+    "high_res_macro_mean_channel_delta": {
+      "soft": 0.2707021333333333,
+      "contrast": 0.4144328
+    },
+    "high_res_macro_channel_fraction_above_10_percent": {
+      "soft": 0.45050666666666667,
+      "contrast": 0.45669333333333334
+    },
+    "observations": "Black crowns and nested optics read as coherent assemblies; dark lens material corrected to remove cyan cast; minor highlight differences remain. All seven colors inspected in both screen states and both lights."
+  },
+  "variants": {
+    "navy_off": {
+      "historical": {
+        "bytes": 2629100,
+        "sha256": "64674b5788e2d0f039861c6d84f883d49a755fdcce8e4f577abba4412fdff498"
+      },
+      "dense": {
+        "bytes": 5119180,
+        "sha256": "824500471af3cfbe5bcf1c0282477f49f43749b2eb1b95fdbbab66706ff2902c"
+      },
+      "optimized": {
+        "bytes": 1935604,
+        "sha256": "a928fadd8ac779785fc058ed702773a755575e34b49fe5faf6272d853e9de184"
+      }
+    },
+    "navy_on": {
+      "historical": {
+        "bytes": 2749520,
+        "sha256": "86d9023f72b7a4e28e2bff122a173e91e98f65d0d1fe5c7b620d15a43713085c"
+      },
+      "dense": {
+        "bytes": 5239628,
+        "sha256": "3a0c2d4fcfbf7eb611d0b233d0cd84d7da65e36a3d1fc45f2fc80b4d0ee6d81c"
+      },
+      "optimized": {
+        "bytes": 2056048,
+        "sha256": "e2811468ff9c0827268751cb4e9b7fa25723a98d1d809beadb139659f6420c0d"
+      }
+    },
+    "icyblue_off": {
+      "historical": {
+        "bytes": 2629088,
+        "sha256": "a6328b1ab38ee77771452537c7ccb3735207b2126662640c5781d204c3b8f910"
+      },
+      "dense": {
+        "bytes": 5119164,
+        "sha256": "6b50e4e31d1b0473ff0e44bc1927c8e334cdcd195b705bcbc455e83b1ce7a6c8"
+      },
+      "optimized": {
+        "bytes": 1935588,
+        "sha256": "dcab63c54077d10442ce3a4e0d9e80da70798ccb4bf283c7990d08b390660295"
+      }
+    },
+    "icyblue_on": {
+      "historical": {
+        "bytes": 2762108,
+        "sha256": "3b8acb2d5abd92e43158fab40fe91a32b87c0ce18f27deac9d5be89ac16fb48c"
+      },
+      "dense": {
+        "bytes": 5252212,
+        "sha256": "74764fdc285367b2dba66f483e27452cc0fbadc032261d1bdc60a844140f328d"
+      },
+      "optimized": {
+        "bytes": 2068636,
+        "sha256": "b7132f22472995893e3a354596b8c35c3e32c819286c0a78e773273cf22db026"
+      }
+    },
+    "mint_off": {
+      "historical": {
+        "bytes": 2629072,
+        "sha256": "9ba5665791af05472004e6d201bb2fe27cb8247a60f6e1ed0d22f560448e48ae"
+      },
+      "dense": {
+        "bytes": 5119168,
+        "sha256": "ad4934b597363b762508a20a055179c335ffffb191ab08a9fd6fd3db93b19aa3"
+      },
+      "optimized": {
+        "bytes": 1935588,
+        "sha256": "72617c66e8aa2d798a0a8f4f7e5d31b096e110b554f42dcc5839f97965a09717"
+      }
+    },
+    "mint_on": {
+      "historical": {
+        "bytes": 2757644,
+        "sha256": "674d3bb9d3e839272b1167bc8c10c6b46a6b9c1215f7ab150bda56a15ac68b4f"
+      },
+      "dense": {
+        "bytes": 5247764,
+        "sha256": "44a4cc03a9ae486ce82607355292b0709c3f3e5d1d009678deddc888e7fa9c2c"
+      },
+      "optimized": {
+        "bytes": 2064188,
+        "sha256": "dafedc0eb9d79ae8a3e44b55d16f7103564f11113e1fbf5f74e492d55985b880"
+      }
+    },
+    "silver-shadow_off": {
+      "historical": {
+        "bytes": 2629088,
+        "sha256": "a3cf46eb5b5e54d9e0559d34b235b4d14ed4fa3f1ecc28a79bae1789044e92fb"
+      },
+      "dense": {
+        "bytes": 5119168,
+        "sha256": "db66160f2dbd2de53a4afcfb0c9ca5f46182bec491c74625be0567539559342b"
+      },
+      "optimized": {
+        "bytes": 1935592,
+        "sha256": "26d8515fbe5d277845a5371c7536d11e01e8ae667fb1db44ce62358a7d0a7d15"
+      }
+    },
+    "silver-shadow_on": {
+      "historical": {
+        "bytes": 2758108,
+        "sha256": "2738a019eb917b724683cc306d32b9a816cd9979307d7263e506b2da7ba38da5"
+      },
+      "dense": {
+        "bytes": 5248216,
+        "sha256": "dfd8083c4d7e5a09643c4b6ca09cac9ba1ee2eab2c54ab8f3834e5ba5ec9011b"
+      },
+      "optimized": {
+        "bytes": 2064636,
+        "sha256": "0da3caadad356fe36f8d3189bfc2d9938f57d0b9766cfcc434edcb6bbb45b9ac"
+      }
+    },
+    "blueblack_off": {
+      "historical": {
+        "bytes": 2629104,
+        "sha256": "7fb8bbd67a27354ec6bc50389bd51b93a9f5fac98b94352fd04ce481324de805"
+      },
+      "dense": {
+        "bytes": 5119188,
+        "sha256": "eb11aa4488bfe96f470bc839738f70bea955e865869f645c878cb624efa166c7"
+      },
+      "optimized": {
+        "bytes": 1935608,
+        "sha256": "33ff7e8216210a6fbc6149fb346833517ca6b68a48157fe26a1901429e841dab"
+      }
+    },
+    "blueblack_on": {
+      "historical": {
+        "bytes": 2738364,
+        "sha256": "13a4daa98ffa394d8d486e234c7ccd2dcaeb33e19b9df6cc5a70afa44e7403ba"
+      },
+      "dense": {
+        "bytes": 5228472,
+        "sha256": "d9fb7b60367740b757d63021c79f541d7958649393fe55b399741d872611688e"
+      },
+      "optimized": {
+        "bytes": 2044892,
+        "sha256": "6e1e9ba17927b012038e89def076b785ff6f94cbf946c4cab933763a41e9f4b4"
+      }
+    },
+    "coralred_off": {
+      "historical": {
+        "bytes": 2629096,
+        "sha256": "fe736ce3d71e742e4977729c19ca29d793ce23782b0bc4ca51251b5085a46681"
+      },
+      "dense": {
+        "bytes": 5119176,
+        "sha256": "ebf33b1022cdc79a605e602725ef5d9242beb8616e42b58a19255841b60f104a"
+      },
+      "optimized": {
+        "bytes": 1935600,
+        "sha256": "c04e869f2458aeae12bc21126494e065aee58d7e34b07c765b145f7fed595a07"
+      }
+    },
+    "coralred_on": {
+      "historical": {
+        "bytes": 2752260,
+        "sha256": "af2ca8ca95f753f09446fb866751c6f5432352c20aacb378cf26f75f2cc548fb"
+      },
+      "dense": {
+        "bytes": 5242368,
+        "sha256": "1d2bf849fc96a5eab7adcff367fa63e26bc018227f3e142ccfd7c141e5b6fc54"
+      },
+      "optimized": {
+        "bytes": 2058788,
+        "sha256": "d8241e3bf38b81dba98a091d8989983e6b3feeae0a03d264f1fe307867cf07dc"
+      }
+    },
+    "pinkgold_off": {
+      "historical": {
+        "bytes": 2629084,
+        "sha256": "910e8069915b129cfd5fec23607f3f6d8aa74d5a3b8c2806802cb5b6be6a3d70"
+      },
+      "dense": {
+        "bytes": 5119164,
+        "sha256": "1421b0afa77044700294131c216de95a62b6974f1a6757bbc2f0e647ec35a559"
+      },
+      "optimized": {
+        "bytes": 1935584,
+        "sha256": "67c0fd0c4cbd8dab9e04dca024abe0efc5b4591d7d24d37a86cf27075ce42c8f"
+      }
+    },
+    "pinkgold_on": {
+      "historical": {
+        "bytes": 2760096,
+        "sha256": "0a55d97c03af225e9ddb913bdb1bd2398a05e4934fd015a914cdd59577d95ca0"
+      },
+      "dense": {
+        "bytes": 5250204,
+        "sha256": "6a985401888ecd55e472b2e503357560ebc788307fdf47d0cc142325c85b76fe"
+      },
+      "optimized": {
+        "bytes": 2066624,
+        "sha256": "d5486a5bf3c825fe76d65492e4faffabfb6aed4e81558654258db87aa2f7d608"
+      }
+    }
+  },
+  "limitations": [
+    "Approximate local shape and color; opaque optical proxy; no exact sensor or teardown CAD.",
+    "Dark colors have limited contrast under dark lighting.",
+    "No FPS, physical case fit, or RenderStudio integration measured.",
+    "Local audit used matching relevant shared dependency routines rather than a complete repository clone; all historical hashes reproduced."
+  ],
+  "source_blobs": {
+    "model_v2": "3c454a2195effd3ca038ff2b651cfe48ab3ac6aa",
+    "optics_v2_assembly": "cdcdc2ff8fea0357439b154ab1a94dcf5148b32a",
+    "test_v2": "4da14cd83ac6778fa397abed0609d5a3d4ac81bc",
+    "audit_preview_s25": "439056945823ae9a158db755e6a8e158439f5335",
+    "audit_optimization": "ff48ae936696c89f2319e702806f9622c485137c"
+  }
+}
