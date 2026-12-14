@@ -69,15 +69,15 @@
         "height": 147.6,
         "depth": 7.8,
         "corner": 11.1,
-        "camera_x": -17.0,
-        "camera_y": 55.0,
+        "camera_x": -17,
+        "camera_y": 55,
         "camera_width": 34.1,
         "camera_height": 34.1,
         "camera_radius": 9.3,
         "camera_rise": 3.48
       },
       "case_bounds_mm": [
-        77.0,
+        77,
         151.9,
         12.879999999999999
       ],
@@ -118,7 +118,7 @@
           "side": "right",
           "name": "mute",
           "center": 40.97,
-          "width": 8.0,
+          "width": 8,
           "height": 3.5,
           "radius": 1.3,
           "kind": "hole"
@@ -128,7 +128,7 @@
           "name": "USB-C",
           "center": 0,
           "width": 12.6,
-          "height": 4.0,
+          "height": 4,
           "radius": 1.5,
           "kind": "hole"
         },
@@ -162,7 +162,7 @@
         "camera_y": 61.26,
         "camera_width": 35.93,
         "camera_height": 35.93,
-        "camera_radius": 12.0,
+        "camera_radius": 12,
         "camera_rise": 3.48
       },
       "case_bounds_mm": [
@@ -207,7 +207,7 @@
           "side": "right",
           "name": "mute",
           "center": 48.505,
-          "width": 8.0,
+          "width": 8,
           "height": 3.5,
           "radius": 1.3,
           "kind": "hole"
@@ -217,7 +217,7 @@
           "name": "USB-C",
           "center": 0,
           "width": 12.6,
-          "height": 4.0,
+          "height": 4,
           "radius": 1.5,
           "kind": "hole"
         },
@@ -265,7 +265,7 @@
         255
       ],
       "roughness": 0.075,
-      "transmission": 1.0,
+      "transmission": 1,
       "ior": 1.49,
       "attenuation_color_linear": [
         0.97,
@@ -281,7 +281,7 @@
         255
       ],
       "roughness": 0.12,
-      "transmission": 1.0,
+      "transmission": 1,
       "ior": 1.49,
       "attenuation_color_linear": [
         0.34,
@@ -313,12 +313,12 @@
         53
       ],
       "roughness": 0.46,
-      "transmission": 0.0,
+      "transmission": 0,
       "ior": 1.49,
       "attenuation_color_linear": [
-        1.0,
-        1.0,
-        1.0
+        1,
+        1,
+        1
       ],
       "attenuation_distance_m": 0.008
     }
@@ -417,5 +417,18 @@
     "Integral button covers and blind inner reliefs are visual geometry; travel, elasticity, force, retention, drop protection, acoustic performance and USB plug accessibility are not certified. SIM tray and phone screws may be covered; no MagSafe.",
     "Renderer approximates dielectric reflection/refraction/scattering; GLB viewers must support KHR transmission/ior/volume. No full global illumination.",
     "Not a mechanical or print-ready design; no physical simulation. No commercial CAD, logo, or photo copied."
-  ]
+  ],
+  "candidate_v2": {
+    "status": "review",
+    "source": "model_v2.py",
+    "audit": "audit_fitted.py",
+    "report": "candidate_review.json",
+    "fit_verified": true,
+    "variants_tested": 24,
+    "working_triangles": {
+      "iphone-15": 8992,
+      "iphone-15-plus": 9224
+    },
+    "visual_final_pending": true
+  }
 }
