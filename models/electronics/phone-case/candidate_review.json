@@ -1,0 +1,398 @@
+{
+  "id": "R011",
+  "version": "2.0.0-candidate",
+  "status": "review",
+  "date": "2026-12-14",
+  "source_blobs": {
+    "model_v2": "ab4a1bec00dc4dc5acb88d127c9eb31323be22ce",
+    "audit_empty": "037d11423d8a4b9212c1bb0b5a7a0b42d747f6f8",
+    "preview": "5bc79cb19515d0bbe1146f4e5e41b0e405671e02",
+    "model": "60d65a4444046d76726cf996546ace6374dac1a0"
+  },
+  "dependencies": {
+    "base": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+    "target_r001": "648bae6919add0cfbb75a80abe91018f87156b2b",
+    "target_r004": "972883436961d10a0e01f99facede66558ba0c41"
+  },
+  "profile_changes": {
+    "iphone-15": {
+      "corner_mm": [
+        11.1,
+        12.4
+      ],
+      "camera_center_mm": [
+        [
+          -17,
+          55
+        ],
+        [
+          -16.615,
+          54.615
+        ]
+      ],
+      "camera_footprint_mm": [
+        34.1,
+        35.93
+      ],
+      "camera_radius_mm": [
+        9.3,
+        12
+      ],
+      "bottom_width_mm": [
+        43,
+        41
+      ]
+    },
+    "iphone-15-plus": {
+      "camera_radius_mm": [
+        12,
+        13.5
+      ]
+    },
+    "reason": "Match current accepted phone camera dimensions and retain a common straight bottom opening; body corner compromise for opening width and bevel. Updated fit not yet validated."
+  },
+  "metrics": {
+    "historical_triangles": 7276,
+    "dense_triangles": 14284,
+    "working_triangles": {
+      "iphone-15": 5044,
+      "iphone-15-plus": 5276
+    },
+    "sample_count": 699952,
+    "max_sample_mm": 0.01185305383665999,
+    "materials": 1,
+    "primitives": 1,
+    "textures": 0
+  },
+  "variants": {
+    "iphone-15_clear_empty": {
+      "historical": {
+        "bytes": 259824,
+        "sha256": "eb3a13828a9753a214486c606a5e1286888492e632ddac81a4266a2c75aaefe3",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513812,
+        "sha256": "d35092578fb55ab84d2c78f25dffdc0ed32be26b7461e6fd25f9588fa18eeb92",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 179544,
+        "sha256": "02a2edb63e14ea2a9e178b898e6dba5a5071427775c9c47d77e992363c97dc58",
+        "triangles": 5044,
+        "exported_vertices": 3884,
+        "welded_vertices": 2520
+      }
+    },
+    "iphone-15_smoke_empty": {
+      "historical": {
+        "bytes": 259820,
+        "sha256": "66d021b513b05a1df445f7348e29aeee7f0c28fbcaed179c5af6df9757b549ba",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513808,
+        "sha256": "1aecb5ab66fc27f3dbddd72bab335138e962c95ce1df4d58d7536a26d01b8cc5",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 179540,
+        "sha256": "341b7de368390998de1e632d5f8cf5f59f0890cb0b326ac07eb5736e6b34d0f6",
+        "triangles": 5044,
+        "exported_vertices": 3884,
+        "welded_vertices": 2520
+      }
+    },
+    "iphone-15_frost_empty": {
+      "historical": {
+        "bytes": 259824,
+        "sha256": "a21bade5b1c22e2bdaf4e785833f17c0503e515f13586e7941971129cc6531f9",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513808,
+        "sha256": "b695439737934b17f2a20bd1760f8238b8c400c226ca67db6ab2a51756281c2a",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 179544,
+        "sha256": "44a7804247cc91ca9216711b6708f59148716d5ddb163eaa307fe2145e6a7895",
+        "triangles": 5044,
+        "exported_vertices": 3884,
+        "welded_vertices": 2520
+      }
+    },
+    "iphone-15_graphite_empty": {
+      "historical": {
+        "bytes": 259564,
+        "sha256": "5c11104c7491d5415aaf5fb9da83599a1213cbdc4675286f190ca9b037a61dcf",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513552,
+        "sha256": "f74f7e02ec9a71368fea327b8f08b3c18d25620f31758d58e8a654e8b96fb9f4",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 179284,
+        "sha256": "b7157ec80c8961ad8f229d1aeb330e07468146f934bc4a97efb919521035a917",
+        "triangles": 5044,
+        "exported_vertices": 3884,
+        "welded_vertices": 2520
+      }
+    },
+    "iphone-15-plus_clear_empty": {
+      "historical": {
+        "bytes": 259824,
+        "sha256": "42920ffe6c7aba07ff499f64964f73aef94120e32bacc4ddd56738d3eddfc5f3",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513812,
+        "sha256": "587542c0bbe8127bc083a9b127f614859de055c0b38a6b627c0526eee5a8188a",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 187712,
+        "sha256": "06c89e782f601b05511952985713dc0c11f3aa081504e1a4f51523d6b4f3abe0",
+        "triangles": 5276,
+        "exported_vertices": 4060,
+        "welded_vertices": 2636
+      }
+    },
+    "iphone-15-plus_smoke_empty": {
+      "historical": {
+        "bytes": 259820,
+        "sha256": "babdd8c895a4a6e402716e9a6b12b8918c6e9c36033505bb933fcafc8458b9ad",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513808,
+        "sha256": "9c82cc3520b2cd5b5d076dec3a881211641a96159b77c30d3ded85430982964c",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 187708,
+        "sha256": "7811e5d6ed78876a028531e74eba8dcc54ae773dcdb4a80b132d3798d11219a3",
+        "triangles": 5276,
+        "exported_vertices": 4060,
+        "welded_vertices": 2636
+      }
+    },
+    "iphone-15-plus_frost_empty": {
+      "historical": {
+        "bytes": 259824,
+        "sha256": "bf2d2e36d00a572ad58afa1c63365b1ab011970624eee40b433443b63fee7338",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513808,
+        "sha256": "dcf3de306d572a063c528d075ff8ad4183973263bc9535345a90904527a26b63",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 187712,
+        "sha256": "15907ff6d14fe3e8efabcf5022f57e721efc807f5e54895740edeae62c5f0545",
+        "triangles": 5276,
+        "exported_vertices": 4060,
+        "welded_vertices": 2636
+      }
+    },
+    "iphone-15-plus_graphite_empty": {
+      "historical": {
+        "bytes": 259564,
+        "sha256": "0bd2a148bdb00ef0064b883d6eb7a8a17ccc92fe11b9f89253b1eb60818070e1",
+        "triangles": 7276,
+        "exported_vertices": 5648,
+        "welded_vertices": 3636
+      },
+      "dense": {
+        "bytes": 513552,
+        "sha256": "6e50aae799f72d5ce31bf7964f30197bc01cb1e81e83b71b76e907ef5d62cdc2",
+        "triangles": 14284,
+        "exported_vertices": 11088,
+        "welded_vertices": 7140
+      },
+      "optimized": {
+        "bytes": 187452,
+        "sha256": "7ff3ef45052b3e3ca021d1a7471cb8a52cb9bb2705581b032b8302d629c6aec1",
+        "triangles": 5276,
+        "exported_vertices": 4060,
+        "welded_vertices": 2636
+      }
+    }
+  },
+  "geometry": {
+    "iphone-15": [
+      {
+        "parameters": {},
+        "working_volume_mm3": 20784.596459244727,
+        "dense_volume_mm3": 20785.99375102924,
+        "sample_count": 86972,
+        "max_sample_mm": 0.01153226177144456,
+        "working_triangles": 5044,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "wall": 1.8,
+          "back": 1.65
+        },
+        "working_volume_mm3": 24118.38024124669,
+        "dense_volume_mm3": 24120.041294504907,
+        "sample_count": 86972,
+        "max_sample_mm": 0.01153226177144456,
+        "working_triangles": 5044,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "clearance": 0.85,
+          "lip": 1.25
+        },
+        "working_volume_mm3": 21226.446668971406,
+        "dense_volume_mm3": 21227.936664458306,
+        "sample_count": 86972,
+        "max_sample_mm": 0.01153226177144456,
+        "working_triangles": 5044,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "wall": 1.7,
+          "back": 1.2
+        },
+        "working_volume_mm3": 19138.7729918835,
+        "dense_volume_mm3": 19140.33064976784,
+        "sample_count": 86972,
+        "max_sample_mm": 0.011532261771439536,
+        "working_triangles": 5044,
+        "dense_triangles": 14284
+      }
+    ],
+    "iphone-15-plus": [
+      {
+        "parameters": {},
+        "working_volume_mm3": 24153.498947300057,
+        "dense_volume_mm3": 24154.993340699875,
+        "sample_count": 88016,
+        "max_sample_mm": 0.011643265273177437,
+        "working_triangles": 5276,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "wall": 1.8,
+          "back": 1.65
+        },
+        "working_volume_mm3": 27994.14331173016,
+        "dense_volume_mm3": 27995.916014840437,
+        "sample_count": 88016,
+        "max_sample_mm": 0.01185305383665999,
+        "working_triangles": 5276,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "clearance": 0.85,
+          "lip": 1.25
+        },
+        "working_volume_mm3": 24630.57549896196,
+        "dense_volume_mm3": 24632.163270375477,
+        "sample_count": 88016,
+        "max_sample_mm": 0.01178312431549523,
+        "working_triangles": 5276,
+        "dense_triangles": 14284
+      },
+      {
+        "parameters": {
+          "wall": 1.7,
+          "back": 1.2
+        },
+        "working_volume_mm3": 22073.178321839583,
+        "dense_volume_mm3": 22074.825627810827,
+        "sample_count": 88016,
+        "max_sample_mm": 0.01178312431549523,
+        "working_triangles": 5276,
+        "dense_triangles": 14284
+      }
+    ]
+  },
+  "tests": {
+    "empty_historical_hashes_reproduced": 8,
+    "empty_working_variants": 8,
+    "empty_dense_variants": 8,
+    "determinism": "All 24 empty GLBs (8 historical, 8 dense, 8 optimized) repeated byte-identically. Historical hash/size matches original metadata.",
+    "geometry": "Eight parameter configurations, both resolutions: one watertight component, Euler -2, sections, dimensions, lip, camera and bottom opening, finite positive faces. Invalid parameters rejected.",
+    "material": "Same GLB material across historical, dense and working for each finish. Transmission/IOR/volume, opacity, normal lengths and round-trip checked.",
+    "local_scope": "Exact historical shell, candidate and ray preview source hashes; locally mirrored relevant R001 primitives rather than full base file. Historical empty hashes reproduce exactly. Fitted source loader configured but not exercised in this cycle."
+  },
+  "visual": {
+    "triple_comparisons": 24,
+    "frame_size": [
+      240,
+      320
+    ],
+    "view_sets": {
+      "clear_graphite": [
+        "rear",
+        "front",
+        "camera",
+        "port"
+      ],
+      "smoke_frost": [
+        "rear",
+        "camera"
+      ]
+    },
+    "max_mean_abs_channel": 0.29282552083333335,
+    "max_fraction_pixels_channel_diff_gt10": 0.008372395833333334,
+    "sheet_sha256": {
+      "iphone-15-comparison.png": "777be20c51b5cf2b3501ed1b63efde663db1190986ad29a1c3335511d87517c1",
+      "iphone-15-plus-comparison.png": "9606b2042dec0dd4577caf7e1f906b98272e97ac1c477b3c56d91a67a2986d92",
+      "transmission-comparison.png": "a4460ce6ad1823fb840436a85de796c68657bd454bedb19f2c51a182ab1a9e28"
+    },
+    "observations": "Actual imported GLBs in existing ray inspector. Both sizes and all four finishes; camera collar matches revised footprint, bottom aperture remains open, silhouette and inner lip read coherently. Minor specular differences on transparent collar, approximate refraction, sampling noise and thin edge aliasing remain. Higher-resolution final seam and fitted views pending."
+  },
+  "pending": [
+    "Restore exact current phone sources R001 v2.2/R004 v2.1 and reproduce their canonical GLBs; test case assembly loader and eight collision/containment fit configurations.",
+    "Reproduce 16 historical fitted GLBs and generate/test all 16 new fitted GLBs; verify case and phone materials, UVs and export/reimport; compare actual assemblies and inspect higher-resolution macro joins.",
+    "Preserve R012 historical compatibility; do not modify R011 v1 or previous accepted phone files.",
+    "Finish visual acceptance before updating accepted counters."
+  ],
+  "commands": [
+    "Generate empty exports for historical model.py and model_v2.py working/dense into exports/{historical,optimized,dense}, matching <profile>_<finish>_empty.glb.",
+    "python audit_empty.py --exports exports --out empty-audit.json"
+  ],
+  "limitations": [
+    "Optical materials approximate; no calibrated physical case fit, structural deformation, mechanical certification or RenderStudio integration."
+  ]
+}
