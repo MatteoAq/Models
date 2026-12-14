@@ -1,31 +1,109 @@
 {
-  "status": "review",
+  "status": "experimental_review_not_canonical",
   "date": "2026-12-14",
+  "note": "Parallel PBR candidate preserved separately; main contains the accepted 58,820 triangle revision. Do not merge automatically or count this as an additional model.",
   "source_blobs": {
     "model_v2": "eac94dfdf9d6e9e64dbdb87d93b52b96a0c92f78",
-    "optics_v2": "d35dcbdbc6671eb747b1e110f91849445109fd4a",
+    "optics_v2": "aa4a2d7ee02ad3a5243fb10659346254d7cfe8a1",
     "test_v2": "87c4a4b03fe7ff69a891c5847ff7126388ea4f94",
+    "audit_preview_s25": "cbc07a521695745e25de0df7077d0d61d1853c5f",
+    "audit_candidate": "ed421ba88c7b42af56d948895696febe96e0d0a6",
     "s24_v2": "9c59edbce53cc205b2b472c3139c82100248b5e1"
   },
   "metrics": {
     "parts": 66,
     "historical_triangles": 83964,
     "dense_triangles": 239996,
-    "optimized_triangles": 56780,
+    "optimized_triangles": 59084,
+    "dense_vertices": 151630,
+    "optimized_vertices": 50438,
     "navy_on_dense_glb_bytes": 6861508,
-    "navy_on_optimized_glb_bytes": 2226936,
-    "navy_off_optimized_glb_bytes": 2106520
+    "navy_on_optimized_glb_bytes": 2266088,
+    "navy_off_optimized_glb_bytes": 2145672,
+    "materials_off_on": [
+      25,
+      26
+    ],
+    "textures_off_on": [
+      3,
+      5
+    ],
+    "decoded_texture_rgba8_bytes_off_on": [
+      1114112,
+      4109312
+    ],
+    "sample_count": 1273444,
+    "max_sample_mm": 0.006165690184382212,
+    "max_sample_part": "Speaker perforated grille",
+    "changed_parts": 49
+  },
+  "variants": {
+    "navy_off": {
+      "bytes": 2145672,
+      "sha256": "3df5c51b5bf43c62cf478f0907ceb319a80e1869f3949c81d65f38228f20a3a0"
+    },
+    "navy_on": {
+      "bytes": 2266088,
+      "sha256": "3a3d54fbdcef886ff131231730d1f7a2e32cfa2ff848c02832b0fa23fc97c89b"
+    },
+    "icyblue_off": {
+      "bytes": 2145660,
+      "sha256": "b81f2e8f9bf1db618362146cd04ef75baf748adcfdc614706772c064cca82dda"
+    },
+    "icyblue_on": {
+      "bytes": 2278676,
+      "sha256": "abe991c018844f1b937443eec750f2c3971c31f14d6c058c684015ccbc0b7405"
+    },
+    "mint_off": {
+      "bytes": 2145660,
+      "sha256": "ba12e5cb4af1b3dc831e7f63aa2bef34700155344ab2ec4a3eac5388c5375f21"
+    },
+    "mint_on": {
+      "bytes": 2274228,
+      "sha256": "91cc169278cc18b63ed0fe407c90a5e99e85a379397f7414cbaa27a8620f0e88"
+    },
+    "silver-shadow_off": {
+      "bytes": 2145664,
+      "sha256": "35e510100aaf9363b2e012da9c12c9dc3f45ce9f830074fd5b72d8d81c7dde8b"
+    },
+    "silver-shadow_on": {
+      "bytes": 2274680,
+      "sha256": "31a9df8a19936b4279bce67e1a8e192ca4016d390664df8fc91302541ac488b4"
+    },
+    "blueblack_off": {
+      "bytes": 2145644,
+      "sha256": "72dcf3d462334166f29c55722314ed4366f994445d6d24c7d13505fbbafea820"
+    },
+    "blueblack_on": {
+      "bytes": 2254900,
+      "sha256": "e7b64c73fe74e3f38a2a65ddcda542edc73b13877ef1eaca2034767e7d1df263"
+    },
+    "coralred_off": {
+      "bytes": 2145672,
+      "sha256": "26df273a750ede838a259809a19de673a6161e40a932be8f80ac724952e6e953"
+    },
+    "coralred_on": {
+      "bytes": 2268832,
+      "sha256": "57778e12231e13650e62fe5f2b02e056d902c2aa412c9013840a5ad21108f0e4"
+    },
+    "pinkgold_off": {
+      "bytes": 2145660,
+      "sha256": "5f6d4fb68f410f6feb1420b3510bc4f7de50243c47ac77d168e521031576e4a9"
+    },
+    "pinkgold_on": {
+      "bytes": 2276668,
+      "sha256": "d0d340f34255b1f636018ade66a00dd7e095e89288145c26dbc49f5e700f46f9"
+    }
   },
   "tests": {
     "final_variant_count": 14,
     "determinism": "PASS, each configuration generated twice",
     "geometry_roundtrip": "PASS: physical recesses, closed parts, scale, material and UV presence, round-trip",
-    "s24_control_sha256": "2646f4cae2b67023a04c72754cd479e8210ee50d878ca957b773ef0a515e99cb",
-    "historical_v1_exports_reproduced": false
+    "dense_comparison": "PASS: all 14 configurations preserve material and image content, topology, connectivity, valid normal and UV attributes. Bidirectional sampled deviation on navy off.",
+    "historical_v1_exports_reproduced_in_this_cycle": false,
+    "local_dependency_scope": "Complete S24 v2 and exact used routines from shared iPhone helpers; local mirror does not include unrelated functions."
   },
   "comparison": {
-    "color": "navy",
-    "screen": "on",
     "views_per_rig": 14,
     "rigs": [
       "soft",
@@ -35,13 +113,28 @@
       640,
       800
     ],
-    "soft_max_mean_abs_rgb_8bit": 0.09630403645833334,
-    "contrast_max_mean_abs_rgb_8bit": 0.20919140625,
-    "visual": "Both matched contact sheets opened. Silhouette and ports preserved. Contrast macro shows different specular bands on the optical cone; edge highlights still need close inspection. Do not mark accepted."
+    "soft_max_mean_abs_rgb_8bit": 0.09179752604166666,
+    "contrast_max_mean_abs_rgb_8bit": 0.1007734375,
+    "previous_contrast_macro_mean_abs_rgb_8bit": 0.20919140625,
+    "palette_frames": 56,
+    "palette_size": [
+      400,
+      500
+    ],
+    "seam_macro_pairs": 4,
+    "seam_macro_size": [
+      900,
+      1125
+    ],
+    "visual": "Opened both comparison and palette sheets. Cone highlights materially smoother than prior candidate; dark colors low contrast in dark rig. Experiment changing glass lower rim inset did not visibly improve seam; retained verified source. Minor raster edge aliasing remains."
   },
-  "pending": [
-    "Improve optical highlight profile and inspect updated glass-frame seam in macro",
-    "Final palette renders, historical v1 comparison, sampled geometric deviation and full material/texture metrics",
-    "Repeat matching tests and rendered audit after geometry revisions"
+  "commands": [
+    "python test_v2.py --exports exports/variants",
+    "python audit_candidate.py --variants exports/variants --out audit_candidate_full.json (use fresh output file for new revision)",
+    "python audit_preview_s25.py exports/variants/navy-on.glb --out preview --rig contrast"
+  ],
+  "limitations": [
+    "Historical v1 comparison not reproduced for this candidate; no full-clone verification, factory CAD, transmissive optics, case fit, FPS or integration test.",
+    "Not the accepted main version; do not treat as new model."
   ]
 }
