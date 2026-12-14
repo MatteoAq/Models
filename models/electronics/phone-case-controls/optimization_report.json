@@ -1,0 +1,1253 @@
+{
+  "id": "R012",
+  "version": "2.0.0",
+  "status": "accepted",
+  "date": "2026-12-14",
+  "source_blobs": {
+    "model": "8f6cb998d18ceaec02de333dc7f9ae63fb3ad4ba",
+    "model_v2": "01c042bc49b47fc52501b2288821285554fc239c",
+    "audit_empty": "af092cf01c44d451aa9a93e36076ecd6c74b7c3d",
+    "audit_fit": "2a3a14264f893dfd38684e0a93787c6a4238b864",
+    "audit_fitted": "1b2b18bcfd39198f10f6558f38b3371ead23f507",
+    "audit_render_fitted": "922d0c9281875f090f6177bc430d78409bb4b4fb"
+  },
+  "dependency_blobs": {
+    "models/electronics/phone-case/model_v2.py": "ab4a1bec00dc4dc5acb88d127c9eb31323be22ce",
+    "models/electronics/phone-case/model.py": "60d65a4444046d76726cf996546ace6374dac1a0",
+    "models/electronics/phone-case/preview.py": "5bc79cb19515d0bbe1146f4e5e41b0e405671e02",
+    "models/electronics/iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+    "models/electronics/iphone-15/model_v22.py": "648bae6919add0cfbb75a80abe91018f87156b2b",
+    "models/electronics/iphone-15-plus/model.py": "8f05ac8ccb443e38ee906956cd6d595e020b86c1",
+    "models/electronics/iphone-15-plus/model_v21.py": "972883436961d10a0e01f99facede66558ba0c41"
+  },
+  "metrics": {
+    "historical_triangles": 11776,
+    "dense_triangles": 26968,
+    "working_triangles": {
+      "iphone-15": 8992,
+      "iphone-15-plus": 9224
+    },
+    "sample_count": 1298608,
+    "max_sample_mm": 0.01185305383665999,
+    "materials": 1,
+    "primitives": 1,
+    "textures": 0,
+    "parts": 1,
+    "through_openings": 5,
+    "integral_buttons": 3
+  },
+  "variants": {
+    "iphone-15-plus_clear_empty": {
+      "historical": {
+        "bytes": 426236,
+        "sha256": "9391947888dfd75ba60378a4712aecfb741c2f7c50622801531a39d9a423102a",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951208,
+        "sha256": "36ce1882c8b95b1adbb90b6adea6e3af7777485c669afb89f63a9c1ca369cab4",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 320492,
+        "sha256": "e95ead2e374f2eae1cbec81e54d2d43f5e64611d0af180ed080f38739352d997",
+        "triangles": 9224,
+        "exported_vertices": 6796,
+        "welded_vertices": 4604,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15-plus_clear_fitted-off": {
+      "historical": {
+        "bytes": 2262240,
+        "sha256": "459fa6500b77058246d4d77255e39cd0b014e30dde7df064ce2d5b2d61be894a",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 34,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 3038372,
+        "sha256": "5b15cd41b49ccb0ee2526a74bcb51ecd8aa13e78ed60ef83c715173e054e2bc0",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2407612,
+        "sha256": "fe9e5762dff58d4bb0db70d84f0eec6326e709dd4a29786f500ad1f2efaa52a5",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15-plus_clear_fitted-on": {
+      "historical": {
+        "bytes": 2352360,
+        "sha256": "720ae0107243e2399c03bfad1cfef694fea77a76a9c92da6d48ab269e16af041",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 36,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 3128500,
+        "sha256": "db139180ac0c71b44c6ffc010d65eb62bf68f2d0aa91b6eedeb9662513721ff7",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2497744,
+        "sha256": "348351bd1358c67af7a7014a732de89ecde5b91f909edcd9c5a07c29837726a7",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15-plus_frost_empty": {
+      "historical": {
+        "bytes": 426236,
+        "sha256": "134db10344fc38cdf70b1c42aa6e4b52d7bcf70169f2c317d436b567d7e0f4b8",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951208,
+        "sha256": "250bd2cb1311543f15287a473c8da57481d1df552fd8b2fe3c22d4d064818e8e",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 320492,
+        "sha256": "495744aedb142e8faa5319bc0b35911bd74a431a6bb957d5a4d1f70040d689cf",
+        "triangles": 9224,
+        "exported_vertices": 6796,
+        "welded_vertices": 4604,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15-plus_frost_fitted-off": {
+      "historical": {
+        "bytes": 2262240,
+        "sha256": "d103d9f5e19532bc09083ae8998a2764e47e5f69d4c8ff2281170cc1562b928f",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 34,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 3038368,
+        "sha256": "93bd1452b9735421eb08967e09bab4f3010badbdcb78057b2ce2c399475d5814",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2407608,
+        "sha256": "57122ee4590dc5f1488e9810e3c0a91468ffdb6e5ae58be03eacf34a92cf5226",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15-plus_frost_fitted-on": {
+      "historical": {
+        "bytes": 2352360,
+        "sha256": "4af148de127b395b47a410de7c7ef67d69261864457a8ec8e7f3ca5ef2c518ca",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 36,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 3128496,
+        "sha256": "fe3a46c8e1ee7cbf526a078743aef364932006b45c42c2b95f92c7149bef2570",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2497744,
+        "sha256": "eda1d6b73a79dfae568dd446b9927a4e748da429222c5af417d9a4e6dbf7c560",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15-plus_graphite_empty": {
+      "historical": {
+        "bytes": 425976,
+        "sha256": "321c8a72465cd8fa02191b486321b57c81cbe42198c9ac7fbea73c530abec070",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 950948,
+        "sha256": "edc6f4f0dad29b833cc0682899190f935e717c2adf476a75e2165cda754f8c32",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 320232,
+        "sha256": "165ec4e477a1cd593d814f6c8262734a2f8c3cf00636093a5050861af95071bc",
+        "triangles": 9224,
+        "exported_vertices": 6796,
+        "welded_vertices": 4604,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15-plus_graphite_fitted-off": {
+      "historical": {
+        "bytes": 2261980,
+        "sha256": "5c703958cd57f561ae92459cd2ac474aa9390857fa523f5d2b7a75757e6b9186",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 34,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 3038112,
+        "sha256": "a3261a0370f7b518de6f704a71ed19ec5cc72545b5f5be80c216d756704e9193",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2407352,
+        "sha256": "d1a8bedd35ecde229819f8792ece2f1b91e28616d9cb1f392b5eb4472dfba6d9",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15-plus_graphite_fitted-on": {
+      "historical": {
+        "bytes": 2352100,
+        "sha256": "4b25f932be35f81b8243101c9fc238a698fdc34f6c6e526371c003a0c85a95bf",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 36,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 3128240,
+        "sha256": "a8789cbbbf2f5c612f10a05acbe1ac8d1200675760bce42f39475e943175e1db",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2497484,
+        "sha256": "675479f386eb30fd04ac0462fa88e32b9df4d0d9794ab75d2d02e32eba1c7e60",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15-plus_smoke_empty": {
+      "historical": {
+        "bytes": 426232,
+        "sha256": "1f3a3475e509264460b4c9d9462aff105ed8f611b7283d73e4cb1768f29d17d6",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951204,
+        "sha256": "5ce7c26587c41c63f4392f81827fea705a25ff68e7d60abd9dd4aaf8831850fd",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 320488,
+        "sha256": "dd15460bdedba3f85eb6340b9591f2e0fe9cd17f7cfbb12bf13aca0f7e4f031a",
+        "triangles": 9224,
+        "exported_vertices": 6796,
+        "welded_vertices": 4604,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15-plus_smoke_fitted-off": {
+      "historical": {
+        "bytes": 2262236,
+        "sha256": "98e9cf79937e89d1006acc0f9979497b966fe8fb12012c652b2d12b7c76cff93",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 34,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 3038368,
+        "sha256": "dfbac7c0f8082c07cc30e071a2c94c50f0f9c2b35c5ae386e316878f6f3fd1f6",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2407608,
+        "sha256": "c8464820b62b3a069d79fd4ae7ffded5b59281a91e16d7361bde90066575d727",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 30,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15-plus_smoke_fitted-on": {
+      "historical": {
+        "bytes": 2352360,
+        "sha256": "c0325e918be361594063aca875072e3872922f1a5d17f5d0454a548363a971c5",
+        "triangles": 66604,
+        "exported_vertices": 58838,
+        "parts": 101,
+        "materials": 36,
+        "phone_parts": 100,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 3128496,
+        "sha256": "2e349b446e5abf3f88b76f48da37d0596f561fd727cbe718394c4294366c8ecc",
+        "triangles": 86016,
+        "exported_vertices": 73032,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2497740,
+        "sha256": "1e5145ec470b15f49664764603690726a7597810c2abfac0744126cbc526e85d",
+        "triangles": 68272,
+        "exported_vertices": 60028,
+        "parts": 72,
+        "materials": 32,
+        "phone_parts": 71,
+        "case_triangles": 9224,
+        "case_vertices": 6796,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15_clear_empty": {
+      "historical": {
+        "bytes": 426236,
+        "sha256": "2eb0256c8967cd3ca15d2a4fe495568e8f927e954b522911fc56c665a1ce04c6",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951208,
+        "sha256": "ad7b7d463700dc123fc4ae0502103b2963a0899276465af950eda16afc02d548",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 312324,
+        "sha256": "87204d0d940671230026f9ffb68383add5bf5f51b3d18dde7e41dc21098c25c9",
+        "triangles": 8992,
+        "exported_vertices": 6620,
+        "welded_vertices": 4488,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15_clear_fitted-off": {
+      "historical": {
+        "bytes": 1478244,
+        "sha256": "197da1fc71c5bce6f57a43fdb57e41957e8d44c48eaac6a8d728ec632aa0e9ee",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 2678044,
+        "sha256": "7e0bb4b19fa73e7aacaac7fcdcfbe0e1adc2561225082f3dfcd01a22ed020cd1",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2039100,
+        "sha256": "3a912e7be6232e631a546d212dc1abdaec420eee836c0a772199b61cc0d0f73f",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15_clear_fitted-on": {
+      "historical": {
+        "bytes": 1569352,
+        "sha256": "40d73e24938e1094b29f1517b90ad9ed86e0360427a12b1a90f17da0ef99b021",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 2768172,
+        "sha256": "becb199bc1c09a491509f58416b46847c3826fc1a9399e591ee7762d9fa52021",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2129244,
+        "sha256": "3fc2e7c36abd65d942bb60de99a1314e073903de7ab14e1d3f03147c9404edb3",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15_frost_empty": {
+      "historical": {
+        "bytes": 426236,
+        "sha256": "66e9b0aaa2ad4582a69235f298f2c9aac962b254ae3f5d7d79c7c401ed27be57",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951208,
+        "sha256": "944ae8b02991fa1cd74bf49ea80aa962d54cdae06bef5ce9b465f08e5031ccc3",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 312324,
+        "sha256": "45701632bd49846be07c6d5bd6da247ffd0e35df0c2c22fea6f51dd56e1dfbc3",
+        "triangles": 8992,
+        "exported_vertices": 6620,
+        "welded_vertices": 4488,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15_frost_fitted-off": {
+      "historical": {
+        "bytes": 1478240,
+        "sha256": "1dd6411162cd66683983f4c9fc2cb9150dae32ed7b63cb0b3ee3e8c2c70faa13",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 2678044,
+        "sha256": "9a1c1170e829155805aa659a8f102b90de824b2dab1a74fc2a7e723935284403",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2039100,
+        "sha256": "1bcb6482c32b22aabe2311c1cf23ee1a9bd58eebd2b49c111a1a00489f285f3f",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15_frost_fitted-on": {
+      "historical": {
+        "bytes": 1569352,
+        "sha256": "fb6f2f4cd1e08a435aae0dce9aab09e4023db60eeef674c6478a1e8428efa396",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 2768172,
+        "sha256": "f1da3a74598f713aff59539c5c1c6cddb9f39c28287cbd6c3688ae150181feee",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2129244,
+        "sha256": "1fb197dfdb5a5733104f05c0996059597ecef83a124932b5b17114262db06509",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15_graphite_empty": {
+      "historical": {
+        "bytes": 425976,
+        "sha256": "768c2f634c11517def712924522d29087aab05154d7f3d6d27bad7aacdb54521",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 950948,
+        "sha256": "a3e2e8a5fb324ffeec5dc7f792997f2b0a2697433decbf158409833eab151bef",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 312064,
+        "sha256": "7fa7e508ef4e95ab489fa71c90bdb00b16adcef74afa466aafefc6a284f41469",
+        "triangles": 8992,
+        "exported_vertices": 6620,
+        "welded_vertices": 4488,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15_graphite_fitted-off": {
+      "historical": {
+        "bytes": 1477984,
+        "sha256": "57d0db98c51dc919445c9d75cbe82844eebbbca4171744d9ab12593381554ee3",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 2677784,
+        "sha256": "2102079ad7321f29a51bb839314a3c666820da5fd1be8d4e825f366660d0ace4",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2038840,
+        "sha256": "64dac1d99d7e12450b5e9bf9e68d1a18660aacdc4baa2373ba238fdb31bbeb43",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15_graphite_fitted-on": {
+      "historical": {
+        "bytes": 1569092,
+        "sha256": "ab56430e53b7775c2502c8b8e5a0f1b116fe9710fe7a0245046c7fe267d3bbef",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 2767912,
+        "sha256": "544d1b30ffece929f051fabd5c5cf5bc7f26c83d609fce8943790574e863a838",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2128984,
+        "sha256": "8136039c8cb38927252587dd0eeb8ba89cc82b9b56068869eb2c870725be7ba1",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    },
+    "iphone-15_smoke_empty": {
+      "historical": {
+        "bytes": 426232,
+        "sha256": "ed94cf44b59e0d1d1fb0413f33f8d911278c13127c6f85644a1be769c7a88d67",
+        "triangles": 11776,
+        "exported_vertices": 9320,
+        "welded_vertices": 5880,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "dense": {
+        "bytes": 951204,
+        "sha256": "b7839ace17bdd54600c9c56449b98438d4a621cd4f826808cfae25ba48ff6fe0",
+        "triangles": 26968,
+        "exported_vertices": 19800,
+        "welded_vertices": 13476,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      },
+      "optimized": {
+        "bytes": 312320,
+        "sha256": "053126cfa184b80430a50f5cff409fd900a5fddd8b28294b64c7ae928ef80f06",
+        "triangles": 8992,
+        "exported_vertices": 6620,
+        "welded_vertices": 4488,
+        "materials": 1,
+        "primitives": 1,
+        "textures": 0,
+        "decoded_texture_bytes": 0
+      }
+    },
+    "iphone-15_smoke_fitted-off": {
+      "historical": {
+        "bytes": 1478240,
+        "sha256": "2408f40837243ac94a5e6f1d14a48b1c40b8deec2910cc2863608cbf29f737e4",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "dense": {
+        "bytes": 2678040,
+        "sha256": "68cd8393867da195c1baf36cc7d1d32a6002b82e8a35a6040ed804e76a2617e2",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      },
+      "optimized": {
+        "bytes": 2039096,
+        "sha256": "5a34498458bf5ae20449ad6be2488cd2cbe6bd2d2855fde304e28d53361bbcc3",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 33,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 0,
+        "decoded_texture_rgba8_bytes": 0
+      }
+    },
+    "iphone-15_smoke_fitted-on": {
+      "historical": {
+        "bytes": 1569352,
+        "sha256": "b10d732f5b9dd2c906538e832ee1d3932b3f9eb9450346162d08b981369b3f9e",
+        "triangles": 44112,
+        "exported_vertices": 37144,
+        "parts": 55,
+        "materials": 28,
+        "phone_parts": 54,
+        "case_triangles": 11776,
+        "case_vertices": 9320,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "dense": {
+        "bytes": 2768168,
+        "sha256": "8426ac3dacd92cc1efac54a7e61782b9f4a27ef80e700333a2e3af48a7d78625",
+        "triangles": 75948,
+        "exported_vertices": 64968,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 26968,
+        "case_vertices": 19800,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      },
+      "optimized": {
+        "bytes": 2129240,
+        "sha256": "0a2215126703f6767222118a5b2f802bafeea84ad659d50bd9850d398ae9e401",
+        "triangles": 57972,
+        "exported_vertices": 51788,
+        "parts": 66,
+        "materials": 35,
+        "phone_parts": 65,
+        "case_triangles": 8992,
+        "case_vertices": 6620,
+        "textures": 2,
+        "decoded_texture_rgba8_bytes": 2174976
+      }
+    }
+  },
+  "geometry": {
+    "iphone-15": [
+      {
+        "parameters": {},
+        "working_triangles": 8992,
+        "dense_triangles": 26968,
+        "working_vertices": 4488,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 20921.292166864896,
+        "dense_volume_mm3": 20922.609101632934,
+        "sample_count": 161804,
+        "max_sample_mm": 0.01153226177144456
+      },
+      {
+        "parameters": {
+          "wall": 1.8,
+          "back": 1.65
+        },
+        "working_triangles": 8992,
+        "dense_triangles": 26968,
+        "working_vertices": 4488,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 24272.934207068105,
+        "dense_volume_mm3": 24274.496689281543,
+        "sample_count": 161804,
+        "max_sample_mm": 0.01153226177144456
+      },
+      {
+        "parameters": {
+          "clearance": 0.85,
+          "lip": 1.25
+        },
+        "working_triangles": 8992,
+        "dense_triangles": 26968,
+        "working_vertices": 4488,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 21363.14237659158,
+        "dense_volume_mm3": 21364.552015062018,
+        "sample_count": 161804,
+        "max_sample_mm": 0.01153226177144456
+      },
+      {
+        "parameters": {
+          "wall": 1.7,
+          "back": 1.2
+        },
+        "working_triangles": 8992,
+        "dense_triangles": 26968,
+        "working_vertices": 4488,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 19287.37420497116,
+        "dense_volume_mm3": 19288.83936315349,
+        "sample_count": 161804,
+        "max_sample_mm": 0.011532261771439536
+      }
+    ],
+    "iphone-15-plus": [
+      {
+        "parameters": {},
+        "working_triangles": 9224,
+        "dense_triangles": 26968,
+        "working_vertices": 4604,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 24313.231093990824,
+        "dense_volume_mm3": 24314.643769163446,
+        "sample_count": 162848,
+        "max_sample_mm": 0.011643265273177437
+      },
+      {
+        "parameters": {
+          "wall": 1.8,
+          "back": 1.65
+        },
+        "working_triangles": 9224,
+        "dense_triangles": 26968,
+        "working_vertices": 4604,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 28176.821716622148,
+        "dense_volume_mm3": 28178.494487476943,
+        "sample_count": 162848,
+        "max_sample_mm": 0.01185305383665999
+      },
+      {
+        "parameters": {
+          "clearance": 0.85,
+          "lip": 1.25
+        },
+        "working_triangles": 9224,
+        "dense_triangles": 26968,
+        "working_vertices": 4604,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 24790.307645652763,
+        "dense_volume_mm3": 24791.813698839076,
+        "sample_count": 162848,
+        "max_sample_mm": 0.01178312431549523
+      },
+      {
+        "parameters": {
+          "wall": 1.7,
+          "back": 1.2
+        },
+        "working_triangles": 9224,
+        "dense_triangles": 26968,
+        "working_vertices": 4604,
+        "dense_vertices": 13476,
+        "working_volume_mm3": 22248.207973997847,
+        "dense_volume_mm3": 22249.761419056347,
+        "sample_count": 162848,
+        "max_sample_mm": 0.01178312431549523
+      }
+    ]
+  },
+  "fit": [
+    {
+      "profile": "iphone-15",
+      "parameters": {},
+      "phone_parts": 65,
+      "phone_vertices": 24076,
+      "shell_triangles": 8992,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15",
+      "parameters": {
+        "wall": 1.8,
+        "back": 1.65
+      },
+      "phone_parts": 65,
+      "phone_vertices": 24076,
+      "shell_triangles": 8992,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15",
+      "parameters": {
+        "clearance": 0.85,
+        "lip": 1.25
+      },
+      "phone_parts": 65,
+      "phone_vertices": 24076,
+      "shell_triangles": 8992,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15",
+      "parameters": {
+        "wall": 1.7,
+        "back": 1.2
+      },
+      "phone_parts": 65,
+      "phone_vertices": 24076,
+      "shell_triangles": 8992,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15-plus",
+      "parameters": {},
+      "phone_parts": 71,
+      "phone_vertices": 29036,
+      "shell_triangles": 9224,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15-plus",
+      "parameters": {
+        "wall": 1.8,
+        "back": 1.65
+      },
+      "phone_parts": 71,
+      "phone_vertices": 29036,
+      "shell_triangles": 9224,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15-plus",
+      "parameters": {
+        "clearance": 0.85,
+        "lip": 1.25
+      },
+      "phone_parts": 71,
+      "phone_vertices": 29036,
+      "shell_triangles": 9224,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    },
+    {
+      "profile": "iphone-15-plus",
+      "parameters": {
+        "wall": 1.7,
+        "back": 1.2
+      },
+      "phone_parts": 71,
+      "phone_vertices": 29036,
+      "shell_triangles": 9224,
+      "collisions": [],
+      "vertices_inside_shell": 0,
+      "dense": false
+    }
+  ],
+  "phone_controls": {
+    "iphone-15": {
+      "off": "77a1626137365155a34cf1e50bb51a90accae632aff14d2c14fe3cd4f09eb869",
+      "on": "b90e255f61d08a2cf1f6ac5ab0c297dd37cdb9ac5756a819eac9f938435ef370"
+    },
+    "iphone-15-plus": {
+      "off": "3fbee336c7d7daf73aa79931e29e774db30aa7c062edb970c08e437bfd1c18e5",
+      "on": "9de4ef6cd87098ae9b005cca4cb1544c99dc31d4c5a95395a1ac192fe4c4e0b1"
+    }
+  },
+  "tests": {
+    "historical_hashes_reproduced": 24,
+    "working_variants": 24,
+    "dense_variants": 24,
+    "determinism": "All 24 historical, 24 final optimized and 24 final dense variants repeated byte-identically; historical files reused after the verified initial pass, all 72 file hashes independently compared.",
+    "geometry": "One watertight consistently wound shell, Euler -8. Eight parameter configurations, both resolutions, dimensions, lip, camera and button/port cross sections, invalid inputs rejected.",
+    "fit": "All eight final working fit configurations passed collision and vertex containment checks; actual canonical button, mute, USB and acoustic projections covered.",
+    "assembly": "16 final assemblies per resolution verified against standalone canonical phone primitive attributes, indices, materials and image hashes; normals, UVs, reimport, bounds, optical extensions and topology passed.",
+    "local_scope": "Exact historical R012, R011 v2, R001 legacy/v22 and R004 legacy/v21 generator blobs. Relevant R002 shared historical helpers mirrored; not full clone. Historical SHA and four phone controls reproduced."
+  },
+  "visual": {
+    "initial_candidate": "Initial stepped candidate 7792/8024 triangles; 72 comparison triples generated, relevant whole/detail and high-resolution control frames inspected. Pointed refracted end highlights prompted a change to tangent-ended cosine crown (7 rings) and blind relief (5 rings); trial and final macros inspected.",
+    "standard_triples": 44,
+    "high_resolution_triples": 12,
+    "standard_size": [
+      240,
+      320
+    ],
+    "high_resolution_size": [
+      480,
+      640
+    ],
+    "regular_max_mean_abs_channel": 0.18274739583333333,
+    "high_resolution_max_mean_abs_channel": 0.27426649305555556,
+    "max_fraction_pixels_channel_diff_gt10": 0.007213541666666667,
+    "observations": "All 56 final triples inspected, both profiles, four finishes, empty/fitted, actual imported GLBs. Smooth crown reduces pointed end highlights; integral button bases and opaque joints continuous, five through openings remain clear, camera collar and retaining lip coherent. Thin crescent/double highlights and abrupt internal reflection patches at clear lip/camera remain in all revisions including dense; approximate single-path preview, slight aliasing and frost sampling noise. No independent physically calibrated optical renderer.",
+    "sheet_sha256": {
+      "iphone-15-details.png": "44b8a2fb70203cc3b5d812f906ea935e3d540d08e2bda84ce1dda2631e0aac89",
+      "iphone-15-empty.png": "67429bf8c4bd5ba6f10aa1b029948d4df26621fede3435602354614e30652e3d",
+      "iphone-15-hires-controls.png": "e108bbc747b91c9638cd7cff878fb425170a4fc548902765fcc732688edd2d06",
+      "iphone-15-hires-joins.png": "bebf352e253c5ae937db3bb7282f9664567cb1cb3a66373a024884351470fece",
+      "iphone-15-palette.png": "b7609d413af40d478aa07ddbac6e0d6725397a9e810abe8bfebae1de851bc567",
+      "iphone-15-plus-details.png": "27c5a5d12e91ed2f767669fcdb5a6d0dfc5be480e3e42b709349cae331690b12",
+      "iphone-15-plus-empty.png": "0b331c870374d973340f8d36040381f5a6d992f386abab30bd8a8b2c441c8169",
+      "iphone-15-plus-hires-controls.png": "d81759cfad99a6403d3322412e51abf1b9bdba431d3f3db418249fc93942565f",
+      "iphone-15-plus-hires-joins.png": "fd4c36a0fe71a400175d5800cefecec5c7c734dabdfe52771178c6c730659b7c",
+      "iphone-15-plus-palette.png": "ee794c3a881c254dabda8d26b234dafde62b18b1c30005f13944f8fa09509468",
+      "iphone-15-plus-whole.png": "454017747549cfd069a8a56d5536bef2ad0ff7fce23298d01561e5a6dc04c653",
+      "iphone-15-whole.png": "ab403828ae1c5f9e48a58bc7583222d50c263ab57bba7832d5900c14b24c0286"
+    }
+  },
+  "pending": [],
+  "commands": [
+    "python audit_empty.py --profile iphone-15 --exports exports --out empty-15.json",
+    "python audit_fit.py --profile iphone-15 --index 0 --out fit/15-0.json",
+    "python audit_fitted.py --profile iphone-15 --finish clear smoke frost graphite --exports exports --out fit/15-assembly.json",
+    "python audit_render_fitted.py --profile iphone-15 --finish clear --views camera port lip volume power mute --neutral --exports exports --out renders --size 480 640"
+  ],
+  "limitations": [
+    "Optical materials and local dimensions approximate; no mechanical CAD, deformation, actuation/force, physical fit, calibrated optics or RenderStudio integration.",
+    "Dense mesh is comparison-only; eight working fits tested.",
+    "Thin internal-reflection patches, aliasing and frost noise in approximate preview remain; no independent calibrated renderer.",
+    "Fitted GLB size increased because updated canonical phones are more detailed; empty shell reduced."
+  ]
+}
