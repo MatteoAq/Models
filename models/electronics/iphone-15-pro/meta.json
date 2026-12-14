@@ -1,11 +1,11 @@
 {
   "id": "R005",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "iPhone 15 Pro – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model_v2.py",
+  "model": "model_v21.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -116,33 +116,35 @@
   },
   "metrics": {
     "parts": 71,
-    "triangles": 166816,
-    "generator_bytes": 17843,
+    "triangles": 56704,
+    "generator_bytes": 20380,
     "legacy_generator_bytes": 13663,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
-    "test_bytes": 8847,
+    "test_bytes": 8849,
     "preview_bytes": 1675,
     "review_bytes": 2226,
-    "glb_natural_off_bytes": 6453496,
-    "glb_natural_on_bytes": 6543612
+    "glb_natural_off_bytes": 3411392,
+    "glb_natural_on_bytes": 3501504,
+    "exported_vertices": 49992
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model_v2.py --color natural --screen off --out exports/iphone15pro-v2.glb",
-    "test": "python test_v2.py --out qa",
-    "preview": "python -m pip install vtk==9.6.2 && python audit_preview_pro.py exports/iphone15pro-v2.glb --out renders/r005 --rig soft",
-    "full_audit": "python test_v2.py --out qa --render",
-    "resume_same_revision": "python test_v2.py --out qa --resume; python test_v2.py --out qa --render-only --resume",
-    "sheets": "python review_v2.py --qa qa --before ."
+    "generate": "python model_v21.py --color natural --screen off --out exports/iphone15pro-v21.glb",
+    "test": "python test_v21.py --out qa-v21",
+    "preview": "python -m pip install vtk==9.6.2 && python audit_preview_pro.py exports/iphone15pro-v21.glb --out renders/r005 --rig soft",
+    "full_audit": "python test_v21.py --out qa-v21 --render",
+    "resume_same_revision": "python test_v21.py --out qa-v21 --resume; python test_v21.py --out qa-v21 --render-only --resume",
+    "sheets": "python review_v2.py --qa qa --before .",
+    "optimization": "python audit_optimization.py --qa qa-v21 --out optimization-metrics.json"
   },
   "qa": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13, NumPy, Shapely, trimesh, VTK 9.6.2, Pillow",
-    "geometry": "PASS: all 71 individually watertight, consistently wound, finite, positive-volume meshes and nondegenerate faces; body envelope; three 16.20 mm camera rims at independent centres, 3.78 mm protrusion; 2.05 mm plateau with actual rear glass aperture and complete ring support; matching radial junctions between rim, baffle, optical well and coated objective; blind 0.14 mm LiDAR and 0.20 mm microphone seats; nonoverlapping front surface regions and real selfie aperture; perforated receiver; blind frame recesses for Power, Action, Volume and SIM; actual SIM eject hole; 8 acoustic recesses and perforated grilles; USB-C sleeve; 6 antenna bands.",
-    "export": "PASS: all eight GLB variants, 71 meshes and 166816 triangles after round trip; PBR, normals, UVs and paired pigment/metallic-roughness textures on titanium and rear glass; emissive display map for lit states; topology after welding split normal seams.",
-    "determinism": "PASS: all eight variants exported twice byte-identically; six completed before initial timeout, remaining two separately. Legacy natural-off reproduced exact historical SHA-256. Local original Pro source and R001 base matched full Git blobs; four required R002 helper functions copied from current source, verified by matching historical GLB and source-based test fingerprint. Full original R002 helper file was not reproduced locally; unrelated methods not used.",
-    "visual": "PASS for external visual-proxy scope after actual inspection of old/new and final GLBs under identical soft/contrast rigs, 1280x1600 downsampled to 640x800. Old flat-looking disks with thin bright seams and conspicuous regular frame grain. Rebuilt optics into smooth concave wells, distinct aperture radii and matching curved objective surfaces. First candidate over-reflective outer wells and overlay-like LiDAR/mic; refined actual blind pockets, reduced well reflection and adjusted rim/baffle boundaries to common radius/depth, one microrelief flash diffuser instead of separate rings. Added subtle neutral procedural pigment/roughness grain on titanium and etched glass, without baked highlights. Final ten sheets opened: comparisons, four colors, lit displays, macro edges and eight body views in two rigs. Camera depth and light-dependent reflections improved; flash, LiDAR and mic remain distinct. Dark blue and black finishes lose subtle detail in contrast rig; fine grazing-edge aliasing possible. No optical transmission, measured BRDF, calibrated color or photographic equivalence.",
+    "geometry": "PASS: all original geometric checks repeated on 71 closed parts and 56704 triangles. Same per-part topology, bounds within 0.01 mm, sampled max 0.007709 mm.",
+    "export": "PASS: all eight GLB variants, 71 meshes; same material definitions, embedded image bytes, primitive and attribute layout, roundtrip watertightness and UV checks.",
+    "determinism": "PASS: all eight exports twice byte-identically; all eight historical v2.0 hashes reproduced using exact full shared source files.",
+    "visual": "Matching silhouettes, camera shoulder, rings and sensor seats, controls, USB-C and perforation. Minor reflection and microrelief differences, particularly contrast macro. No substantial degradation observed at reviewed scales. Dark finishes remain low contrast.",
     "tested_git_blobs": {
       "model.py": "5806e7339eec583c08a891be9d83100e9a35eb33",
       "model_v2.py": "a29b3100ddaa04268459ff6394d0304b6d8157d8",
@@ -150,31 +152,43 @@
       "audit_preview_pro.py": "7ed235fdcef2f23e8fddf575c2834f2c8b87036c",
       "review_v2.py": "a776ebc39183f97d281a8467070daa75b91267da",
       "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
-      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e",
+      "model_v21.py": "6fdea62ea3e02cfcbe409cc5ac6ae03f71521610",
+      "test_v21.py": "b1105578488ada4014329c8d2e891d7e70923fcb",
+      "audit_optimization.py": "48877b9ca35bc16000dfdc266238d89243463a30",
+      "optimization_report.json": "77cb28079e0908045a6922270c7ba44148fe8e0c",
+      "../iphone-13/model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51"
     },
     "legacy_baseline_natural_off_sha256": "c98dce6eb4aab0c89c48d1801ad25b11d417d192df152c03e75c98c6df01da25",
-    "source_id": "a9d09c3711c5e7610e33be2d2246824e08f8e9569ce365eb425a85bfa57bee34",
+    "source_id": "23b1f988074427310e2f7f95f2eabdc1363d28bdfa263b51bc9ded80cbe24250",
     "variant_sha256": {
-      "natural-off": "6fc2e28347f358023cff8a8e3a4fe4d9e0356aa94e4c954cc02350089e371c00",
-      "natural-on": "d973a30f77218d43c237b2b7740669d8c1ad46f26aba913b630b433a7017d858",
-      "blue-off": "4efc74a652b948af20b3ffea0bb5a1dc7b934bf6a64eeb738751dc5783729f8b",
-      "blue-on": "439a3e79ce918043daee0984647b24ee67500670f728cfeda79ef9cd068689b0",
-      "white-off": "349863aaae4ef5a0215a7e96261da081ef7eadfa5de0387a037aea9a7d5657ee",
-      "white-on": "fed5a5df8a88f9a70ef6e23da4c0dafbb1a5713720d044bdfd932c3d5c190ac2",
-      "black-off": "f449042e2671cec29857d32dd818dfc9809c98bb1507beb7f0e06ea0ab8443a9",
-      "black-on": "8b838020ff84ff143747701a42aec84dae2764ffabdded7430ca6bf201f97e5d"
+      "natural-off": "158de8cf5b827962a89146d8d9ad39116f23904a0085d0e0bceaf82a93c4492f",
+      "natural-on": "f23f9f71c6969f3f1aa9f78d41a6346af38b6372e72384f8f4f0b5830b556d5b",
+      "blue-off": "d4bf092e04fb9790eed335fd3e82e266f49c58d6d6e89fe91ad00d737ea0dc67",
+      "blue-on": "89a6f9473eccbc8650527fee359696a31b5e109d7eaf829b883ed52d9d433687",
+      "white-off": "f6e3b95138e8b6fbbdf5c0ad12bd7501dd9f1b61377771d41388a2a6effe3f36",
+      "white-on": "75e4893c735ea4a78fcf9c5be0eacbbbbb9df9883b86818e226606f2111df4c9",
+      "black-off": "0479294b6f14e1f0b4f555bac0415aabf4cdd369f338b39b368a70f035e0c64b",
+      "black-on": "87d8700639d252a1411d9c47c3e4f9dbe6609a72c0dd21b46bd28341c3129248"
     },
     "render_sha256": {
-      "body-contrast.png": "fc05fd57b724eb83aedc201b2e7566d10e4a6a28689110ed365b8e5074cc908c",
-      "body-soft.png": "b9452eecc31f53a1f8d4ffcc26ed91056de35ea777ffc99b463e0e37f06e7ea9",
-      "colors-contrast.png": "093300f88f43d8da94661964d0dd9c4142aec1e77ec6da31f460f9110ca66404",
-      "colors-soft.png": "eea6262252428198c16745766699c2123fb5b51195bd033a8febe313ee5c3288",
-      "comparison-contrast.png": "6bde400e9c93f161f96b727765844f3d7000e0a1d679150c50371576f8ef4818",
-      "comparison-soft.png": "73e3189ca7f26fce471af780254a10ca765a06c7fafa8daaa4d61196f1a9641e",
-      "edges-contrast.png": "0ebfc71319389deaf0d5a43876f57fffbfebfcfeac5c148d0cb70fa97e61f0c3",
-      "edges-soft.png": "764e3918f03df8569e826d321e5091137d41987cc9015c39a7c8e09392c19267",
-      "lit-contrast.png": "47049da4835195485bbf44e6024858131288336f424f77861160bc6cc9c629bf",
-      "lit-soft.png": "6229d3ac9f3469df17bd114e199636b673e609fadae5d8b1d990dcd46826bcac"
+      "compact-soft-body.png": "6f9fdba5a1be3d462dcdef409c153323248655d5208dc18165e35a15aefd6885",
+      "compact-contrast-body.png": "608fea505f41a6e1a57aa7c582a881e794c3d24b3f3338709950968f4cd340f7",
+      "compact-soft-details.png": "e765d27013b381dea8cfb7ba614a251b4c7e2f91af32551472d415afe87f5216",
+      "compare-contrast-details.png": "f48111c8743aba1318a52603aab93a96dba095e0a903e076c7992039730d4c7c",
+      "colors-off-contrast.png": "f9bdb1b65fb2b6a2eb36c948dc8513bea21850e3ee6235d15ef12c175098af91",
+      "colors-off-soft.png": "d271a72801a7bd98de302c5abe50119d6eaa3ade32788c087741c9d3a7ee870b",
+      "colors-on-contrast.png": "b721a3723e18a2fab400fc047ece09258c2b562d7546bfb9bdf4bcd0fe5b947e",
+      "colors-on-soft.png": "c448ffb8f81ab7ee96482228c5151d6d08b6343bb794ea42796b29b68e918a07"
+    },
+    "optimization": {
+      "report": "optimization_report.json",
+      "baseline_triangles": 166816,
+      "optimized_triangles": 56704,
+      "sample_points": 822252,
+      "max_sampled_mm": 0.007709405186959659,
+      "matched_frame_pairs": 28,
+      "color_frames": 48
     }
   },
   "limitations": [
@@ -185,7 +199,198 @@
     "Separate parts with internal contacts/intersections; not a single printable solid or game LOD",
     "Blue and black finishes lose some details in contrast lighting; fine edge aliasing possible",
     "Full RenderStudio integration and fit with case models not tested; unchanged original Pro generator retained for R007 and dependent models",
-    "GLB size increased due to texture maps and smooth geometry; binary derivatives not stored in Git"
+    "Minor changed specular highlights and flash microrelief at reviewed macro scale; texture memory unchanged; extreme macro and runtime FPS not tested."
   ],
-  "shared_base": "model.py"
+  "shared_base": "model.py",
+  "historical_v20": {
+    "id": "R005",
+    "version": "2.0.0",
+    "name": "iPhone 15 Pro – procedural visual proxy",
+    "category": "H01",
+    "status": "accepted",
+    "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+    "model": "model_v2.py",
+    "license": "NOASSERTION",
+    "provenance": {
+      "original_project": "MatteoAq/RenderStudio",
+      "original_blobs": {
+        "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+      },
+      "shared_primitives": {
+        "path": "../iphone-15/model.py",
+        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "symbols": [
+          "outline",
+          "loft",
+          "revolved",
+          "wallpaper"
+        ]
+      },
+      "shared_helpers": {
+        "path": "../iphone-13/model.py",
+        "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+        "symbols": [
+          "extrude",
+          "apertured_glass",
+          "edge_band",
+          "acoustic_grille"
+        ]
+      },
+      "references": [
+        "https://support.apple.com/en-us/111829",
+        "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-15-pro.pdf",
+        "https://support.apple.com/en-euro/guide/iphone/iph367ee8374/ios",
+        "https://www.techradar.com/phones/iphone/iphone-15-pro-review",
+        "https://www.techadvisor.com/article/2114718/apple-iphone-15-pro-review.html",
+        "https://www.ldlc.com/en/product/PB00570912.html",
+        "https://www.notebookcheck.net/Apple-iPhone-15-Pro-smartphone-in-review-High-end-phone-as-a-replacement-for-the-PlayStation.761070.0.html",
+        "https://www.wired.com/review/apple-iphone-15-pro-and-iphone-15-pro-max/"
+      ],
+      "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper.",
+      "previous_version_commit": "3d4f849a23c67c06affbf525a465bff08a20578d",
+      "source_project_head": "cacd5821566e323eb697ab347c9d635d36d785fe",
+      "current_source_blobs": {
+        "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
+        "README.md": "c4add0842cd4b16d03852de4605f8b02b9b5c22b",
+        "external_phone.py": "a272b465cb2ecc52918c2deb0b3bbed6b6335a26"
+      }
+    },
+    "units": "m",
+    "axis": "Z-up authoring; glTF Y-up, rear +Z",
+    "origin": "body centre",
+    "body_mm": {
+      "width": 70.6,
+      "height": 146.61,
+      "depth": 8.25
+    },
+    "active_display_mm": [
+      65.08,
+      141.09
+    ],
+    "camera_mm": {
+      "plateau_height": 2.05,
+      "rim_diameter": 16.2,
+      "rim_protrusion": 3.78,
+      "lens_centres_from_top_left": [
+        [
+          14.17,
+          14.17
+        ],
+        [
+          14.17,
+          33.41
+        ],
+        [
+          32.16,
+          23.79
+        ]
+      ],
+      "flash_diameter": 6.92,
+      "microphone_diameter": 0.75,
+      "lidar_diameter_approximate": 6.4,
+      "plateau_base": [
+        44.18,
+        45.5
+      ],
+      "plateau_top": [
+        36.86,
+        38.18
+      ],
+      "plateau_base_radius_approx": 13.2,
+      "lidar_recess_depth_approx": 0.14,
+      "microphone_recess_depth_approx": 0.2
+    },
+    "parameters": {
+      "color": [
+        "natural",
+        "blue",
+        "white",
+        "black"
+      ],
+      "screen": [
+        "off",
+        "on"
+      ],
+      "default": {
+        "color": "natural",
+        "screen": "off"
+      }
+    },
+    "metrics": {
+      "parts": 71,
+      "triangles": 166816,
+      "generator_bytes": 17843,
+      "legacy_generator_bytes": 13663,
+      "shared_primitives_bytes": 14578,
+      "shared_helpers_bytes": 18396,
+      "test_bytes": 8847,
+      "preview_bytes": 1675,
+      "review_bytes": 2226,
+      "glb_natural_off_bytes": 6453496,
+      "glb_natural_on_bytes": 6543612
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "generate": "python model_v2.py --color natural --screen off --out exports/iphone15pro-v2.glb",
+      "test": "python test_v2.py --out qa",
+      "preview": "python -m pip install vtk==9.6.2 && python audit_preview_pro.py exports/iphone15pro-v2.glb --out renders/r005 --rig soft",
+      "full_audit": "python test_v2.py --out qa --render",
+      "resume_same_revision": "python test_v2.py --out qa --resume; python test_v2.py --out qa --render-only --resume",
+      "sheets": "python review_v2.py --qa qa --before ."
+    },
+    "qa": {
+      "date": "2026-12-13",
+      "environment": "Linux, Python 3.13, NumPy, Shapely, trimesh, VTK 9.6.2, Pillow",
+      "geometry": "PASS: all 71 individually watertight, consistently wound, finite, positive-volume meshes and nondegenerate faces; body envelope; three 16.20 mm camera rims at independent centres, 3.78 mm protrusion; 2.05 mm plateau with actual rear glass aperture and complete ring support; matching radial junctions between rim, baffle, optical well and coated objective; blind 0.14 mm LiDAR and 0.20 mm microphone seats; nonoverlapping front surface regions and real selfie aperture; perforated receiver; blind frame recesses for Power, Action, Volume and SIM; actual SIM eject hole; 8 acoustic recesses and perforated grilles; USB-C sleeve; 6 antenna bands.",
+      "export": "PASS: all eight GLB variants, 71 meshes and 166816 triangles after round trip; PBR, normals, UVs and paired pigment/metallic-roughness textures on titanium and rear glass; emissive display map for lit states; topology after welding split normal seams.",
+      "determinism": "PASS: all eight variants exported twice byte-identically; six completed before initial timeout, remaining two separately. Legacy natural-off reproduced exact historical SHA-256. Local original Pro source and R001 base matched full Git blobs; four required R002 helper functions copied from current source, verified by matching historical GLB and source-based test fingerprint. Full original R002 helper file was not reproduced locally; unrelated methods not used.",
+      "visual": "PASS for external visual-proxy scope after actual inspection of old/new and final GLBs under identical soft/contrast rigs, 1280x1600 downsampled to 640x800. Old flat-looking disks with thin bright seams and conspicuous regular frame grain. Rebuilt optics into smooth concave wells, distinct aperture radii and matching curved objective surfaces. First candidate over-reflective outer wells and overlay-like LiDAR/mic; refined actual blind pockets, reduced well reflection and adjusted rim/baffle boundaries to common radius/depth, one microrelief flash diffuser instead of separate rings. Added subtle neutral procedural pigment/roughness grain on titanium and etched glass, without baked highlights. Final ten sheets opened: comparisons, four colors, lit displays, macro edges and eight body views in two rigs. Camera depth and light-dependent reflections improved; flash, LiDAR and mic remain distinct. Dark blue and black finishes lose subtle detail in contrast rig; fine grazing-edge aliasing possible. No optical transmission, measured BRDF, calibrated color or photographic equivalence.",
+      "tested_git_blobs": {
+        "model.py": "5806e7339eec583c08a891be9d83100e9a35eb33",
+        "model_v2.py": "a29b3100ddaa04268459ff6394d0304b6d8157d8",
+        "test_v2.py": "55cf416d06222ec1d115ad9b2c70a80e089973be",
+        "audit_preview_pro.py": "7ed235fdcef2f23e8fddf575c2834f2c8b87036c",
+        "review_v2.py": "a776ebc39183f97d281a8467070daa75b91267da",
+        "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      },
+      "legacy_baseline_natural_off_sha256": "c98dce6eb4aab0c89c48d1801ad25b11d417d192df152c03e75c98c6df01da25",
+      "source_id": "a9d09c3711c5e7610e33be2d2246824e08f8e9569ce365eb425a85bfa57bee34",
+      "variant_sha256": {
+        "natural-off": "6fc2e28347f358023cff8a8e3a4fe4d9e0356aa94e4c954cc02350089e371c00",
+        "natural-on": "d973a30f77218d43c237b2b7740669d8c1ad46f26aba913b630b433a7017d858",
+        "blue-off": "4efc74a652b948af20b3ffea0bb5a1dc7b934bf6a64eeb738751dc5783729f8b",
+        "blue-on": "439a3e79ce918043daee0984647b24ee67500670f728cfeda79ef9cd068689b0",
+        "white-off": "349863aaae4ef5a0215a7e96261da081ef7eadfa5de0387a037aea9a7d5657ee",
+        "white-on": "fed5a5df8a88f9a70ef6e23da4c0dafbb1a5713720d044bdfd932c3d5c190ac2",
+        "black-off": "f449042e2671cec29857d32dd818dfc9809c98bb1507beb7f0e06ea0ab8443a9",
+        "black-on": "8b838020ff84ff143747701a42aec84dae2764ffabdded7430ca6bf201f97e5d"
+      },
+      "render_sha256": {
+        "body-contrast.png": "fc05fd57b724eb83aedc201b2e7566d10e4a6a28689110ed365b8e5074cc908c",
+        "body-soft.png": "b9452eecc31f53a1f8d4ffcc26ed91056de35ea777ffc99b463e0e37f06e7ea9",
+        "colors-contrast.png": "093300f88f43d8da94661964d0dd9c4142aec1e77ec6da31f460f9110ca66404",
+        "colors-soft.png": "eea6262252428198c16745766699c2123fb5b51195bd033a8febe313ee5c3288",
+        "comparison-contrast.png": "6bde400e9c93f161f96b727765844f3d7000e0a1d679150c50371576f8ef4818",
+        "comparison-soft.png": "73e3189ca7f26fce471af780254a10ca765a06c7fafa8daaa4d61196f1a9641e",
+        "edges-contrast.png": "0ebfc71319389deaf0d5a43876f57fffbfebfcfeac5c148d0cb70fa97e61f0c3",
+        "edges-soft.png": "764e3918f03df8569e826d321e5091137d41987cc9015c39a7c8e09392c19267",
+        "lit-contrast.png": "47049da4835195485bbf44e6024858131288336f424f77861160bc6cc9c629bf",
+        "lit-soft.png": "6229d3ac9f3469df17bd114e199636b673e609fadae5d8b1d990dcd46826bcac"
+      }
+    },
+    "limitations": [
+      "Unbranded external product visualization; no Apple logo or official wallpapers",
+      "International physical SIM layout; no US mmWave window; no functional mechanisms",
+      "Nominal dimensions and major camera features from public drawing; minor contours, LiDAR dimensions and depth, microphone recess, finish and colors approximate; no certified tolerances",
+      "Opaque PBR optical-depth proxy and procedural finish approximation, not physical transmission or measured anisotropic BRDF",
+      "Separate parts with internal contacts/intersections; not a single printable solid or game LOD",
+      "Blue and black finishes lose some details in contrast lighting; fine edge aliasing possible",
+      "Full RenderStudio integration and fit with case models not tested; unchanged original Pro generator retained for R007 and dependent models",
+      "GLB size increased due to texture maps and smooth geometry; binary derivatives not stored in Git"
+    ],
+    "shared_base": "model.py"
+  }
 }

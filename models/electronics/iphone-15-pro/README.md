@@ -1,28 +1,28 @@
 # R005 – iPhone 15 Pro
 
-Версия 2.0.0 · accepted в рамках самостоятельной внешней визуальной модели, не заводского CAD. Повторный аудит 13.12.2026.
+Версия 2.1.0 · accepted в рамках самостоятельной внешней визуальной модели, не заводского CAD. Повторный художественный аудит 13.12.2026; оптимизация 14.12.2026.
 
 ## Сборка
 
 ```sh
 python -m pip install -r ../iphone-15/requirements.txt
-python model_v2.py --color natural --screen off --out exports/iphone15pro-v2.glb
-python model_v2.py --color blue --screen on --out exports/iphone15pro-lit.glb
-python test_v2.py --out qa
+python model_v21.py --color natural --screen off --out exports/iphone15pro-v21.glb
+python model_v21.py --color blue --screen on --out exports/iphone15pro-lit.glb
+python test_v21.py --out qa-v21
 python -m pip install vtk==9.6.2
-python audit_preview_pro.py exports/iphone15pro-v2.glb --out renders/r005 --rig soft
-python test_v2.py --out qa --render
+python audit_preview_pro.py exports/iphone15pro-v21.glb --out renders/r005 --rig soft
+python test_v21.py --out qa-v21 --render
 ```
 
-Четыре цвета: natural, blue, white, black; экран off/on. Канонический генератор R005 – model_v2.py. Исторический model.py и общие функции R001/R002 оставлены неизменными: от них зависят другие модели, в том числе R007. Процедурные материалы и текстура дисплея генерируются локально. Построение в мм, экспорт GLB в метрах Y-up.
+Четыре цвета: natural, blue, white, black; экран off/on. Канонический генератор R005 – model_v21.py. Исторические model_v2.py и model.py и общие функции R001/R002 оставлены неизменными: от них зависят другие модели, в том числе R007. Процедурные материалы и текстура дисплея генерируются локально. Построение в мм, экспорт GLB в метрах Y-up.
 
-Для продолжения прерванной проверки той же версии: `python test_v2.py --out qa --resume`, затем `python test_v2.py --out qa --render-only --resume`. Допускается выбор вариантов через --variants и света через --rig. При изменении исходников использовать новый каталог QA. Для сравнения с исторической версией:
+Для продолжения прерванной проверки той же версии: `python test_v21.py --out qa-v21 --resume`, затем `python test_v21.py --out qa-v21 --render-only --resume`. Допускается выбор вариантов через --variants и света через --rig. При изменении исходников использовать новый каталог QA. Для сравнения с исторической версией:
 
 ```sh
 python model.py --out before.glb
 python audit_preview_pro.py before.glb --out before-soft --rig soft --views rear-3q camera camera-edge port screen-detail sim buttons
 python audit_preview_pro.py before.glb --out before-contrast --rig contrast --views rear-3q camera camera-edge port screen-detail sim buttons
-python review_v2.py --qa qa --before .
+python review_v2.py --qa qa-v21 --before .
 ```
 
 ## Геометрия и материалы
@@ -36,7 +36,7 @@ python review_v2.py --qa qa --before .
 
 Референсы: [Apple](https://support.apple.com/en-us/111829), [чертёж](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-15-pro.pdf), [Notebookcheck](https://www.notebookcheck.net/Apple-iPhone-15-Pro-smartphone-in-review-High-end-phone-as-a-replacement-for-the-PlayStation.761070.0.html), [Wired](https://www.wired.com/review/apple-iphone-15-pro-and-iphone-15-pro-max/). Заводская сетка и фирменные изображения не копировались.
 
-## Проверки
+## Историческая приёмка v2.0
 
 71 отдельно замкнутая деталь, 166 816 треугольников. Все восемь сочетаний цвета и экрана проверены на объём, нормали, конечность, отсутствие вырожденных граней, габариты, позиции камер, выступ и высоту площадки, полное вхождение основания в стекло, расположение трёх колец на верхней плоскости, совпадение радиусов и глубин оптических стыков. По реальным треугольникам проверены отсутствие перекрытия внешних областей дисплея, отверстия в маске и переднем стекле, углубления LiDAR, микрофона, рамки, SIM и USB-C. Проверены UV, карты пигмента и шероховатости титана и заднего стекла, эмиссионная текстура дисплея. Все восемь GLB повторно импортированы и дважды экспортированы побайтово одинаково. После лимита времени продолжались только недостающие варианты.
 
@@ -45,6 +45,15 @@ python review_v2.py --qa qa --before .
 Реальные GLB отрисованы в независимом VTK 9.6.2 при двух одинаковых схемах студийного света, 1280×1600 с уменьшением до 640×800. После последней правки открыты десять финальных листов comparison-soft/contrast, colors-soft/contrast, lit-soft/contrast, edges-soft/contrast и body-soft/contrast. На макро различимы объём оптики и меняющиеся отражения; переходы площадки, вспышка и датчики выглядят более цельно. Проверены фас, тыл, перспективы, обе боковины, верх/низ, USB-C, кнопки, SIM и фронтальная камера. На скользящих ракурсах возможен тонкий алиасинг. У Blue и Black в тёмной схеме теряются малоконтрастные детали.
 
 model_v2.py – 17 843 байта; test_v2.py – 8 847 байт; natural-off GLB – 6 453 496 байт, natural-on – 6 543 612 байт. Увеличение размера GLB связано с картами материалов и плотностью гладких поверхностей. Хеши всех экспортов, точных исходников и десяти финальных листов находятся в meta.json. Бинарные производные файлы в Git не добавляются.
+
+## Оптимизация v2.1
+
+71 деталь, 166 816 → 56 704 треугольника (−66,01%), 111 096 → 49 992 экспортированных вершин; natural-off GLB 6 453 496 → 3 411 392 байта. Сопряжённые радиальные поверхности сохраняют общий угловой отсчёт. Адаптивная тесселяция колец и малых фасок, ограниченная хордовая аппроксимация криволинейных профилей, уменьшение отсчётов плеча площадки и настоящей микроперфорации. Все восемь конфигураций прошли исходные геометрические тесты, обратный импорт и двойной побайтовый экспорт. Полные исходные файлы и все восемь исторических SHA-256 v2.0 воспроизведены. Сохранены материалы, текстуры, топология каждой детали, UV и нормали. Из 822 252 выборочных точек максимальное обнаруженное отклонение 0,007709 мм; это не гарантированный предел. Сопоставлены 28 пар кадров 1280×1600 при двух схемах света; 48 цветовых кадров 640×800, восемь итоговых листов открыты и осмотрены. Максимальная средняя абсолютная разница канала 0,162/255 по целому кадру. Силуэт, оптические стыки, LiDAR, отверстия, кнопки и экран сохранены; небольшие изменения тонких бликов и рельефа вспышки остаются. FPS, крайнее макро, интеграция RenderStudio и посадка не проверены. [Подробный отчёт](optimization_report.json).
+
+```sh
+python test_v21.py --out qa-v21 --resume
+python audit_optimization.py --qa qa-v21 --out optimization-metrics.json
+```
 
 ## Ограничения
 
