@@ -1,0 +1,560 @@
+{
+  "variants": {
+    "desert-off": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 6781712
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 3658944
+      },
+      "baseline_sha256": "de6d0ffe93900bb4e5eb1ae2020fe379170d0647d644dee6d9af4847dac4a2b8",
+      "optimized_sha256": "c17886e08e4b34e58cbd30a51492ca058d6b4f4190fc165c622006e7a85595e5",
+      "materials_textures_topology_match": true
+    },
+    "desert-on": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1683428,
+        "bytes": 6869324
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1683428,
+        "bytes": 3746556
+      },
+      "baseline_sha256": "51fa156de9b2d3165bcf1b0273e64decdfeb5e9d947a94cafaf28ac4e3814b36",
+      "optimized_sha256": "f63bb2bb9c5726496d9be359db2ca7ae1dd6e7a9aeadc6ad72e76e91d0974351",
+      "materials_textures_topology_match": true
+    },
+    "natural-off": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 6781760
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 3658992
+      },
+      "baseline_sha256": "a56e3030e8c96ea254de10421d8f84ddea75536940c562a221091314e90613e0",
+      "optimized_sha256": "faa8a93a013c4e8ab9239ef99edb2cf1c5ef6ea57601dfa74161220f24b933fc",
+      "materials_textures_topology_match": true
+    },
+    "natural-on": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1672588,
+        "bytes": 6863956
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1672588,
+        "bytes": 3741188
+      },
+      "baseline_sha256": "4f9f6c45788d6e174a82c76795ee1fa03190c1be95b077f9cdebb8ee5e5f430d",
+      "optimized_sha256": "a86ab0377a7dcd30fc27e4a03341cc7ee92914e85b8b95871a7810bcae5e7492",
+      "materials_textures_topology_match": true
+    },
+    "white-off": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 6781648
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 3658880
+      },
+      "baseline_sha256": "cee5e6922fa38a685f1ef7e0e6f997d0c6b8a038d31e0af9ca2d7a8db3414630",
+      "optimized_sha256": "e25c83d071f224f6b876219423227a4c4beb13c189fc9c9fda80459c28583096",
+      "materials_textures_topology_match": true
+    },
+    "white-on": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1687084,
+        "bytes": 6871088
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1687084,
+        "bytes": 3748320
+      },
+      "baseline_sha256": "e68e6f72a30e01e1cb466c2b0e08473f32c024c96133ed8dbcf305fd57051cda",
+      "optimized_sha256": "54f84d74205361894cc4730f4335cb0403b54bac188f64e987494b0cc04fa9fe",
+      "materials_textures_topology_match": true
+    },
+    "black-off": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 6781728
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 34,
+        "primitives": 73,
+        "textures": 5,
+        "texture_bytes": 1520508,
+        "bytes": 3658960
+      },
+      "baseline_sha256": "6283e9564c2e464996bab0ba4ac9a30e64244e10a8337cbe2acbf2b87bce2df8",
+      "optimized_sha256": "3af4d1b2ce93f60fd1b6a66a7a4ff11b94d9a2cbf34728c46feaa4abccd0bd31",
+      "materials_textures_topology_match": true
+    },
+    "black-on": {
+      "before": {
+        "triangles": 175308,
+        "vertices": 116032,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1648324,
+        "bytes": 6851788
+      },
+      "after": {
+        "triangles": 62220,
+        "vertices": 52824,
+        "materials": 36,
+        "primitives": 73,
+        "textures": 7,
+        "texture_bytes": 1648324,
+        "bytes": 3729020
+      },
+      "baseline_sha256": "e055fc3f04e3da4e4ebd4a9a8a8924e797d63a05bdbd5584040285e3bf6ad172",
+      "optimized_sha256": "874f78fee698fa0c22a10ad6ad612e4b22f55d71dcb1493bb380c62dd1e9183a",
+      "materials_textures_topology_match": true
+    }
+  },
+  "changed_parts": {
+    "Receiver slit": {
+      "before_triangles": 1004,
+      "after_triangles": 332,
+      "sample_points": 6016,
+      "max_sampled_mm": 0.0014115978733274621
+    },
+    "Camera glass plateau": {
+      "before_triangles": 6732,
+      "after_triangles": 3612,
+      "sample_points": 46552,
+      "max_sampled_mm": 0.007205519848791416
+    },
+    "Flash bezel": {
+      "before_triangles": 1536,
+      "after_triangles": 576,
+      "sample_points": 9504,
+      "max_sampled_mm": 0.007408125594445201
+    },
+    "Flash diffuser": {
+      "before_triangles": 28928,
+      "after_triangles": 3456,
+      "sample_points": 145732,
+      "max_sampled_mm": 0.006530284122273409
+    },
+    "LiDAR surround": {
+      "before_triangles": 1280,
+      "after_triangles": 480,
+      "sample_points": 7920,
+      "max_sampled_mm": 0.006851445636476427
+    },
+    "LiDAR cover": {
+      "before_triangles": 768,
+      "after_triangles": 288,
+      "sample_points": 4756,
+      "max_sampled_mm": 0.006294765678512974
+    },
+    "Rear microphone rim": {
+      "before_triangles": 1280,
+      "after_triangles": 160,
+      "sample_points": 6480,
+      "max_sampled_mm": 0.007205519848791416
+    },
+    "Rear microphone aperture": {
+      "before_triangles": 512,
+      "after_triangles": 64,
+      "sample_points": 2596,
+      "max_sampled_mm": 0.0038429439193549456
+    },
+    "Power": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.0049659189902722545
+    },
+    "Action": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.004965918990271313
+    },
+    "Volume up": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.004965918990268173
+    },
+    "Volume down": {
+      "before_triangles": 1004,
+      "after_triangles": 476,
+      "sample_points": 6664,
+      "max_sampled_mm": 0.004965918990272412
+    },
+    "Camera Control sapphire": {
+      "before_triangles": 1004,
+      "after_triangles": 524,
+      "sample_points": 6880,
+      "max_sampled_mm": 0.004408212761633835
+    },
+    "Acoustic grille 1": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004521831300289075
+    },
+    "Acoustic grille 2": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004519491867770934
+    },
+    "Acoustic grille 3": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.0045248629475066375
+    },
+    "Acoustic grille 4": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.00452174135308682
+    },
+    "Acoustic grille 5": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.00451917295266987
+    },
+    "Acoustic grille 6": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004523673505058368
+    },
+    "Acoustic grille 7": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.0045237557281583235
+    },
+    "Acoustic grille 8": {
+      "before_triangles": 1240,
+      "after_triangles": 872,
+      "sample_points": 9432,
+      "max_sampled_mm": 0.004518854372282297
+    },
+    "Receiver perforated grille": {
+      "before_triangles": 2768,
+      "after_triangles": 1376,
+      "sample_points": 18536,
+      "max_sampled_mm": 0.004746963707107715
+    },
+    "Lens 1 titanium rim": {
+      "before_triangles": 4608,
+      "after_triangles": 2304,
+      "sample_points": 31104,
+      "max_sampled_mm": 0.009756804738112282
+    },
+    "Lens 1 black surround": {
+      "before_triangles": 1024,
+      "after_triangles": 512,
+      "sample_points": 6912,
+      "max_sampled_mm": 0.008600442695076347
+    },
+    "Lens 1 optical well": {
+      "before_triangles": 9728,
+      "after_triangles": 2048,
+      "sample_points": 52992,
+      "max_sampled_mm": 0.008407715687920335
+    },
+    "Lens 1 coated objective": {
+      "before_triangles": 7680,
+      "after_triangles": 896,
+      "sample_points": 38592,
+      "max_sampled_mm": 0.00404726715063093
+    },
+    "Lens 1 inner lens": {
+      "before_triangles": 8192,
+      "after_triangles": 1152,
+      "sample_points": 42052,
+      "max_sampled_mm": 0.0023519759826668846
+    },
+    "Lens 2 titanium rim": {
+      "before_triangles": 4608,
+      "after_triangles": 2304,
+      "sample_points": 31104,
+      "max_sampled_mm": 0.009756804738112902
+    },
+    "Lens 2 black surround": {
+      "before_triangles": 1024,
+      "after_triangles": 512,
+      "sample_points": 6912,
+      "max_sampled_mm": 0.008600442695074415
+    },
+    "Lens 2 optical well": {
+      "before_triangles": 9728,
+      "after_triangles": 2048,
+      "sample_points": 52992,
+      "max_sampled_mm": 0.008407715687903466
+    },
+    "Lens 2 coated objective": {
+      "before_triangles": 7680,
+      "after_triangles": 896,
+      "sample_points": 38592,
+      "max_sampled_mm": 0.00448090291676658
+    },
+    "Lens 2 inner lens": {
+      "before_triangles": 8192,
+      "after_triangles": 1152,
+      "sample_points": 42052,
+      "max_sampled_mm": 0.0025573128047100355
+    },
+    "Lens 3 titanium rim": {
+      "before_triangles": 4608,
+      "after_triangles": 2304,
+      "sample_points": 31104,
+      "max_sampled_mm": 0.00975680473811002
+    },
+    "Lens 3 black surround": {
+      "before_triangles": 1024,
+      "after_triangles": 512,
+      "sample_points": 6912,
+      "max_sampled_mm": 0.008600442695073493
+    },
+    "Lens 3 optical well": {
+      "before_triangles": 9728,
+      "after_triangles": 2048,
+      "sample_points": 52992,
+      "max_sampled_mm": 0.00840771568790119
+    },
+    "Lens 3 coated objective": {
+      "before_triangles": 7680,
+      "after_triangles": 896,
+      "sample_points": 38592,
+      "max_sampled_mm": 0.003950903647039909
+    },
+    "Lens 3 inner lens": {
+      "before_triangles": 8192,
+      "after_triangles": 1152,
+      "sample_points": 42052,
+      "max_sampled_mm": 0.002289696274058367
+    },
+    "SIM eject recess": {
+      "before_triangles": 192,
+      "after_triangles": 64,
+      "sample_points": 1156,
+      "max_sampled_mm": 0.005975774992383816
+    }
+  },
+  "date": "2026-12-14",
+  "reference_commit": "f36faea3f6c82bbe056bebfec0796d28265a74c5",
+  "image_metrics_640x800": {
+    "soft/rear": {
+      "mean_abs_channel": 0.034153645833333336,
+      "pixels_gt10_pct": 0.026171875
+    },
+    "soft/front": {
+      "mean_abs_channel": 0.0007571614583333333,
+      "pixels_gt10_pct": 0.0
+    },
+    "soft/rear-3q": {
+      "mean_abs_channel": 0.02515364583333333,
+      "pixels_gt10_pct": 0.013281250000000001
+    },
+    "soft/front-3q": {
+      "mean_abs_channel": 0.0007936197916666666,
+      "pixels_gt10_pct": 0.0001953125
+    },
+    "soft/power-side": {
+      "mean_abs_channel": 0.001751953125,
+      "pixels_gt10_pct": 0.0
+    },
+    "soft/volume-side": {
+      "mean_abs_channel": 0.0020911458333333333,
+      "pixels_gt10_pct": 0.0
+    },
+    "soft/top": {
+      "mean_abs_channel": 0.0026966145833333334,
+      "pixels_gt10_pct": 0.0001953125
+    },
+    "soft/bottom": {
+      "mean_abs_channel": 0.0072734375,
+      "pixels_gt10_pct": 0.0
+    },
+    "soft/camera": {
+      "mean_abs_channel": 0.147224609375,
+      "pixels_gt10_pct": 0.1876953125
+    },
+    "soft/camera-edge": {
+      "mean_abs_channel": 0.10149739583333334,
+      "pixels_gt10_pct": 0.0806640625
+    },
+    "soft/port": {
+      "mean_abs_channel": 0.015315104166666666,
+      "pixels_gt10_pct": 0.0015625
+    },
+    "soft/buttons": {
+      "mean_abs_channel": 0.015838541666666667,
+      "pixels_gt10_pct": 0.0087890625
+    },
+    "soft/sim": {
+      "mean_abs_channel": 0.0005,
+      "pixels_gt10_pct": 0.0009765625
+    },
+    "soft/camera-control": {
+      "mean_abs_channel": 0.003645182291666667,
+      "pixels_gt10_pct": 0.00625
+    },
+    "soft/screen-detail": {
+      "mean_abs_channel": 0.0013815104166666667,
+      "pixels_gt10_pct": 0.0017578124999999998
+    },
+    "contrast/rear": {
+      "mean_abs_channel": 0.029186848958333334,
+      "pixels_gt10_pct": 0.022851562500000002
+    },
+    "contrast/front": {
+      "mean_abs_channel": 0.0009388020833333334,
+      "pixels_gt10_pct": 0.0
+    },
+    "contrast/rear-3q": {
+      "mean_abs_channel": 0.026677734375,
+      "pixels_gt10_pct": 0.02421875
+    },
+    "contrast/front-3q": {
+      "mean_abs_channel": 0.0007083333333333334,
+      "pixels_gt10_pct": 0.0
+    },
+    "contrast/power-side": {
+      "mean_abs_channel": 0.0016471354166666668,
+      "pixels_gt10_pct": 0.000390625
+    },
+    "contrast/volume-side": {
+      "mean_abs_channel": 0.0057037760416666665,
+      "pixels_gt10_pct": 0.000390625
+    },
+    "contrast/top": {
+      "mean_abs_channel": 0.004279296875,
+      "pixels_gt10_pct": 0.00078125
+    },
+    "contrast/bottom": {
+      "mean_abs_channel": 0.007065104166666667,
+      "pixels_gt10_pct": 0.0033203125000000003
+    },
+    "contrast/camera": {
+      "mean_abs_channel": 0.16426888020833333,
+      "pixels_gt10_pct": 0.21640625000000002
+    },
+    "contrast/camera-edge": {
+      "mean_abs_channel": 0.11572981770833334,
+      "pixels_gt10_pct": 0.1044921875
+    },
+    "contrast/port": {
+      "mean_abs_channel": 0.017793619791666666,
+      "pixels_gt10_pct": 0.01171875
+    },
+    "contrast/buttons": {
+      "mean_abs_channel": 0.020703125,
+      "pixels_gt10_pct": 0.0095703125
+    },
+    "contrast/sim": {
+      "mean_abs_channel": 0.00029752604166666664,
+      "pixels_gt10_pct": 0.0
+    },
+    "contrast/camera-control": {
+      "mean_abs_channel": 0.003396484375,
+      "pixels_gt10_pct": 0.00625
+    },
+    "contrast/screen-detail": {
+      "mean_abs_channel": 0.0004934895833333333,
+      "pixels_gt10_pct": 0.0
+    }
+  },
+  "sample_points": 873196,
+  "max_sampled_mm": 0.009756804738112902,
+  "matched_frame_pairs": 30,
+  "color_frames": 48,
+  "full_resolution_macro_sheets": 2,
+  "sheet_sha256": {
+    "compare-soft-body.png": "5dfbc6cd6e270f56998b6152e45d2394dc0ceb5f7a4f5be35758447ae7f7e13e",
+    "compare-soft-details.png": "201508544548d02c6622b83160914ead4bfaef0ca9f9b22acf429bddc2737e21",
+    "compare-contrast-details.png": "5065b9babafac80c807980af0587c3dee25d255d9bda2b138623234cb158b86e",
+    "compare-contrast-body.png": "f04385980c5fb8ee1d535f4b2a819cb3e8960a310f7a53fdde155592051f291f",
+    "colors-off-soft.png": "0bf58cc27ebaf835a243fb8f205ac824abb19bd4dfcbd8afb62d95d599ead046",
+    "colors-on-contrast.png": "598703f51c6c9941cd8b2d75c7ba66f30fc541ba90d36109b8a7a69f83c0d133",
+    "colors-on-soft.png": "d4125be4cef3b0ed4296699b9e0a01686086792ecc2e7bf08ae2e2a584846fca",
+    "colors-off-contrast.png": "d3c2f5a6dcddf178f811d6526e302b2ef473c901b1541b06bb241bbfc004f008",
+    "macro-contrast.png": "ec2a5ac94979ff7afa266449626d3185b7a1137cc487fc73d5365dd8a3e4c5ad",
+    "macro-soft.png": "57376d3a8c8165f302d2ecedf3709e17dbf2301b1439a85a596881fc5733368c"
+  },
+  "decision": "Initial 60396-triangle candidate lost subtle concentric flash relief at 1280x1600; restored finer radial profile with chord tolerance .00025 mm. Final 62220 triangles (3.7% above 60000 guidance) retains visible flash relief. No global decimation. Small highlight differences remain; no material, texture or topology change. No FPS, case fit or full RenderStudio integration measured. Sampled surface distance is not a guaranteed bound."
+}
