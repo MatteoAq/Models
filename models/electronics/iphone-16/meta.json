@@ -1,12 +1,12 @@
 {
   "id": "R006A",
   "parent_catalog_id": "R006",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "iPhone 16 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model_v2.py",
+  "model": "model_v21.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -123,33 +123,35 @@
   },
   "metrics": {
     "parts": 66,
-    "triangles": 142800,
-    "generator_bytes": 19053,
+    "triangles": 54472,
+    "generator_bytes": 21536,
     "legacy_generator_bytes": 15956,
-    "test_bytes": 10469,
+    "test_bytes": 10495,
     "preview_bytes": 3129,
     "review_bytes": 2278,
     "shared_primitives_bytes": 14578,
     "shared_helpers_bytes": 18396,
-    "glb_ultramarine_off_bytes": 5233148,
-    "glb_ultramarine_on_bytes": 5323276
+    "glb_ultramarine_off_bytes": 2462824,
+    "glb_ultramarine_on_bytes": 2552948,
+    "exported_vertices": 47680
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model_v2.py --color ultramarine --screen off --out exports/iphone16-v2.glb",
-    "test": "python test_v2.py --out qa",
-    "preview": "python -m pip install vtk==9.6.2 && python audit_preview_16.py exports/iphone16-v2.glb --out renders/r006a --rig soft",
-    "full_audit": "python test_v2.py --out qa --render",
-    "resume_same_revision": "python test_v2.py --out qa --resume; python test_v2.py --out qa --render-only --resume",
-    "sheets": "python review_v2.py --qa qa --before ."
+    "generate": "python model_v21.py --color ultramarine --screen off --out exports/iphone16-v21.glb",
+    "test": "python test_v21.py --out qa-v21",
+    "preview": "python -m pip install vtk==9.6.2 && python audit_preview_16.py exports/iphone16-v21.glb --out renders/r006a --rig soft",
+    "full_audit": "python test_v21.py --out qa-v21 --render",
+    "resume_same_revision": "python test_v21.py --out qa-v21 --resume; python test_v21.py --out qa-v21 --render-only --resume",
+    "sheets": "Historical v2.0: python review_v2.py --qa qa --before .",
+    "optimization": "python audit_optimization.py --qa qa-v21 --out optimization-metrics.json --resume"
   },
   "qa": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13, NumPy, Shapely, trimesh, VTK 9.6.2, Pillow",
-    "geometry": "PASS: 66 separate closed, consistently wound positive-volume meshes, nondegenerate faces and finite vertices; measured body envelope, two independent 16 mm camera rims at measured centers, protrusion 3.48 mm, plateau rise 1.85 mm; matching apertures for plateau and flash in rear glass, real blind mic recess, matching optical radii and depths, camera-control pocket with four depth profiles and integrated frame chamfer, sapphire below flush, actual side pockets for buttons and SIM and eject aperture, nonoverlapping front display surfaces and recessed front camera, perforated receiver, eight acoustic recesses and USB-C.",
-    "export": "PASS: all ten variants, 66 meshes and 142800 triangles after GLB round trip; PBR materials, UV and pigment/roughness maps, emissive display map for lit states, normals and topology after welding seams.",
-    "determinism": "PASS: all ten variants exported twice byte-identically and rechecked after render-resume repair. Original ultramarine-off matches historical SHA-256. Exact local original R006A and R001 files; four relevant R002 helpers copied from current source, not a reconstruction of the entire local R002 source. Original shared repository files retained.",
-    "visual": "PASS for external visual-proxy scope. Actual exported GLBs rendered with unchanged soft/contrast rigs, 1280x1600 downsampled to 640x800. Inspected old model and intermediate candidates, corrected flat optics, excessive annular highlights and harsh Camera Control liner: matching smooth radial well and curved inner lens profiles, integrated chamfer in frame, dark seal and recessed sapphire, distinct actual microphone and flash seats, single microrelief diffuser with warm tint, restrained procedural etched-glass and anodized aluminium materials. Final 104 intact frames; 10 comparison/color/lit/edge/body sheets actually opened and visually inspected. Truncated PNG after timeout detected and regenerated; intact raw images recovered and final files written atomically. Dark black finish weak detail contrast; white flash subtle in soft rig; fine grazing-edge aliasing possible. No physical optical transmission or color calibration.",
+    "geometry": "PASS: all original geometric checks repeated on 66 closed parts and 54472 triangles. Per-part topology unchanged, bounds within 0.01 mm; sampled max 0.007614 mm.",
+    "export": "PASS: all ten GLB variants, 66 meshes; identical material definitions, embedded image bytes, primitive and attribute layout, roundtrip watertightness and UV checks.",
+    "determinism": "PASS: all ten exports twice byte-identically; all ten historical v2.0 hashes reproduced using exact full shared source files.",
+    "visual": "Matching silhouettes, camera shoulder, optical rings, flash/mic seats, buttons, Camera Control, SIM and bottom openings in both light rigs. Minor thin optical reflection differences; no substantial degradation at reviewed scale. Black remains low contrast in dark rig, white flash subtle in soft rig. 30 matched pairs at 640x800 (1280x1600 supersampled), 60 color frames, eight sheets actually opened and inspected.",
     "tested_git_blobs": {
       "model.py": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
       "model_v2.py": "5ebcbc70edd03d1eb6491533a50e03c6917c9c87",
@@ -157,33 +159,47 @@
       "audit_preview_16.py": "4e5be78d47fafd9bbe06ebd8b5080feebf6bef78",
       "review_v2.py": "a36722e2e4cfd6e499ac6121ff732e12d460560c",
       "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
-      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e",
+      "model_v21.py": "2c8482ddc66cde342d45f2a31383ee7492996a8b",
+      "test_v21.py": "c8c1ab5d74a092b919d2665cf596f3e2d43a00e7",
+      "audit_optimization.py": "88ff4c63e2554471a33d63ef8fd15c3854da1f5e",
+      "../iphone-13/model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "../iphone-15/pbr_preview.py": "ddc95b70a43b61134ca7f1fa4a074da258f4387e",
+      "../iphone-15/requirements.txt": "d810727c8747ecd2ba002baed970245f24c99b37",
+      "optimization_report.json": "0f8aae0a88b226e03bde543799ac67ed80c8f730"
     },
     "legacy_baseline_ultramarine_off_sha256": "835aa242b48eedad7381e7361ae5b02844046a85b14606b6d7a6f17ab8697261",
-    "source_id": "5493d582e53aed086f3434b452eb31292be1b978c0267c64f9a8090a00ea6012",
+    "source_id": "0809e5d9b558de8f475f186550e3ff4e3e57711caec14d3280b012a6899470e0",
     "variant_sha256": {
-      "ultramarine-off": "0e12a5a765bc26b9f3dbb538dee2b000381a12185fdb7ddb81ab0d95ed0e15ac",
-      "ultramarine-on": "9da4c623a6ca4fe47f4421a76e6e8d0d1b145b4cba47e6ef331a4762221243ec",
-      "teal-off": "e6aa970fc7c229cc079229274dbb7a7213b7d6844e5aa66d7fb5884ca52e40dd",
-      "teal-on": "7e27eb981df6ff8d5df8ab5dc57b3f46a87cfd1b7ab4f1de952cee4769afd189",
-      "pink-off": "f1b48fddf41a63d7ab33b6ba74b40b2d8630a4e6e56d95d108e5996563ff282a",
-      "pink-on": "c88ac430c690ca23209b8213f0cd70ce37b089d844c9310534f96fc26e242296",
-      "white-off": "be0720f4d9d2ddab144bbf240edf4293192758ea9ab5d995743deb714bd8e082",
-      "white-on": "4ed77ca5f895a35ed9b2002515f4dfc8062b4623ac30fc074a05827609161521",
-      "black-off": "dd08a16d38316dc3a8d6dd9f675f4dc1e7f646f825b54a7fa4db61ded6407a23",
-      "black-on": "06614ed4ac7eec413051c0e0d1e84b1220145becc4c17f928923d67cd6aa97d8"
+      "ultramarine-off": "dc583ab5bbfec42d38b69f6bdebb107158e7946a5434fc9fbedf81e54c5b2d08",
+      "ultramarine-on": "763af61d60ae5b0e50cfa6d5cf46b517b4dc585d21b6d94c13fad03692847fda",
+      "teal-off": "b57ea449eb336c7938d180c785b984ed1d2d94fc0e12e3b98fac9094a457a489",
+      "teal-on": "534c3b14c94f254bacc2c67ac01086b90d1f8adb618d7df696e9172e06b4c5d9",
+      "pink-off": "cc6cd5044390d603f3ced2c4b7b0f425262e353190ed8b7f9c08ee6130528c32",
+      "pink-on": "e9db9be94a921529356fe510f702bbc57f30907446890a4ff03d5cd751f6f3f2",
+      "white-off": "ec71880ed8731dfff6b0125332962f4cdf41cb0a4ad204e31bc62615f77b28d1",
+      "white-on": "30afd1e1c70fac5397b386df6b49f15c46a437ecc0393ae1214f3b2f9710c086",
+      "black-off": "34e4510c0c2fbc19ce03899e2badca32b4247aa9ea48ce87e2cf10e3324e33a2",
+      "black-on": "76bd1613e2eff18a5ac2a8778a681f985744fb7021a789b70924722dbe489318"
     },
     "render_sha256": {
-      "body-contrast.png": "fd009f583c421c93cab02255a2a070e062224b1281853b6720ebdb0a129d704d",
-      "body-soft.png": "9056d99edb7737e279140d6bcdafee052922fba0b40207c4925eeb53885c469c",
-      "colors-contrast.png": "cc0c8b2ea3b10b1d9e1454a5b0b62d64558bff7b7637fec8245bdbbb94a09521",
-      "colors-soft.png": "bba7836247f5833a45086d0bb5dc82be9ed690d8e5e039c6600e2d1a6746a616",
-      "comparison-contrast.png": "ef69ddb3a226fef31994b06b296d38a84ec2790ab2cf65ba74c1521a744b3152",
-      "comparison-soft.png": "c0ee68079aa89ef5e93435e81bafb3d7dfa6ed728834d24fe28944d9b309a7ea",
-      "edges-contrast.png": "4a4b236db02e2d24715f8132b101d544da8261e85588c365b3b32acad3abb639",
-      "edges-soft.png": "f93bdde02d6a5a37a8bd217b4f491b9dc0109bdd13a72a25606b0c85900c1c6a",
-      "lit-contrast.png": "3a07fc648f8f75ecf25e10930f4fb9326f0a1f24ce29e497713bb5664c26c4bd",
-      "lit-soft.png": "c6a7cbe6b3d19e871d10544aefd549f68bcc0d8a6553ff072557b3f9ac291803"
+      "compare-contrast-body.png": "91716eb4fba604b526371cc87453dfd0a79bff7f6dc0e01793c3bf34d8693e1b",
+      "compare-contrast-details.png": "e9f728662fe5c8f105914a95517f0375bec85a53ff0814b76600680757ed4af9",
+      "compare-soft-body.png": "7577182d4b5e8a98df709caf384acf81379f0bcaaccdde3ac76ef44e5c00b016",
+      "compare-soft-details.png": "0703e536e21691168ef9fccdc05b6737e734c0c309637b57f527adad4d58a8ca",
+      "colors-off-contrast.png": "068499cb9476e399b02ff7e8c999306021367e7f5ba2b35c05532b80c57966a6",
+      "colors-off-soft.png": "612e6540cf3c02435c1e7509d0058018dbb298326292effb582ed6de874d1cad",
+      "colors-on-contrast.png": "392f95cedc8b859c15e9385c97d96fa2c6b2fe8aaa1820b1e84637e09c0b0785",
+      "colors-on-soft.png": "6fa670391130f52389b8a4c7c4eb55b0796ad505f539e132ff46643e8a1362b8"
+    },
+    "optimization": {
+      "report": "optimization_report.json",
+      "baseline_triangles": 142800,
+      "optimized_triangles": 54472,
+      "sample_points": 704128,
+      "max_sampled_mm": 0.007614227345140802,
+      "matched_frame_pairs": 30,
+      "color_frames": 60
     }
   },
   "limitations": [
@@ -194,7 +210,207 @@
     "Separate parts with internal contacts, not a single printable solid or game LOD",
     "Black finish loses details in dark lighting; white flash has weak contrast in soft light; fine edge aliasing possible",
     "Full RenderStudio integration and case fit not tested; unchanged historical generator retained for R006B and R008A",
-    "GLB size increased because of refined geometry and texture maps; binary derivatives not stored in Git"
+    "Optimized geometry; prior binary derivatives not stored in Git. Small thin reflection changes; extreme macro and FPS not tested."
   ],
-  "shared_base": "model.py"
+  "shared_base": "model.py",
+  "historical_v20": {
+    "id": "R006A",
+    "parent_catalog_id": "R006",
+    "version": "2.0.0",
+    "name": "iPhone 16 – procedural visual proxy",
+    "category": "H01",
+    "status": "accepted",
+    "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+    "model": "model_v2.py",
+    "license": "NOASSERTION",
+    "provenance": {
+      "original_project": "MatteoAq/RenderStudio",
+      "original_blobs": {
+        "phone_model.py": "cd7ff6176bca604f8334afc7fbc9dbf7b4558f61",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+      },
+      "shared_primitives": {
+        "path": "../iphone-15/model.py",
+        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "symbols": [
+          "outline",
+          "loft",
+          "mesh",
+          "revolved",
+          "wallpaper"
+        ]
+      },
+      "shared_helpers": {
+        "path": "../iphone-13/model.py",
+        "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+        "symbols": [
+          "extrude",
+          "apertured_glass",
+          "edge_band",
+          "acoustic_grille"
+        ]
+      },
+      "references": [
+        "https://support.apple.com/en-us/121029",
+        "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16.pdf",
+        "https://www.tomsguide.com/phones/iphones/apple-iphone-16-review",
+        "https://www.tech-explorer.net/post/iphone-16-five-week-review",
+        "https://commons.wikimedia.org/wiki/Category:IPhone_16",
+        "https://xenospectrum.com/a-detailed-guide-to-the-iphone-16s-new-camera-controls-feature/",
+        "https://www.kitar.id/blogs/spesifikasi/spesifikasi-iphone-16",
+        "https://www.tomsguide.com/phones/iphones/iphone-16-camera-control-heres-everything-it-can-do",
+        "https://mobicell.gr/smartphones/apple-iphone-16-128gb-ultramarine-43942"
+      ],
+      "note": "Independent procedural reconstruction, informed by manufacturer measurements and product photography. No copied CAD, brand logo, photographs or official wallpaper.",
+      "previous_version_commit": "e323e94666cc41aa1d3272dd4950e177be41adca",
+      "source_project_head": "d03981df2307c39126e41da8467bb537d902d099",
+      "current_source_blobs": {
+        "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
+        "README.md": "eed8fc7a406b08ce38f304ac20883d3ae5b00b49",
+        "external_phone.py": "a272b465cb2ecc52918c2deb0b3bbed6b6335a26"
+      }
+    },
+    "units": "m",
+    "axis": "Z-up authoring; glTF Y-up, rear +Z",
+    "origin": "body centre",
+    "body_mm": {
+      "width": 71.63,
+      "height": 147.64,
+      "depth": 7.81
+    },
+    "active_display_mm": [
+      65.08,
+      141.09
+    ],
+    "camera_mm": {
+      "plateau_height": 1.85,
+      "plateau_width": 25.07,
+      "plateau_length": 42.47,
+      "rim_diameter": 16,
+      "rim_protrusion": 3.48,
+      "lens_centres_from_top_left": [
+        [
+          13.62,
+          13.62
+        ],
+        [
+          13.62,
+          31.34
+        ]
+      ],
+      "flash_center_from_top_left": [
+        30.01,
+        22.48
+      ],
+      "flash_diameter": 6.28,
+      "plateau_base_radius_approx": 12.5,
+      "plateau_top": [
+        19.67,
+        37.07
+      ],
+      "microphone_recess_depth_approx": 0.2
+    },
+    "camera_control_mm": {
+      "centre_from_top": 96.23,
+      "width": 3.03,
+      "length": 17.1,
+      "pocket_depth": 0.18,
+      "chamfer_width_approximate": 0.59,
+      "sapphire_recess_approx": 0.004
+    },
+    "parameters": {
+      "color": [
+        "ultramarine",
+        "teal",
+        "pink",
+        "white",
+        "black"
+      ],
+      "screen": [
+        "off",
+        "on"
+      ],
+      "default": {
+        "color": "ultramarine",
+        "screen": "off"
+      }
+    },
+    "metrics": {
+      "parts": 66,
+      "triangles": 142800,
+      "generator_bytes": 19053,
+      "legacy_generator_bytes": 15956,
+      "test_bytes": 10469,
+      "preview_bytes": 3129,
+      "review_bytes": 2278,
+      "shared_primitives_bytes": 14578,
+      "shared_helpers_bytes": 18396,
+      "glb_ultramarine_off_bytes": 5233148,
+      "glb_ultramarine_on_bytes": 5323276
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "generate": "python model_v2.py --color ultramarine --screen off --out exports/iphone16-v2.glb",
+      "test": "python test_v2.py --out qa",
+      "preview": "python -m pip install vtk==9.6.2 && python audit_preview_16.py exports/iphone16-v2.glb --out renders/r006a --rig soft",
+      "full_audit": "python test_v2.py --out qa --render",
+      "resume_same_revision": "python test_v2.py --out qa --resume; python test_v2.py --out qa --render-only --resume",
+      "sheets": "python review_v2.py --qa qa --before ."
+    },
+    "qa": {
+      "date": "2026-12-13",
+      "environment": "Linux, Python 3.13, NumPy, Shapely, trimesh, VTK 9.6.2, Pillow",
+      "geometry": "PASS: 66 separate closed, consistently wound positive-volume meshes, nondegenerate faces and finite vertices; measured body envelope, two independent 16 mm camera rims at measured centers, protrusion 3.48 mm, plateau rise 1.85 mm; matching apertures for plateau and flash in rear glass, real blind mic recess, matching optical radii and depths, camera-control pocket with four depth profiles and integrated frame chamfer, sapphire below flush, actual side pockets for buttons and SIM and eject aperture, nonoverlapping front display surfaces and recessed front camera, perforated receiver, eight acoustic recesses and USB-C.",
+      "export": "PASS: all ten variants, 66 meshes and 142800 triangles after GLB round trip; PBR materials, UV and pigment/roughness maps, emissive display map for lit states, normals and topology after welding seams.",
+      "determinism": "PASS: all ten variants exported twice byte-identically and rechecked after render-resume repair. Original ultramarine-off matches historical SHA-256. Exact local original R006A and R001 files; four relevant R002 helpers copied from current source, not a reconstruction of the entire local R002 source. Original shared repository files retained.",
+      "visual": "PASS for external visual-proxy scope. Actual exported GLBs rendered with unchanged soft/contrast rigs, 1280x1600 downsampled to 640x800. Inspected old model and intermediate candidates, corrected flat optics, excessive annular highlights and harsh Camera Control liner: matching smooth radial well and curved inner lens profiles, integrated chamfer in frame, dark seal and recessed sapphire, distinct actual microphone and flash seats, single microrelief diffuser with warm tint, restrained procedural etched-glass and anodized aluminium materials. Final 104 intact frames; 10 comparison/color/lit/edge/body sheets actually opened and visually inspected. Truncated PNG after timeout detected and regenerated; intact raw images recovered and final files written atomically. Dark black finish weak detail contrast; white flash subtle in soft rig; fine grazing-edge aliasing possible. No physical optical transmission or color calibration.",
+      "tested_git_blobs": {
+        "model.py": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+        "model_v2.py": "5ebcbc70edd03d1eb6491533a50e03c6917c9c87",
+        "test_v2.py": "294ddd5f557a65a5a39563d7e29dd91ce795ed15",
+        "audit_preview_16.py": "4e5be78d47fafd9bbe06ebd8b5080feebf6bef78",
+        "review_v2.py": "a36722e2e4cfd6e499ac6121ff732e12d460560c",
+        "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      },
+      "legacy_baseline_ultramarine_off_sha256": "835aa242b48eedad7381e7361ae5b02844046a85b14606b6d7a6f17ab8697261",
+      "source_id": "5493d582e53aed086f3434b452eb31292be1b978c0267c64f9a8090a00ea6012",
+      "variant_sha256": {
+        "ultramarine-off": "0e12a5a765bc26b9f3dbb538dee2b000381a12185fdb7ddb81ab0d95ed0e15ac",
+        "ultramarine-on": "9da4c623a6ca4fe47f4421a76e6e8d0d1b145b4cba47e6ef331a4762221243ec",
+        "teal-off": "e6aa970fc7c229cc079229274dbb7a7213b7d6844e5aa66d7fb5884ca52e40dd",
+        "teal-on": "7e27eb981df6ff8d5df8ab5dc57b3f46a87cfd1b7ab4f1de952cee4769afd189",
+        "pink-off": "f1b48fddf41a63d7ab33b6ba74b40b2d8630a4e6e56d95d108e5996563ff282a",
+        "pink-on": "c88ac430c690ca23209b8213f0cd70ce37b089d844c9310534f96fc26e242296",
+        "white-off": "be0720f4d9d2ddab144bbf240edf4293192758ea9ab5d995743deb714bd8e082",
+        "white-on": "4ed77ca5f895a35ed9b2002515f4dfc8062b4623ac30fc074a05827609161521",
+        "black-off": "dd08a16d38316dc3a8d6dd9f675f4dc1e7f646f825b54a7fa4db61ded6407a23",
+        "black-on": "06614ed4ac7eec413051c0e0d1e84b1220145becc4c17f928923d67cd6aa97d8"
+      },
+      "render_sha256": {
+        "body-contrast.png": "fd009f583c421c93cab02255a2a070e062224b1281853b6720ebdb0a129d704d",
+        "body-soft.png": "9056d99edb7737e279140d6bcdafee052922fba0b40207c4925eeb53885c469c",
+        "colors-contrast.png": "cc0c8b2ea3b10b1d9e1454a5b0b62d64558bff7b7637fec8245bdbbb94a09521",
+        "colors-soft.png": "bba7836247f5833a45086d0bb5dc82be9ed690d8e5e039c6600e2d1a6746a616",
+        "comparison-contrast.png": "ef69ddb3a226fef31994b06b296d38a84ec2790ab2cf65ba74c1521a744b3152",
+        "comparison-soft.png": "c0ee68079aa89ef5e93435e81bafb3d7dfa6ed728834d24fe28944d9b309a7ea",
+        "edges-contrast.png": "4a4b236db02e2d24715f8132b101d544da8261e85588c365b3b32acad3abb639",
+        "edges-soft.png": "f93bdde02d6a5a37a8bd217b4f491b9dc0109bdd13a72a25606b0c85900c1c6a",
+        "lit-contrast.png": "3a07fc648f8f75ecf25e10930f4fb9326f0a1f24ce29e497713bb5664c26c4bd",
+        "lit-soft.png": "c6a7cbe6b3d19e871d10544aefd549f68bcc0d8a6553ff072557b3f9ac291803"
+      }
+    },
+    "limitations": [
+      "Unbranded external product visualization; no Apple logo or official wallpapers",
+      "International physical SIM layout, no US-only configuration; controls and tray are not functional mechanisms",
+      "Nominal dimensions and major features from public drawing; minor contours, chamfer, colors and finish approximate, no manufacturing tolerances",
+      "Opaque PBR optical-depth proxy, approximate diffuser and procedural finish, not measured BRDF or calibrated color",
+      "Separate parts with internal contacts, not a single printable solid or game LOD",
+      "Black finish loses details in dark lighting; white flash has weak contrast in soft light; fine edge aliasing possible",
+      "Full RenderStudio integration and case fit not tested; unchanged historical generator retained for R006B and R008A",
+      "GLB size increased because of refined geometry and texture maps; binary derivatives not stored in Git"
+    ],
+    "shared_base": "model.py"
+  }
 }
