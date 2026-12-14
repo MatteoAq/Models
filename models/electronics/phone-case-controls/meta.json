@@ -1,11 +1,11 @@
 {
   "id": "R012",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Parametric smartphone case with covered buttons and individual apertures – visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External visualization and geometric fit to R001/R004 proxy models; not a manufacturing or mechanical design",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -48,6 +48,18 @@
       {
         "path": "../phone-case/test_model.py",
         "git_blob": "d9a9996a27ce2556e79323e674b5bf5e19eb0066"
+      },
+      {
+        "path": "../phone-case/model_v2.py",
+        "git_blob": "ab4a1bec00dc4dc5acb88d127c9eb31323be22ce"
+      },
+      {
+        "path": "../iphone-15/model_v22.py",
+        "git_blob": "648bae6919add0cfbb75a80abe91018f87156b2b"
+      },
+      {
+        "path": "../iphone-15-plus/model_v21.py",
+        "git_blob": "972883436961d10a0e01f99facede66558ba0c41"
       }
     ],
     "references": [
@@ -57,7 +69,12 @@
       "https://casedodo.com/collections/iphone-15-plus-cases/products/iphone-15-plus-magsafe-thin-case",
       "https://switcheasy.com.tw/products/artist-noir-iphone-15"
     ],
-    "note": "Independent procedural derivative of R011; side and bottom features aligned to existing R001/R004 geometry. Commercial cases used as visual references, not copied geometry or CAD."
+    "note": "Independent procedural derivative of R011; side and bottom features aligned to existing R001/R004 geometry. Commercial cases used as visual references, not copied geometry or CAD.",
+    "reviewed_source_blobs": {
+      "side_profiles.py": "3865f6e9155e6a3b4109ea889b6d7d06dc81627b",
+      "side_geometry.py": "fe11551a2fb8cfefddf7c414bd0583ebeadc8bdd",
+      "assembly.py": "f002ce5a60a7b4f3898d3aa6455f17fc1933ca9d"
+    }
   },
   "units": "m",
   "axis": "Z-up authoring; glTF Y-up, rear +Z",
@@ -68,24 +85,27 @@
         "width": 71.6,
         "height": 147.6,
         "depth": 7.8,
-        "corner": 11.1,
-        "camera_x": -17,
-        "camera_y": 55,
-        "camera_width": 34.1,
-        "camera_height": 34.1,
-        "camera_radius": 9.3,
-        "camera_rise": 3.48
+        "corner": 12.4,
+        "camera_x": -16.615,
+        "camera_y": 54.615,
+        "camera_width": 35.93,
+        "camera_height": 35.93,
+        "camera_radius": 12,
+        "camera_rise": 3.48,
+        "bottom_x": 2.5,
+        "bottom_width": 41,
+        "bottom_height": 4.4
       },
       "case_bounds_mm": [
         77,
         151.9,
         12.879999999999999
       ],
-      "material_volume_mm3": 21113.319843,
-      "vertices": 5880,
-      "triangles": 11776,
+      "material_volume_mm3": 20921.292166864896,
+      "vertices": 4488,
+      "triangles": 8992,
       "euler_number": -8,
-      "phone_parts_checked": 54,
+      "phone_parts_checked": 65,
       "details": [
         {
           "side": "left",
@@ -150,7 +170,8 @@
           "radius": 1.05,
           "kind": "hole"
         }
-      ]
+      ],
+      "target_phone_version": "2.2.0"
     },
     "iphone-15-plus": {
       "phone_profile_mm": {
@@ -162,19 +183,22 @@
         "camera_y": 61.26,
         "camera_width": 35.93,
         "camera_height": 35.93,
-        "camera_radius": 12,
-        "camera_rise": 3.48
+        "camera_radius": 13.5,
+        "camera_rise": 3.48,
+        "bottom_x": -0.55,
+        "bottom_width": 47.2,
+        "bottom_height": 4.4
       },
       "case_bounds_mm": [
         83.16000000000001,
         165.19,
         12.879999999999999
       ],
-      "material_volume_mm3": 24273.492619,
-      "vertices": 5880,
-      "triangles": 11776,
+      "material_volume_mm3": 24313.231093990824,
+      "vertices": 4604,
+      "triangles": 9224,
       "euler_number": -8,
-      "phone_parts_checked": 100,
+      "phone_parts_checked": 71,
       "details": [
         {
           "side": "left",
@@ -239,7 +263,8 @@
           "radius": 1.05,
           "kind": "hole"
         }
-      ]
+      ],
+      "target_phone_version": "2.1.0"
     }
   },
   "parameters_mm": {
@@ -325,110 +350,533 @@
   },
   "metrics": {
     "parts": 1,
-    "triangles": 11776,
-    "vertices": 5880,
-    "generator_bytes": 6559,
-    "shared_shell_bytes": 10394,
-    "shared_shell_incremental_bytes": 450,
-    "shared_preview_bytes": 8093,
-    "review_bytes": 1866,
-    "test_bytes": 5387,
-    "clear_glb_bytes": 426236,
-    "clear_fitted_glb_bytes": 1569352,
-    "plus_clear_fitted_glb_bytes": 2352360
+    "triangles": {
+      "iphone-15": 8992,
+      "iphone-15-plus": 9224
+    },
+    "vertices": {
+      "iphone-15": 4488,
+      "iphone-15-plus": 4604
+    },
+    "exported_vertices": {
+      "iphone-15": 6620,
+      "iphone-15-plus": 6796
+    },
+    "generator_bytes": 6945,
+    "historical_triangles": 11776,
+    "dense_triangles": 26968,
+    "clear_glb_bytes": 312324,
+    "plus_clear_glb_bytes": 320492,
+    "clear_fitted_glb_bytes": 2129244,
+    "plus_clear_fitted_glb_bytes": 2497744
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
     "install_qa": "python -m pip install vtk==9.6.2 numba",
-    "generate": "python model.py --profile iphone-15 --finish clear --out exports/case.glb",
-    "generate_fitted": "python model.py --profile iphone-15-plus --finish clear --phone --out exports/plus.glb",
-    "test": "python test_model.py --exports exports/variants",
+    "generate": "python model_v2.py --profile iphone-15 --finish clear --out exports/case.glb",
+    "generate_fitted": "python model_v2.py --profile iphone-15-plus --finish graphite --phone --screen on --out exports/fitted.glb",
+    "test": "python audit_fitted.py --profile iphone-15 --finish clear smoke frost graphite --exports exports --out fit/15-assembly.json",
     "preview": "python ../phone-case/preview.py exports/case.glb --out renders/clear.png --pattern",
-    "review": "python review.py exports/variants --mode details --out renders"
+    "review": "python audit_render_fitted.py --profile iphone-15 --finish clear --views camera port lip volume power mute --neutral --exports exports --out renders --size 480 640",
+    "fit": "python audit_fit.py --profile iphone-15 --index 0 --out fit/15-0.json",
+    "empty_audit": "python audit_empty.py --profile iphone-15 --exports exports --out empty-15.json"
   },
   "qa": {
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2, Numba 0.65.1",
-    "geometry": "PASS: one connected watertight consistently wound positive-volume mesh; 5 through openings; 3 integrated raised button crowns with blind interior reliefs; cross-sections verify hole throats, material, lip and camera opening. All USB and acoustic opening projections covered; phone button and mute-pocket convex hulls covered. Eight fit configurations (two profiles, four dimensions each) passed collision and vertex containment checks against 54/100 phone parts. Plus acoustic opening narrowed to fit straight band; outermost hole still fully exposed.",
-    "export": "PASS: 24 variants (2 profiles x 4 finishes x 3 assembly states), PBR normals, optical extensions and round-trip triangle counts, bounds, welded topology. No external textures required.",
-    "determinism": "PASS: byte-identical repeated exports of all 24 variants.",
-    "visual": "PASS for external visual-proxy scope: actual imported GLBs in shared R011 ray preview, six full views of empty/fitted, six macro views of mute switch, volume, power, bottom openings across both profiles; four material previews. Verified appearance of individual openings and raised covers. Dark material has intentionally subtle highlights; optical renderer is approximate.",
-    "previous_models": "PASS: all 24 R011 GLBs regenerated after optional wall_builder hook, SHA256 identical to accepted metadata; no previous phone generator changed.",
+    "geometry": "One watertight consistently wound shell, Euler -8. Eight parameter configurations, both resolutions, dimensions, lip, camera and button/port cross sections, invalid inputs rejected.",
+    "export": "16 final assemblies per resolution verified against standalone canonical phone primitive attributes, indices, materials and image hashes; normals, UVs, reimport, bounds, optical extensions and topology passed.",
+    "determinism": "All 24 historical, 24 final optimized and 24 final dense variants repeated byte-identically; historical files reused after the verified initial pass, all 72 file hashes independently compared.",
+    "visual": "All 56 final triples inspected, both profiles, four finishes, empty/fitted, actual imported GLBs. Smooth crown reduces pointed end highlights; integral button bases and opaque joints continuous, five through openings remain clear, camera collar and retaining lip coherent. Thin crescent/double highlights and abrupt internal reflection patches at clear lip/camera remain in all revisions including dense; approximate single-path preview, slight aliasing and frost sampling noise. No independent physically calibrated optical renderer.",
+    "fit": "All eight final working fit configurations passed collision and vertex containment checks; actual canonical button, mute, USB and acoustic projections covered.",
+    "previous_models": "R011 and phone source blobs unchanged; 24 historical R012 GLBs and four canonical phone controls reproduced.",
+    "optimization": {
+      "report": "optimization_report.json",
+      "sample_count": 1298608,
+      "max_sample_mm": 0.01185305383665999
+    },
     "variant_sha256": {
-      "iphone-15-plus_clear_empty": "9391947888dfd75ba60378a4712aecfb741c2f7c50622801531a39d9a423102a",
-      "iphone-15-plus_clear_fitted-off": "459fa6500b77058246d4d77255e39cd0b014e30dde7df064ce2d5b2d61be894a",
-      "iphone-15-plus_clear_fitted-on": "720ae0107243e2399c03bfad1cfef694fea77a76a9c92da6d48ab269e16af041",
-      "iphone-15-plus_frost_empty": "134db10344fc38cdf70b1c42aa6e4b52d7bcf70169f2c317d436b567d7e0f4b8",
-      "iphone-15-plus_frost_fitted-off": "d103d9f5e19532bc09083ae8998a2764e47e5f69d4c8ff2281170cc1562b928f",
-      "iphone-15-plus_frost_fitted-on": "4af148de127b395b47a410de7c7ef67d69261864457a8ec8e7f3ca5ef2c518ca",
-      "iphone-15-plus_graphite_empty": "321c8a72465cd8fa02191b486321b57c81cbe42198c9ac7fbea73c530abec070",
-      "iphone-15-plus_graphite_fitted-off": "5c703958cd57f561ae92459cd2ac474aa9390857fa523f5d2b7a75757e6b9186",
-      "iphone-15-plus_graphite_fitted-on": "4b25f932be35f81b8243101c9fc238a698fdc34f6c6e526371c003a0c85a95bf",
-      "iphone-15-plus_smoke_empty": "1f3a3475e509264460b4c9d9462aff105ed8f611b7283d73e4cb1768f29d17d6",
-      "iphone-15-plus_smoke_fitted-off": "98e9cf79937e89d1006acc0f9979497b966fe8fb12012c652b2d12b7c76cff93",
-      "iphone-15-plus_smoke_fitted-on": "c0325e918be361594063aca875072e3872922f1a5d17f5d0454a548363a971c5",
-      "iphone-15_clear_empty": "2eb0256c8967cd3ca15d2a4fe495568e8f927e954b522911fc56c665a1ce04c6",
-      "iphone-15_clear_fitted-off": "197da1fc71c5bce6f57a43fdb57e41957e8d44c48eaac6a8d728ec632aa0e9ee",
-      "iphone-15_clear_fitted-on": "40d73e24938e1094b29f1517b90ad9ed86e0360427a12b1a90f17da0ef99b021",
-      "iphone-15_frost_empty": "66e9b0aaa2ad4582a69235f298f2c9aac962b254ae3f5d7d79c7c401ed27be57",
-      "iphone-15_frost_fitted-off": "1dd6411162cd66683983f4c9fc2cb9150dae32ed7b63cb0b3ee3e8c2c70faa13",
-      "iphone-15_frost_fitted-on": "fb6f2f4cd1e08a435aae0dce9aab09e4023db60eeef674c6478a1e8428efa396",
-      "iphone-15_graphite_empty": "768c2f634c11517def712924522d29087aab05154d7f3d6d27bad7aacdb54521",
-      "iphone-15_graphite_fitted-off": "57d0db98c51dc919445c9d75cbe82844eebbbca4171744d9ab12593381554ee3",
-      "iphone-15_graphite_fitted-on": "ab56430e53b7775c2502c8b8e5a0f1b116fe9710fe7a0245046c7fe267d3bbef",
-      "iphone-15_smoke_empty": "ed94cf44b59e0d1d1fb0413f33f8d911278c13127c6f85644a1be769c7a88d67",
-      "iphone-15_smoke_fitted-off": "2408f40837243ac94a5e6f1d14a48b1c40b8deec2910cc2863608cbf29f737e4",
-      "iphone-15_smoke_fitted-on": "b10d732f5b9dd2c906538e832ee1d3932b3f9eb9450346162d08b981369b3f9e"
+      "iphone-15-plus_clear_empty": "e95ead2e374f2eae1cbec81e54d2d43f5e64611d0af180ed080f38739352d997",
+      "iphone-15-plus_clear_fitted-off": "fe9e5762dff58d4bb0db70d84f0eec6326e709dd4a29786f500ad1f2efaa52a5",
+      "iphone-15-plus_clear_fitted-on": "348351bd1358c67af7a7014a732de89ecde5b91f909edcd9c5a07c29837726a7",
+      "iphone-15-plus_frost_empty": "495744aedb142e8faa5319bc0b35911bd74a431a6bb957d5a4d1f70040d689cf",
+      "iphone-15-plus_frost_fitted-off": "57122ee4590dc5f1488e9810e3c0a91468ffdb6e5ae58be03eacf34a92cf5226",
+      "iphone-15-plus_frost_fitted-on": "eda1d6b73a79dfae568dd446b9927a4e748da429222c5af417d9a4e6dbf7c560",
+      "iphone-15-plus_graphite_empty": "165ec4e477a1cd593d814f6c8262734a2f8c3cf00636093a5050861af95071bc",
+      "iphone-15-plus_graphite_fitted-off": "d1a8bedd35ecde229819f8792ece2f1b91e28616d9cb1f392b5eb4472dfba6d9",
+      "iphone-15-plus_graphite_fitted-on": "675479f386eb30fd04ac0462fa88e32b9df4d0d9794ab75d2d02e32eba1c7e60",
+      "iphone-15-plus_smoke_empty": "dd15460bdedba3f85eb6340b9591f2e0fe9cd17f7cfbb12bf13aca0f7e4f031a",
+      "iphone-15-plus_smoke_fitted-off": "c8464820b62b3a069d79fd4ae7ffded5b59281a91e16d7361bde90066575d727",
+      "iphone-15-plus_smoke_fitted-on": "1e5145ec470b15f49664764603690726a7597810c2abfac0744126cbc526e85d",
+      "iphone-15_clear_empty": "87204d0d940671230026f9ffb68383add5bf5f51b3d18dde7e41dc21098c25c9",
+      "iphone-15_clear_fitted-off": "3a912e7be6232e631a546d212dc1abdaec420eee836c0a772199b61cc0d0f73f",
+      "iphone-15_clear_fitted-on": "3fc2e7c36abd65d942bb60de99a1314e073903de7ab14e1d3f03147c9404edb3",
+      "iphone-15_frost_empty": "45701632bd49846be07c6d5bd6da247ffd0e35df0c2c22fea6f51dd56e1dfbc3",
+      "iphone-15_frost_fitted-off": "1bcb6482c32b22aabe2311c1cf23ee1a9bd58eebd2b49c111a1a00489f285f3f",
+      "iphone-15_frost_fitted-on": "1fb197dfdb5a5733104f05c0996059597ecef83a124932b5b17114262db06509",
+      "iphone-15_graphite_empty": "7fa7e508ef4e95ab489fa71c90bdb00b16adcef74afa466aafefc6a284f41469",
+      "iphone-15_graphite_fitted-off": "64dac1d99d7e12450b5e9bf9e68d1a18660aacdc4baa2373ba238fdb31bbeb43",
+      "iphone-15_graphite_fitted-on": "8136039c8cb38927252587dd0eeb8ba89cc82b9b56068869eb2c870725be7ba1",
+      "iphone-15_smoke_empty": "053126cfa184b80430a50f5cff409fd900a5fddd8b28294b64c7ae928ef80f06",
+      "iphone-15_smoke_fitted-off": "5a34498458bf5ae20449ad6be2488cd2cbe6bd2d2855fde304e28d53361bbcc3",
+      "iphone-15_smoke_fitted-on": "0a2215126703f6767222118a5b2f802bafeea84ad659d50bd9850d398ae9e401"
     },
     "variant_bytes": {
-      "iphone-15-plus_clear_empty": 426236,
-      "iphone-15-plus_clear_fitted-off": 2262240,
-      "iphone-15-plus_clear_fitted-on": 2352360,
-      "iphone-15-plus_frost_empty": 426236,
-      "iphone-15-plus_frost_fitted-off": 2262240,
-      "iphone-15-plus_frost_fitted-on": 2352360,
-      "iphone-15-plus_graphite_empty": 425976,
-      "iphone-15-plus_graphite_fitted-off": 2261980,
-      "iphone-15-plus_graphite_fitted-on": 2352100,
-      "iphone-15-plus_smoke_empty": 426232,
-      "iphone-15-plus_smoke_fitted-off": 2262236,
-      "iphone-15-plus_smoke_fitted-on": 2352360,
-      "iphone-15_clear_empty": 426236,
-      "iphone-15_clear_fitted-off": 1478244,
-      "iphone-15_clear_fitted-on": 1569352,
-      "iphone-15_frost_empty": 426236,
-      "iphone-15_frost_fitted-off": 1478240,
-      "iphone-15_frost_fitted-on": 1569352,
-      "iphone-15_graphite_empty": 425976,
-      "iphone-15_graphite_fitted-off": 1477984,
-      "iphone-15_graphite_fitted-on": 1569092,
-      "iphone-15_smoke_empty": 426232,
-      "iphone-15_smoke_fitted-off": 1478240,
-      "iphone-15_smoke_fitted-on": 1569352
-    },
-    "sha256": {
-      "details": "44a0472bdefc88ac25f563cbe8a8f2456cc7c24cef9b7a11f6a02ad5f7df1dd8",
-      "inspection": "0bae12cd584fc03a8bc32e32b232af525a074d118c29f84f7ef560ca66485034",
-      "finishes": "152b597a73d25ec9b6464df4693291f50fb3e9fb9610f92365b1c1aed17a89d7"
+      "iphone-15-plus_clear_empty": 320492,
+      "iphone-15-plus_clear_fitted-off": 2407612,
+      "iphone-15-plus_clear_fitted-on": 2497744,
+      "iphone-15-plus_frost_empty": 320492,
+      "iphone-15-plus_frost_fitted-off": 2407608,
+      "iphone-15-plus_frost_fitted-on": 2497744,
+      "iphone-15-plus_graphite_empty": 320232,
+      "iphone-15-plus_graphite_fitted-off": 2407352,
+      "iphone-15-plus_graphite_fitted-on": 2497484,
+      "iphone-15-plus_smoke_empty": 320488,
+      "iphone-15-plus_smoke_fitted-off": 2407608,
+      "iphone-15-plus_smoke_fitted-on": 2497740,
+      "iphone-15_clear_empty": 312324,
+      "iphone-15_clear_fitted-off": 2039100,
+      "iphone-15_clear_fitted-on": 2129244,
+      "iphone-15_frost_empty": 312324,
+      "iphone-15_frost_fitted-off": 2039100,
+      "iphone-15_frost_fitted-on": 2129244,
+      "iphone-15_graphite_empty": 312064,
+      "iphone-15_graphite_fitted-off": 2038840,
+      "iphone-15_graphite_fitted-on": 2128984,
+      "iphone-15_smoke_empty": 312320,
+      "iphone-15_smoke_fitted-off": 2039096,
+      "iphone-15_smoke_fitted-on": 2129240
     }
   },
   "limitations": [
     "Fit verified against R001/R004 visual proxies, not physical devices or manufacturer accessory tolerances; local dimensions estimated. Only two tested profiles.",
     "Integral button covers and blind inner reliefs are visual geometry; travel, elasticity, force, retention, drop protection, acoustic performance and USB plug accessibility are not certified. SIM tray and phone screws may be covered; no MagSafe.",
     "Renderer approximates dielectric reflection/refraction/scattering; GLB viewers must support KHR transmission/ior/volume. No full global illumination.",
-    "Not a mechanical or print-ready design; no physical simulation. No commercial CAD, logo, or photo copied."
+    "Not a mechanical or print-ready design; no physical simulation. No commercial CAD, logo, or photo copied.",
+    "Optical materials and local dimensions approximate; no mechanical CAD, deformation, actuation/force, physical fit, calibrated optics or RenderStudio integration.",
+    "Dense mesh is comparison-only; eight working fits tested.",
+    "Thin internal-reflection patches, aliasing and frost noise in approximate preview remain; no independent calibrated renderer.",
+    "Fitted GLB size increased because updated canonical phones are more detailed; empty shell reduced."
   ],
-  "candidate_v2": {
-    "status": "review",
-    "source": "model_v2.py",
-    "audit": "audit_fitted.py",
-    "report": "candidate_review.json",
-    "fit_verified": true,
-    "variants_tested": 24,
-    "working_triangles": {
-      "iphone-15": 8992,
-      "iphone-15-plus": 9224
+  "historical_v1": {
+    "id": "R012",
+    "version": "1.0.0",
+    "name": "Parametric smartphone case with covered buttons and individual apertures – visual proxy",
+    "category": "H01",
+    "status": "accepted",
+    "scope": "External visualization and geometric fit to R001/R004 proxy models; not a manufacturing or mechanical design",
+    "model": "model.py",
+    "license": "NOASSERTION",
+    "provenance": {
+      "original_project": "MatteoAq/RenderStudio",
+      "original_blobs": {
+        "geometry.py": "d6902bb18c1d6d23a47474462e19bb39ed695fef",
+        "side_profiles.py": "3865f6e9155e6a3b4109ea889b6d7d06dc81627b",
+        "optics.py": "b5d80e1ddfc0a88325a90d79618eade2baf84c31",
+        "mesh_export.py": "e30143a7a26fac81b02a3a8c34e4eff270128285",
+        "side_geometry.py": "fe11551a2fb8cfefddf7c414bd0583ebeadc8bdd",
+        "assembly.py": "51e6f41531eeab10292866b6860fad36c704837a",
+        "tests/test_side_profiles.py": "75db870077912d652d37d0729c3fbb2900108d33",
+        "tests/test_side_geometry.py": "ab2c9940b0474ae0858738a4dddcbefdf8dba609",
+        "tests/test_assembly.py": "c6b5fbc461706890fc460e63001ff7af75fb3f71"
+      },
+      "shared_sources": [
+        {
+          "path": "../iphone-15/model.py",
+          "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
+        },
+        {
+          "path": "../iphone-15-plus/model.py",
+          "git_blob": "8f05ac8ccb443e38ee906956cd6d595e020b86c1"
+        },
+        {
+          "path": "../iphone-13/model.py",
+          "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
+        },
+        {
+          "path": "../phone-case/model.py",
+          "git_blob": "60d65a4444046d76726cf996546ace6374dac1a0"
+        },
+        {
+          "path": "../phone-case/preview.py",
+          "git_blob": "5bc79cb19515d0bbe1146f4e5e41b0e405671e02"
+        },
+        {
+          "path": "../phone-case/review.py",
+          "git_blob": "ee5dbd83b98f235d006d59795b1dad930a91f4e2"
+        },
+        {
+          "path": "../phone-case/test_model.py",
+          "git_blob": "d9a9996a27ce2556e79323e674b5bf5e19eb0066"
+        }
+      ],
+      "references": [
+        "https://www.spigen.com/products/iphone-15-series-case-ultra-hybrid",
+        "https://www.ringkestore.com/products/iphone-15-case-fusion",
+        "https://www.esrtech.com/en-eu/products/iphone-15-plus-classic-hybrid-case-halolock",
+        "https://casedodo.com/collections/iphone-15-plus-cases/products/iphone-15-plus-magsafe-thin-case",
+        "https://switcheasy.com.tw/products/artist-noir-iphone-15"
+      ],
+      "note": "Independent procedural derivative of R011; side and bottom features aligned to existing R001/R004 geometry. Commercial cases used as visual references, not copied geometry or CAD."
     },
-    "visual_final_pending": true
+    "units": "m",
+    "axis": "Z-up authoring; glTF Y-up, rear +Z",
+    "origin": "phone body centre",
+    "profiles": {
+      "iphone-15": {
+        "phone_profile_mm": {
+          "width": 71.6,
+          "height": 147.6,
+          "depth": 7.8,
+          "corner": 11.1,
+          "camera_x": -17,
+          "camera_y": 55,
+          "camera_width": 34.1,
+          "camera_height": 34.1,
+          "camera_radius": 9.3,
+          "camera_rise": 3.48
+        },
+        "case_bounds_mm": [
+          77,
+          151.9,
+          12.879999999999999
+        ],
+        "material_volume_mm3": 21113.319843,
+        "vertices": 5880,
+        "triangles": 11776,
+        "euler_number": -8,
+        "phone_parts_checked": 54,
+        "details": [
+          {
+            "side": "left",
+            "name": "power",
+            "center": 20.43,
+            "width": 19.5,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "volume up",
+            "center": 27.53,
+            "width": 12.6,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "volume down",
+            "center": 13.33,
+            "width": 12.6,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "mute",
+            "center": 40.97,
+            "width": 8,
+            "height": 3.5,
+            "radius": 1.3,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "USB-C",
+            "center": 0,
+            "width": 12.6,
+            "height": 4,
+            "radius": 1.5,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "microphone",
+            "center": -13.7,
+            "width": 7.3,
+            "height": 2.4,
+            "radius": 1.05,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "speaker",
+            "center": 16.7,
+            "width": 12.3,
+            "height": 2.4,
+            "radius": 1.05,
+            "kind": "hole"
+          }
+        ]
+      },
+      "iphone-15-plus": {
+        "phone_profile_mm": {
+          "width": 77.76,
+          "height": 160.89,
+          "depth": 7.8,
+          "corner": 14.5,
+          "camera_x": -19.695,
+          "camera_y": 61.26,
+          "camera_width": 35.93,
+          "camera_height": 35.93,
+          "camera_radius": 12,
+          "camera_rise": 3.48
+        },
+        "case_bounds_mm": [
+          83.16000000000001,
+          165.19,
+          12.879999999999999
+        ],
+        "material_volume_mm3": 24273.492619,
+        "vertices": 5880,
+        "triangles": 11776,
+        "euler_number": -8,
+        "phone_parts_checked": 100,
+        "details": [
+          {
+            "side": "left",
+            "name": "power",
+            "center": 27.955,
+            "width": 19.5,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "volume up",
+            "center": 35.055,
+            "width": 12.6,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "volume down",
+            "center": 20.855,
+            "width": 12.6,
+            "height": 3.8,
+            "radius": 1.15,
+            "kind": "button"
+          },
+          {
+            "side": "right",
+            "name": "mute",
+            "center": 48.505,
+            "width": 8,
+            "height": 3.5,
+            "radius": 1.3,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "USB-C",
+            "center": 0,
+            "width": 12.6,
+            "height": 4,
+            "radius": 1.5,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "speaker",
+            "center": -17.1,
+            "width": 14.1,
+            "height": 2.4,
+            "radius": 1.05,
+            "kind": "hole"
+          },
+          {
+            "side": "bottom",
+            "name": "microphone",
+            "center": 14.7,
+            "width": 9.8,
+            "height": 2.4,
+            "radius": 1.05,
+            "kind": "hole"
+          }
+        ]
+      }
+    },
+    "parameters_mm": {
+      "wall": 1.5,
+      "back": 1.45,
+      "clearance": 0.65,
+      "rear_gap": 0.24,
+      "lip": 1.05,
+      "lip_inward_overlap_max": 0.26,
+      "camera_clearance": 0.55,
+      "camera_wall": 0.95,
+      "camera_clearance_above_lens": 0.55,
+      "button_rise": 0.55,
+      "button_inner_relief": 0.24,
+      "hole_chamfer": 0.2,
+      "detail_coordinate_convention": "Along side: Y measured upward from centre for left/right; X for bottom; Z=0 at mid-depth. Side names from rear view. Sizes are designed, not measured accessory tolerances."
+    },
+    "materials": {
+      "clear": {
+        "srgb": [
+          255,
+          255,
+          255
+        ],
+        "roughness": 0.075,
+        "transmission": 1,
+        "ior": 1.49,
+        "attenuation_color_linear": [
+          0.97,
+          0.985,
+          0.99
+        ],
+        "attenuation_distance_m": 0.008
+      },
+      "smoke": {
+        "srgb": [
+          255,
+          255,
+          255
+        ],
+        "roughness": 0.12,
+        "transmission": 1,
+        "ior": 1.49,
+        "attenuation_color_linear": [
+          0.34,
+          0.4,
+          0.48
+        ],
+        "attenuation_distance_m": 0.008
+      },
+      "frost": {
+        "srgb": [
+          255,
+          255,
+          255
+        ],
+        "roughness": 0.32,
+        "transmission": 0.93,
+        "ior": 1.49,
+        "attenuation_color_linear": [
+          0.86,
+          0.94,
+          0.98
+        ],
+        "attenuation_distance_m": 0.008
+      },
+      "graphite": {
+        "srgb": [
+          42,
+          48,
+          53
+        ],
+        "roughness": 0.46,
+        "transmission": 0,
+        "ior": 1.49,
+        "attenuation_color_linear": [
+          1,
+          1,
+          1
+        ],
+        "attenuation_distance_m": 0.008
+      }
+    },
+    "metrics": {
+      "parts": 1,
+      "triangles": 11776,
+      "vertices": 5880,
+      "generator_bytes": 6559,
+      "shared_shell_bytes": 10394,
+      "shared_shell_incremental_bytes": 450,
+      "shared_preview_bytes": 8093,
+      "review_bytes": 1866,
+      "test_bytes": 5387,
+      "clear_glb_bytes": 426236,
+      "clear_fitted_glb_bytes": 1569352,
+      "plus_clear_fitted_glb_bytes": 2352360
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "install_qa": "python -m pip install vtk==9.6.2 numba",
+      "generate": "python model.py --profile iphone-15 --finish clear --out exports/case.glb",
+      "generate_fitted": "python model.py --profile iphone-15-plus --finish clear --phone --out exports/plus.glb",
+      "test": "python test_model.py --exports exports/variants",
+      "preview": "python ../phone-case/preview.py exports/case.glb --out renders/clear.png --pattern",
+      "review": "python review.py exports/variants --mode details --out renders"
+    },
+    "qa": {
+      "date": "2026-12-12",
+      "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2, Numba 0.65.1",
+      "geometry": "PASS: one connected watertight consistently wound positive-volume mesh; 5 through openings; 3 integrated raised button crowns with blind interior reliefs; cross-sections verify hole throats, material, lip and camera opening. All USB and acoustic opening projections covered; phone button and mute-pocket convex hulls covered. Eight fit configurations (two profiles, four dimensions each) passed collision and vertex containment checks against 54/100 phone parts. Plus acoustic opening narrowed to fit straight band; outermost hole still fully exposed.",
+      "export": "PASS: 24 variants (2 profiles x 4 finishes x 3 assembly states), PBR normals, optical extensions and round-trip triangle counts, bounds, welded topology. No external textures required.",
+      "determinism": "PASS: byte-identical repeated exports of all 24 variants.",
+      "visual": "PASS for external visual-proxy scope: actual imported GLBs in shared R011 ray preview, six full views of empty/fitted, six macro views of mute switch, volume, power, bottom openings across both profiles; four material previews. Verified appearance of individual openings and raised covers. Dark material has intentionally subtle highlights; optical renderer is approximate.",
+      "previous_models": "PASS: all 24 R011 GLBs regenerated after optional wall_builder hook, SHA256 identical to accepted metadata; no previous phone generator changed.",
+      "variant_sha256": {
+        "iphone-15-plus_clear_empty": "9391947888dfd75ba60378a4712aecfb741c2f7c50622801531a39d9a423102a",
+        "iphone-15-plus_clear_fitted-off": "459fa6500b77058246d4d77255e39cd0b014e30dde7df064ce2d5b2d61be894a",
+        "iphone-15-plus_clear_fitted-on": "720ae0107243e2399c03bfad1cfef694fea77a76a9c92da6d48ab269e16af041",
+        "iphone-15-plus_frost_empty": "134db10344fc38cdf70b1c42aa6e4b52d7bcf70169f2c317d436b567d7e0f4b8",
+        "iphone-15-plus_frost_fitted-off": "d103d9f5e19532bc09083ae8998a2764e47e5f69d4c8ff2281170cc1562b928f",
+        "iphone-15-plus_frost_fitted-on": "4af148de127b395b47a410de7c7ef67d69261864457a8ec8e7f3ca5ef2c518ca",
+        "iphone-15-plus_graphite_empty": "321c8a72465cd8fa02191b486321b57c81cbe42198c9ac7fbea73c530abec070",
+        "iphone-15-plus_graphite_fitted-off": "5c703958cd57f561ae92459cd2ac474aa9390857fa523f5d2b7a75757e6b9186",
+        "iphone-15-plus_graphite_fitted-on": "4b25f932be35f81b8243101c9fc238a698fdc34f6c6e526371c003a0c85a95bf",
+        "iphone-15-plus_smoke_empty": "1f3a3475e509264460b4c9d9462aff105ed8f611b7283d73e4cb1768f29d17d6",
+        "iphone-15-plus_smoke_fitted-off": "98e9cf79937e89d1006acc0f9979497b966fe8fb12012c652b2d12b7c76cff93",
+        "iphone-15-plus_smoke_fitted-on": "c0325e918be361594063aca875072e3872922f1a5d17f5d0454a548363a971c5",
+        "iphone-15_clear_empty": "2eb0256c8967cd3ca15d2a4fe495568e8f927e954b522911fc56c665a1ce04c6",
+        "iphone-15_clear_fitted-off": "197da1fc71c5bce6f57a43fdb57e41957e8d44c48eaac6a8d728ec632aa0e9ee",
+        "iphone-15_clear_fitted-on": "40d73e24938e1094b29f1517b90ad9ed86e0360427a12b1a90f17da0ef99b021",
+        "iphone-15_frost_empty": "66e9b0aaa2ad4582a69235f298f2c9aac962b254ae3f5d7d79c7c401ed27be57",
+        "iphone-15_frost_fitted-off": "1dd6411162cd66683983f4c9fc2cb9150dae32ed7b63cb0b3ee3e8c2c70faa13",
+        "iphone-15_frost_fitted-on": "fb6f2f4cd1e08a435aae0dce9aab09e4023db60eeef674c6478a1e8428efa396",
+        "iphone-15_graphite_empty": "768c2f634c11517def712924522d29087aab05154d7f3d6d27bad7aacdb54521",
+        "iphone-15_graphite_fitted-off": "57d0db98c51dc919445c9d75cbe82844eebbbca4171744d9ab12593381554ee3",
+        "iphone-15_graphite_fitted-on": "ab56430e53b7775c2502c8b8e5a0f1b116fe9710fe7a0245046c7fe267d3bbef",
+        "iphone-15_smoke_empty": "ed94cf44b59e0d1d1fb0413f33f8d911278c13127c6f85644a1be769c7a88d67",
+        "iphone-15_smoke_fitted-off": "2408f40837243ac94a5e6f1d14a48b1c40b8deec2910cc2863608cbf29f737e4",
+        "iphone-15_smoke_fitted-on": "b10d732f5b9dd2c906538e832ee1d3932b3f9eb9450346162d08b981369b3f9e"
+      },
+      "variant_bytes": {
+        "iphone-15-plus_clear_empty": 426236,
+        "iphone-15-plus_clear_fitted-off": 2262240,
+        "iphone-15-plus_clear_fitted-on": 2352360,
+        "iphone-15-plus_frost_empty": 426236,
+        "iphone-15-plus_frost_fitted-off": 2262240,
+        "iphone-15-plus_frost_fitted-on": 2352360,
+        "iphone-15-plus_graphite_empty": 425976,
+        "iphone-15-plus_graphite_fitted-off": 2261980,
+        "iphone-15-plus_graphite_fitted-on": 2352100,
+        "iphone-15-plus_smoke_empty": 426232,
+        "iphone-15-plus_smoke_fitted-off": 2262236,
+        "iphone-15-plus_smoke_fitted-on": 2352360,
+        "iphone-15_clear_empty": 426236,
+        "iphone-15_clear_fitted-off": 1478244,
+        "iphone-15_clear_fitted-on": 1569352,
+        "iphone-15_frost_empty": 426236,
+        "iphone-15_frost_fitted-off": 1478240,
+        "iphone-15_frost_fitted-on": 1569352,
+        "iphone-15_graphite_empty": 425976,
+        "iphone-15_graphite_fitted-off": 1477984,
+        "iphone-15_graphite_fitted-on": 1569092,
+        "iphone-15_smoke_empty": 426232,
+        "iphone-15_smoke_fitted-off": 1478240,
+        "iphone-15_smoke_fitted-on": 1569352
+      },
+      "sha256": {
+        "details": "44a0472bdefc88ac25f563cbe8a8f2456cc7c24cef9b7a11f6a02ad5f7df1dd8",
+        "inspection": "0bae12cd584fc03a8bc32e32b232af525a074d118c29f84f7ef560ca66485034",
+        "finishes": "152b597a73d25ec9b6464df4693291f50fb3e9fb9610f92365b1c1aed17a89d7"
+      }
+    },
+    "limitations": [
+      "Fit verified against R001/R004 visual proxies, not physical devices or manufacturer accessory tolerances; local dimensions estimated. Only two tested profiles.",
+      "Integral button covers and blind inner reliefs are visual geometry; travel, elasticity, force, retention, drop protection, acoustic performance and USB plug accessibility are not certified. SIM tray and phone screws may be covered; no MagSafe.",
+      "Renderer approximates dielectric reflection/refraction/scattering; GLB viewers must support KHR transmission/ior/volume. No full global illumination.",
+      "Not a mechanical or print-ready design; no physical simulation. No commercial CAD, logo, or photo copied."
+    ]
   }
 }
