@@ -1,12 +1,12 @@
 {
   "id": "R009C",
   "parent_catalog_id": "R009",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "name": "Samsung Galaxy S24 Ultra – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -16,28 +16,24 @@
     },
     "shared_sources": [
       {
+        "path": "../galaxy-s24/model_v2.py",
+        "git_blob": "9c59edbce53cc205b2b472c3139c82100248b5e1"
+      },
+      {
         "path": "../galaxy-s24/model.py",
         "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
-      },
-      {
-        "path": "../galaxy-s24/preview.py",
-        "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
-      },
-      {
-        "path": "../iphone-15/model.py",
-        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
       },
       {
         "path": "../iphone-13/model.py",
         "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
       },
       {
-        "path": "../iphone-15/pbr_preview.py",
-        "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
+        "path": "../iphone-15/model.py",
+        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
       },
       {
-        "path": "../iphone-17/material_preview.py",
-        "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+        "path": "../iphone-15/audit_preview.py",
+        "git_blob": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
       }
     ],
     "references": [
@@ -49,7 +45,9 @@
       "https://www.notebookcheck.net/Samsung-Galaxy-S24-Ultra-review-The-ultimate-smartphone-becomes-an-AI-smartphone.809187.0.html",
       "https://gigazine.net/gsc_news/en/20240302-samsung-galaxy-s24-ultra-exterior/",
       "https://www.engadget.com/samsung-galaxy-s24-ultra-hands-on-a-fresh-titanium-frame-combined-with-a-big-bet-on-ai-180050005.html",
-      "https://reboxed.co/products/samsung-galaxy-s24-ultra-1tb"
+      "https://reboxed.co/products/samsung-galaxy-s24-ultra-1tb",
+      "https://es.wired.com/articulos/samsung-galaxy-s24-ultra-con-galaxy-ai-precio-y-fecha-de-lanzamiento",
+      "https://post.m.smzdm.com/p/a5xmn393/"
     ],
     "note": "Independent procedural reconstruction, manufacturer envelope and S Pen dimensions; local details estimated from public photography and the visually inspected manual pages 5–6. No copied CAD, brand logo, photographs or official wallpaper."
   },
@@ -157,6 +155,12 @@
         -13.4,
         -19.2
       ]
+    },
+    "controls": {
+      "depth": 0.28,
+      "width": 2.38,
+      "length_allowance": 0.26,
+      "radius": 1.04
     }
   },
   "parameters": {
@@ -179,84 +183,341 @@
     }
   },
   "metrics": {
-    "parts": 105,
-    "triangles": 94696,
-    "generator_bytes": 12268,
-    "test_bytes": 6072,
-    "preview_bytes": 4127,
-    "shared_family_bytes": 13946,
-    "glb_titanium_gray_off_bytes": 3107560,
-    "glb_titanium_gray_on_bytes": 3216192,
-    "shared_ultra_incremental_bytes": 602
+    "parts": 82,
+    "triangles": 68648,
+    "dense_triangles": 196064,
+    "historical_triangles": 94696,
+    "vertices_glb": 55950,
+    "generator_bytes": 12952,
+    "test_bytes": 6893,
+    "preview_bytes": 3009,
+    "glb_titanium_gray_off_bytes": 2345456,
+    "glb_titanium_gray_on_bytes": 2454084,
+    "decoded_rgba8_off_bytes": 131072,
+    "decoded_rgba8_on_bytes": 3126272
   },
   "commands": {
-    "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model.py --color titanium-gray --screen on --out exports/galaxy-s24-ultra.glb",
-    "test": "python test_model.py --exports exports/variants",
-    "preview": "python -m pip install vtk==9.6.2 && python preview.py exports/galaxy-s24-ultra.glb --out renders/on",
-    "materials": "python preview.py exports/galaxy-s24-ultra.glb --out renders/materials --mode materials",
-    "palette": "python preview.py exports/variants --out renders/palette --mode palette",
-    "pen": "python preview.py exports/galaxy-s24-ultra.glb --out renders/pen --mode pen"
+    "install": "python -m pip install -r ../iphone-15/requirements.txt && python -m pip install vtk==9.6.2",
+    "generate": "python model_v2.py --color titanium-gray --screen on --out exports/galaxy-s24-ultra.glb",
+    "test": "python test_v2.py --exports exports/variants",
+    "preview": "python audit_preview_ultra.py exports/galaxy-s24-ultra.glb --out renders/soft --rig soft",
+    "contrast": "python audit_preview_ultra.py exports/galaxy-s24-ultra.glb --out renders/contrast --rig contrast",
+    "pen": "python audit_preview_ultra.py exports/galaxy-s24-ultra.glb --out renders/pen --pen",
+    "dense": "python model_v2.py --dense --out exports/dense.glb",
+    "optimization": "python audit_optimization.py --out optimization-data.json"
   },
   "qa": {
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
-    "geometry": "PASS: 105 separate watertight consistently wound positive-volume meshes; finite and nondegenerate faces; measured nominal body; four independent cameras and laser AF; seven real blind pockets in one connected frame including 105.1 mm pen channel; all five S Pen components fit channel cross-section and manufacturer envelope; disjoint front surfaces, round selfie aperture, perforated speaker and SIM eject aperture; antenna strips clear of openings and corners. Local dimensions estimated.",
-    "export": "PASS: 14 variants, PBR materials, normals, independently mapped procedural optical coating on four meshes and display UV for on, round-trip extents/triangles and topology after welding split normal seams.",
-    "determinism": "PASS: byte-identical repeated exports of all fourteen combinations.",
-    "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK; nine views gray on/off, rear and front perspectives of seven colors, top and bottom macro views, broad and softbox lighting, camera macro, seated/25 mm ejected/detached pen from the same GLB nodes. Corrected flat blue lens centers, internal optical profiles, coating tint, and optical ring clearances; final sheets opened. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
-    "previous_models": "No previous source files modified. Shared dependencies checked against existing Git blob hashes.",
+    "geometry": "PASS: 82 watertight positive-volume meshes; 9 real blind pockets, 25-hole earpiece; nominal body, optical positions and five pen components, 105.1 mm channel, GLB round-trip and finite nondegenerate faces.",
+    "export": "PASS: 14 variants, 34/35 materials, 82 primitives, 2/4 texture references, all embedded images decoded, UV and unit normals verified. All 14 dense/optimized material, texture and topology definitions match.",
+    "determinism": "PASS: each final variant exported twice byte-identically; all 14 historical SHA-256 reproduced.",
+    "visual": "PASS: 30 matched artistic pairs, 20 matched optimization pairs, 84 color frames, 3 S Pen positions; final views and macro sheets inspected; rejected 59960 and 67088 due to optical banding, restored meridian sampling.",
     "variant_sha256": {
-      "titanium-black_off": "4734aa4f398b3a70dec92fa3015df0b7adc55678254ba37449948995deec99ed",
-      "titanium-black_on": "a31c660594be73914eabbc0a89ac01232060bfbbff379048995a434f9b257eb4",
-      "titanium-blue_off": "49d1f9951b9edcd65be301c3d90e69b0d5d2fcd1cc5676c95b727059d0302b88",
-      "titanium-blue_on": "e85db728e9d3f8dbf1fdcd6b4893ce891d95797a6474a2768d5f6e79fcc95af6",
-      "titanium-gray_off": "63db0862f3e7bee2f27d8d0aaed2f94d1e1cd7c24c249f82e33266bb21209057",
-      "titanium-gray_on": "fc2b5036443682f344d3995f59a2f3a735fe4926d9ab552a4e66ef577943eaa1",
-      "titanium-green_off": "855e5263c42f2cef05a02a3cf56da57de4c78d5d56a1f3a29fbfde02c2ac9c1f",
-      "titanium-green_on": "81eefe72c7de404bcb3fe26c9293cb626f331b56e8f8465da7fd00ce31fa901d",
-      "titanium-orange_off": "2221d263b583c1d06c6db274eb63295ba67eceb0124d6076c66f45cae363d1b5",
-      "titanium-orange_on": "39db94e78b51deeeb3f37db4aeb18c8f80fc42ca8e536e7740f97bd23987ef86",
-      "titanium-violet_off": "bd2c5dad2904342bd0be0b2c095e79739197221164d78e98ae3993f7cacaebaa",
-      "titanium-violet_on": "54a5b96d8a8f8606d7eca978a649d14476320ce8760620721b6574404066cb48",
-      "titanium-yellow_off": "4e7f1a3960822d28674a12295d8ff081353b7cd480e364b4ef98119cc7917533",
-      "titanium-yellow_on": "e5df49a5ca48026d5839154aa7e35202fb0feba8bf8352735b88d773cf727424"
+      "titanium-black_off": "3748e935cc3e49cb6946648d0bc2eb12199f28501b4a99623f5557a17a7fd469",
+      "titanium-black_on": "3e5bec25ec3fa82d34e74c526909d63dfab2e7680381cf8a98c587143eb9aad1",
+      "titanium-blue_off": "b1e02cc5c1801639ed65de8de1c23a5805c4e213f2de82ac020ec030b691e8ac",
+      "titanium-blue_on": "e8cd6a5933cc127f595e9ab7014c6ad1be55d7a9f01574b36157e52bf8b8b714",
+      "titanium-gray_off": "f60110cd891b1b2484a8b694f16298d0f0339707f6982a20cac1fe72f40eace5",
+      "titanium-gray_on": "9db55b51a1d6a37fc0ff2e07c43b7dd2e1c8ebf316b76bfa2e56e0bc4a862272",
+      "titanium-green_off": "4c23b11f1085a8e150156176f0ff570e4c74de1d02540b8e3d0dd5bbf1c019b5",
+      "titanium-green_on": "8c61a82e3cda20832f652ed9333fa6e52efaae4f071533881cbb425a0c7ce2c0",
+      "titanium-orange_off": "bd284a7fc8453b33fcebfcaa4dff42a678c45238c6bd2607b5982090280f0fee",
+      "titanium-orange_on": "4363dcffbfec4502d6335f984930f8915f83b93f20647ec2006657a12534860c",
+      "titanium-violet_off": "5e83daacfa23aba9dc50fd4acf89b25fe0cd3f9ec7c17736240767c45c242aa9",
+      "titanium-violet_on": "144ad7576a25bf19adf66e1b31844fe108729172555de8a8f9b46e43fcf22ae0",
+      "titanium-yellow_off": "3950fdbd9d334ed3f6594b2a1367d09c96598a30e4ab32e5e856b5d66609c5e5",
+      "titanium-yellow_on": "f491aed6bcf06f7bf0f9e240c8c0d56180a19875efeb2fc2d584f84b5c788754"
     },
     "variant_bytes": {
-      "titanium-black_off": 3107552,
-      "titanium-black_on": 3200656,
-      "titanium-blue_off": 3107576,
-      "titanium-blue_on": 3220436,
-      "titanium-gray_off": 3107560,
-      "titanium-gray_on": 3216192,
-      "titanium-green_off": 3107576,
-      "titanium-green_on": 3217492,
-      "titanium-orange_off": 3107572,
-      "titanium-orange_on": 3220284,
-      "titanium-violet_off": 3107552,
-      "titanium-violet_on": 3216352,
-      "titanium-yellow_off": 3107548,
-      "titanium-yellow_on": 3221088
+      "titanium-black_off": 2345484,
+      "titanium-black_on": 2438580,
+      "titanium-blue_off": 2345468,
+      "titanium-blue_on": 2458324,
+      "titanium-gray_off": 2345456,
+      "titanium-gray_on": 2454084,
+      "titanium-green_off": 2345472,
+      "titanium-green_on": 2455384,
+      "titanium-orange_off": 2345472,
+      "titanium-orange_on": 2458176,
+      "titanium-violet_off": 2345452,
+      "titanium-violet_on": 2454244,
+      "titanium-yellow_off": 2345452,
+      "titanium-yellow_on": 2458988
     },
-    "sha256": {
-      "gray_off_glb": "63db0862f3e7bee2f27d8d0aaed2f94d1e1cd7c24c249f82e33266bb21209057",
-      "gray_on_glb": "fc2b5036443682f344d3995f59a2f3a735fe4926d9ab552a4e66ef577943eaa1",
-      "gray_off_contact_sheet": "1cd6b75aab5d7b9c3e3281ba9c93c768a2154cdf6cd5fea8a4faaaee0131dae7",
-      "gray_on_contact_sheet": "244c9ce72db39aff2b4ae4f491554aee3444e20aa894bf351603f14670060939",
-      "colors_contact_sheet": "74042e4dee61009bd7412e234642c5ebad9c55f2fcfa0f134f6debbae6679269",
-      "edge_contact_sheet": "f416612e1d133f073a4c8467e676a544969f545ab158db2dde139d30083fd6d0",
-      "material_contact_sheet": "1e1b1f27be0d975962dd0152c74d72a5a7b0bad8760027d9a105661319a4bf9b",
-      "camera_macro": "ccf44df71e6c5a6046377d98402c6929533895068c64ac76ab69efb5d3a9b819",
-      "pen_macro": "5a0542c22081f74ca45e67d9a2d8c39323f94780926013ef1fb8a7235b64a24a",
-      "pen_inspection": "49665403d8daad2b665d8bca442e4a56d538967c0905182a9bfdd7198d7c604e"
-    },
-    "regression": "PASS: all fourteen previously accepted R009C GLB SHA-256 values reproduced after R010C shared Ultra profile parameterization."
+    "optimization_report": "optimization_report.json",
+    "max_sample_mm": 0.0070784517918737805,
+    "sample_count": 1120320,
+    "historical_generators": "unchanged; historical S24 Ultra v1 is still used by S25 Ultra v1; isolated v2 S24 module does not mutate other imports"
   },
   "limitations": [
     "Nominal phone and S Pen dimensions manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from photography. No factory CAD or calibration data.",
     "International Sub6 layout without mmWave window; no logo, official wallpaper, internal electronic components, optical transmission, certified tolerances, animation or game LOD.",
     "Pen channel is blind visual geometry, not functional retention hardware; pen nib and button geometry approximate. USB contacts simplified; antenna and button seams visual skins.",
     "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
-    "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
-  ]
+    "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed.",
+    "Optics opaque visual proxy; small specular differences and aliasing remain. FPS, case fit and integration not tested. Budget 68,648 triangles intentionally exceeds macro guideline by 14.41% to maintain smooth optical highlight."
+  ],
+  "historical_v1": {
+    "id": "R009C",
+    "parent_catalog_id": "R009",
+    "version": "1.0.1",
+    "name": "Samsung Galaxy S24 Ultra – procedural visual proxy",
+    "category": "H01",
+    "status": "accepted",
+    "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+    "model": "model.py",
+    "license": "NOASSERTION",
+    "provenance": {
+      "original_project": "MatteoAq/RenderStudio",
+      "original_blobs": {
+        "phone_model.py": "e954a43fdfc66e99c85f75956ce26ab1dd1ec376",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+      },
+      "shared_sources": [
+        {
+          "path": "../galaxy-s24/model.py",
+          "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+        },
+        {
+          "path": "../galaxy-s24/preview.py",
+          "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
+        },
+        {
+          "path": "../iphone-15/model.py",
+          "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2"
+        },
+        {
+          "path": "../iphone-13/model.py",
+          "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51"
+        },
+        {
+          "path": "../iphone-15/pbr_preview.py",
+          "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
+        },
+        {
+          "path": "../iphone-17/material_preview.py",
+          "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+        }
+      ],
+      "references": [
+        "https://api.samsungmobilepress.com/media-assets/galaxy-s24-ultra?tab=specs",
+        "https://www.samsung.com/ph/smartphones/galaxy-s24-ultra/specs/",
+        "https://www.samsung.com/ca/smartphones/galaxy-s24-ultra/",
+        "https://www.samsung.com/uk/mobile-accessories/s-pen-for-galaxy-s24-ultra-gray-ej-ps928bjegeu/",
+        "https://www.galaxys24userguide.com/wp-content/uploads/pdf/rev1/SM-S92X-EU-UU-rev-1-English.pdf",
+        "https://www.notebookcheck.net/Samsung-Galaxy-S24-Ultra-review-The-ultimate-smartphone-becomes-an-AI-smartphone.809187.0.html",
+        "https://gigazine.net/gsc_news/en/20240302-samsung-galaxy-s24-ultra-exterior/",
+        "https://www.engadget.com/samsung-galaxy-s24-ultra-hands-on-a-fresh-titanium-frame-combined-with-a-big-bet-on-ai-180050005.html",
+        "https://reboxed.co/products/samsung-galaxy-s24-ultra-1tb"
+      ],
+      "note": "Independent procedural reconstruction, manufacturer envelope and S Pen dimensions; local details estimated from public photography and the visually inspected manual pages 5–6. No copied CAD, brand logo, photographs or official wallpaper."
+    },
+    "units": "m",
+    "axis": "Z-up authoring; glTF Y-up, rear +Z",
+    "origin": "body centre",
+    "body_mm": {
+      "width": 79.0,
+      "height": 162.3,
+      "depth": 8.6,
+      "corner_radius_approx": 2.2
+    },
+    "active_display_approximate_mm": [
+      72.6,
+      157.3
+    ],
+    "camera_approximate_mm": {
+      "large_rim_diameter": 15.3,
+      "large_rim_protrusion": 2.08,
+      "large_centres_from_top_left": [
+        [
+          14.9,
+          13.7
+        ],
+        [
+          14.9,
+          33.2
+        ],
+        [
+          14.9,
+          52.7
+        ]
+      ],
+      "small_camera_center_from_top_left": [
+        31.2,
+        33.2
+      ],
+      "small_rim_diameter": 7.88,
+      "small_rim_protrusion": 0.94,
+      "laser_af_center_from_top_left": [
+        31.2,
+        13.7
+      ],
+      "laser_af_rim_diameter": 7.88,
+      "laser_af_protrusion": 0.49,
+      "flash_center_from_top_left": [
+        31.2,
+        23.45
+      ],
+      "flash_diameter": 4.08,
+      "periscope_pupil_mm": [
+        4.55,
+        5.65
+      ],
+      "rear_microphone_center_from_top_left": [
+        23.2,
+        13.7
+      ],
+      "selfie_center_from_top": 5.0,
+      "selfie_aperture_diameter": 3.4
+    },
+    "s_pen_mm": {
+      "manufacturer_envelope": [
+        5.8,
+        104.6,
+        4.35
+      ],
+      "separate_meshes": 5,
+      "channel_approximate_width_height": [
+        6.1,
+        4.65
+      ],
+      "channel_approximate_depth": 105.1,
+      "channel_rear_x": 32.3,
+      "seated_cap": "flush",
+      "preview_positions": "seated; 25 mm ejected; fully detached (QA copies only)"
+    },
+    "pockets_approximate_mm": {
+      "usb_c": {
+        "width": 9.0,
+        "height": 2.7,
+        "depth": 2.1
+      },
+      "speaker": {
+        "width": 10.5,
+        "height": 1.2,
+        "depth": 1.25,
+        "rear_x": 16.5
+      },
+      "sim": {
+        "width": 16,
+        "height": 2.8,
+        "depth": 0.44,
+        "rear_x": -19.5
+      },
+      "bottom_microphone": {
+        "diameter": 1.26,
+        "depth": 0.85,
+        "rear_x": -8.05
+      },
+      "top_holes": {
+        "diameter": 1.12,
+        "depth": 0.85,
+        "rear_x": [
+          -13.4,
+          -19.2
+        ]
+      }
+    },
+    "parameters": {
+      "color": [
+        "titanium-gray",
+        "titanium-black",
+        "titanium-violet",
+        "titanium-yellow",
+        "titanium-blue",
+        "titanium-green",
+        "titanium-orange"
+      ],
+      "screen": [
+        "off",
+        "on"
+      ],
+      "default": {
+        "color": "titanium-gray",
+        "screen": "off"
+      }
+    },
+    "metrics": {
+      "parts": 105,
+      "triangles": 94696,
+      "generator_bytes": 12268,
+      "test_bytes": 6072,
+      "preview_bytes": 4127,
+      "shared_family_bytes": 13946,
+      "glb_titanium_gray_off_bytes": 3107560,
+      "glb_titanium_gray_on_bytes": 3216192,
+      "shared_ultra_incremental_bytes": 602
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "generate": "python model.py --color titanium-gray --screen on --out exports/galaxy-s24-ultra.glb",
+      "test": "python test_model.py --exports exports/variants",
+      "preview": "python -m pip install vtk==9.6.2 && python preview.py exports/galaxy-s24-ultra.glb --out renders/on",
+      "materials": "python preview.py exports/galaxy-s24-ultra.glb --out renders/materials --mode materials",
+      "palette": "python preview.py exports/variants --out renders/palette --mode palette",
+      "pen": "python preview.py exports/galaxy-s24-ultra.glb --out renders/pen --mode pen"
+    },
+    "qa": {
+      "date": "2026-12-12",
+      "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+      "geometry": "PASS: 105 separate watertight consistently wound positive-volume meshes; finite and nondegenerate faces; measured nominal body; four independent cameras and laser AF; seven real blind pockets in one connected frame including 105.1 mm pen channel; all five S Pen components fit channel cross-section and manufacturer envelope; disjoint front surfaces, round selfie aperture, perforated speaker and SIM eject aperture; antenna strips clear of openings and corners. Local dimensions estimated.",
+      "export": "PASS: 14 variants, PBR materials, normals, independently mapped procedural optical coating on four meshes and display UV for on, round-trip extents/triangles and topology after welding split normal seams.",
+      "determinism": "PASS: byte-identical repeated exports of all fourteen combinations.",
+      "visual": "PASS for external visual-proxy scope: actual imported GLBs in VTK; nine views gray on/off, rear and front perspectives of seven colors, top and bottom macro views, broad and softbox lighting, camera macro, seated/25 mm ejected/detached pen from the same GLB nodes. Corrected flat blue lens centers, internal optical profiles, coating tint, and optical ring clearances; final sheets opened. Minor optical edge aliasing and non-photoreal optics remain; offscreen render completed despite X server warning.",
+      "previous_models": "No previous source files modified. Shared dependencies checked against existing Git blob hashes.",
+      "variant_sha256": {
+        "titanium-black_off": "4734aa4f398b3a70dec92fa3015df0b7adc55678254ba37449948995deec99ed",
+        "titanium-black_on": "a31c660594be73914eabbc0a89ac01232060bfbbff379048995a434f9b257eb4",
+        "titanium-blue_off": "49d1f9951b9edcd65be301c3d90e69b0d5d2fcd1cc5676c95b727059d0302b88",
+        "titanium-blue_on": "e85db728e9d3f8dbf1fdcd6b4893ce891d95797a6474a2768d5f6e79fcc95af6",
+        "titanium-gray_off": "63db0862f3e7bee2f27d8d0aaed2f94d1e1cd7c24c249f82e33266bb21209057",
+        "titanium-gray_on": "fc2b5036443682f344d3995f59a2f3a735fe4926d9ab552a4e66ef577943eaa1",
+        "titanium-green_off": "855e5263c42f2cef05a02a3cf56da57de4c78d5d56a1f3a29fbfde02c2ac9c1f",
+        "titanium-green_on": "81eefe72c7de404bcb3fe26c9293cb626f331b56e8f8465da7fd00ce31fa901d",
+        "titanium-orange_off": "2221d263b583c1d06c6db274eb63295ba67eceb0124d6076c66f45cae363d1b5",
+        "titanium-orange_on": "39db94e78b51deeeb3f37db4aeb18c8f80fc42ca8e536e7740f97bd23987ef86",
+        "titanium-violet_off": "bd2c5dad2904342bd0be0b2c095e79739197221164d78e98ae3993f7cacaebaa",
+        "titanium-violet_on": "54a5b96d8a8f8606d7eca978a649d14476320ce8760620721b6574404066cb48",
+        "titanium-yellow_off": "4e7f1a3960822d28674a12295d8ff081353b7cd480e364b4ef98119cc7917533",
+        "titanium-yellow_on": "e5df49a5ca48026d5839154aa7e35202fb0feba8bf8352735b88d773cf727424"
+      },
+      "variant_bytes": {
+        "titanium-black_off": 3107552,
+        "titanium-black_on": 3200656,
+        "titanium-blue_off": 3107576,
+        "titanium-blue_on": 3220436,
+        "titanium-gray_off": 3107560,
+        "titanium-gray_on": 3216192,
+        "titanium-green_off": 3107576,
+        "titanium-green_on": 3217492,
+        "titanium-orange_off": 3107572,
+        "titanium-orange_on": 3220284,
+        "titanium-violet_off": 3107552,
+        "titanium-violet_on": 3216352,
+        "titanium-yellow_off": 3107548,
+        "titanium-yellow_on": 3221088
+      },
+      "sha256": {
+        "gray_off_glb": "63db0862f3e7bee2f27d8d0aaed2f94d1e1cd7c24c249f82e33266bb21209057",
+        "gray_on_glb": "fc2b5036443682f344d3995f59a2f3a735fe4926d9ab552a4e66ef577943eaa1",
+        "gray_off_contact_sheet": "1cd6b75aab5d7b9c3e3281ba9c93c768a2154cdf6cd5fea8a4faaaee0131dae7",
+        "gray_on_contact_sheet": "244c9ce72db39aff2b4ae4f491554aee3444e20aa894bf351603f14670060939",
+        "colors_contact_sheet": "74042e4dee61009bd7412e234642c5ebad9c55f2fcfa0f134f6debbae6679269",
+        "edge_contact_sheet": "f416612e1d133f073a4c8467e676a544969f545ab158db2dde139d30083fd6d0",
+        "material_contact_sheet": "1e1b1f27be0d975962dd0152c74d72a5a7b0bad8760027d9a105661319a4bf9b",
+        "camera_macro": "ccf44df71e6c5a6046377d98402c6929533895068c64ac76ab69efb5d3a9b819",
+        "pen_macro": "5a0542c22081f74ca45e67d9a2d8c39323f94780926013ef1fb8a7235b64a24a",
+        "pen_inspection": "49665403d8daad2b665d8bca442e4a56d538967c0905182a9bfdd7198d7c604e"
+      },
+      "regression": "PASS: all fourteen previously accepted R009C GLB SHA-256 values reproduced after R010C shared Ultra profile parameterization."
+    },
+    "limitations": [
+      "Nominal phone and S Pen dimensions manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from photography. No factory CAD or calibration data.",
+      "International Sub6 layout without mmWave window; no logo, official wallpaper, internal electronic components, optical transmission, certified tolerances, animation or game LOD.",
+      "Pen channel is blind visual geometry, not functional retention hardware; pen nib and button geometry approximate. USB contacts simplified; antenna and button seams visual skins.",
+      "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+      "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
+    ]
+  }
 }
