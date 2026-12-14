@@ -1,0 +1,47 @@
+{
+  "status": "review",
+  "date": "2026-12-14",
+  "source_blobs": {
+    "model_v2": "eac94dfdf9d6e9e64dbdb87d93b52b96a0c92f78",
+    "optics_v2": "d35dcbdbc6671eb747b1e110f91849445109fd4a",
+    "test_v2": "87c4a4b03fe7ff69a891c5847ff7126388ea4f94",
+    "s24_v2": "9c59edbce53cc205b2b472c3139c82100248b5e1"
+  },
+  "metrics": {
+    "parts": 66,
+    "historical_triangles": 83964,
+    "dense_triangles": 239996,
+    "optimized_triangles": 56780,
+    "navy_on_dense_glb_bytes": 6861508,
+    "navy_on_optimized_glb_bytes": 2226936,
+    "navy_off_optimized_glb_bytes": 2106520
+  },
+  "tests": {
+    "final_variant_count": 14,
+    "determinism": "PASS, each configuration generated twice",
+    "geometry_roundtrip": "PASS: physical recesses, closed parts, scale, material and UV presence, round-trip",
+    "s24_control_sha256": "2646f4cae2b67023a04c72754cd479e8210ee50d878ca957b773ef0a515e99cb",
+    "historical_v1_exports_reproduced": false
+  },
+  "comparison": {
+    "color": "navy",
+    "screen": "on",
+    "views_per_rig": 14,
+    "rigs": [
+      "soft",
+      "contrast"
+    ],
+    "resolution": [
+      640,
+      800
+    ],
+    "soft_max_mean_abs_rgb_8bit": 0.09630403645833334,
+    "contrast_max_mean_abs_rgb_8bit": 0.20919140625,
+    "visual": "Both matched contact sheets opened. Silhouette and ports preserved. Contrast macro shows different specular bands on the optical cone; edge highlights still need close inspection. Do not mark accepted."
+  },
+  "pending": [
+    "Improve optical highlight profile and inspect updated glass-frame seam in macro",
+    "Final palette renders, historical v1 comparison, sampled geometric deviation and full material/texture metrics",
+    "Repeat matching tests and rendered audit after geometry revisions"
+  ]
+}
