@@ -40,7 +40,7 @@ def camera_profiles(pupil, *, dense=False):
         'black crown': [(5.42,1.48),(7.10,1.48),(7.20,1.53),(7.18,1.65),(7.10,1.75),(6.98,1.82),(6.86,1.85),(5.66,1.85),(5.51,1.80),(5.42,1.70)],
         'optical backing': [(0,.50),(5.9,.50),(5.9,.64),(0,.64)],
         'optical stack': [(shoulder,.64),(outer,.64)] + curve(well),
-        'inner optical cone': [(pupil,.64),(shoulder,.64)] + curve(cone),
+        'inner optical cone': [(pupil,.64),(shoulder,.64)] + curve(cone,.0006),
         'convex pupil': [(0,.64),(pupil,.64)] + curve(dome,.0018),
     }
 
