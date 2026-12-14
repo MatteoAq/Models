@@ -1,0 +1,101 @@
+{
+  "id": "R016",
+  "version": "1.0.0",
+  "name": "Faceted prism",
+  "name_ru": "Гранёная призма",
+  "category": "Игровые ресурсы / кристаллы",
+  "status": "accepted",
+  "scope": "Standalone stylized 2D resource; not a 3D gem or physically simulated optical model.",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "center": [
+    32,
+    32
+  ],
+  "base_color": "#52e6ff",
+  "tags": [
+    "2D",
+    "vector",
+    "stylized",
+    "game",
+    "crystal",
+    "gem"
+  ],
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/componentIcon(3)",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "components.go": "bdb4ea37655bbf85cafc09d8020124bc8788cea2",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://healing-sounds.com/products/blue-smelting-quartz-double-terminated-point-3in",
+      "https://vivescortadaimport.com/biterminados/16844-biterminado-de-cuarzo-azul.html",
+      "https://www.gia.edu/aquamarine/buyers-guide",
+      "https://majestic-quartz.com/product/double-terminated-quartz-wand-2/"
+    ],
+    "note": "Independent stylized redrawing retaining the original cyan, double-pointed six-vertex silhouette. Commercial photographs used as visual references only; no embedded or copied art."
+  },
+  "metrics": {
+    "svg_bytes": 4314,
+    "vector_paths": 20,
+    "elements": 69,
+    "major_facets": 9,
+    "test_bytes": 6253,
+    "family_test_bytes": 2913
+  },
+  "commands": {
+    "install": "python -m pip install -r requirements.txt",
+    "test": "python test_model.py --out qa --before initial.svg",
+    "family": "python family_review.py --out qa",
+    "export_png": "inkscape model.svg --export-type=png --export-filename=prism.png --export-width=64 --export-height=64"
+  },
+  "qa": {
+    "date": "2026-12-14",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256,
+      640
+    ],
+    "renderer_checks": 21,
+    "connected_silhouette": true,
+    "facet_gap_area": 0,
+    "facet_overlap_area": 0,
+    "chromium_max_mean_premult_delta": 1.7916070942265796,
+    "chromium_min_silhouette_iou": 0.9790794979079498,
+    "inkscape_max_mean_premult_delta": 0.03234803921568627,
+    "family_max_silhouette_iou": 0.8789473684210526,
+    "family_min_mean_grayscale_delta": 20.645833333333332,
+    "review": "Initial 640 px macro revealed thick nearly uniform edge highlights and an inset-looking rectangular central reflection. Final revision uses tapered edge ribbons and reflections meeting shared facet boundaries. Actual before/after macro and final render inspected. Nine main facets tile the silhouette exactly; no detached shapes, gaps or overlaps in the base geometry. All three size backgrounds and source-glyph approximation inspected, all six family sheets opened. At 20–24 px the pointed outline and light/dark facets read; at 12 px fine reflections merge. Some silhouette similarity to substrate (maximum IoU .879); monochrome distinguishes primarily by vertex shape and lighting, not hue. Refraction deliberately stylized, no calibrated physical tracing.",
+    "report": "qa_report.json",
+    "tested_git_blobs": {
+      "model.svg": "3e28e6c234524f00d435fda92ab65e7ed9f90ecc",
+      "initial.svg": "66418e4c4545e5f1e47e6d15a59f102a3c5efb13",
+      "source_fixture.svg": "37ec27c583f6ab20ab4e1d9cb621da61dcee74b7",
+      "test_model.py": "8e262e3489541110d2c48d704ede2952c92f8ace",
+      "family_review.py": "51fa0ccd47d0c102e1cd0aaca073c3ffa0d1b674"
+    },
+    "sha256": "7a56bc119c578837de1e6fd02c77b644f6bcfe589481fd9b992d594da9e8ca6b"
+  },
+  "limitations": [
+    "2D SVG only; triangle limit not applicable.",
+    "Optical highlights are illustrative, not a physical ray-traced gem; no claim of actual cut dimensions.",
+    "Original glyph comparison is an approximate SVG translation, not a native Canvas capture; in-game integration and performance not measured.",
+    "Four of six family assets compared; full family audit incomplete.",
+    "License NOASSERTION; author-controlled sources, no third-party art copied."
+  ]
+}
