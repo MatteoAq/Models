@@ -98,7 +98,7 @@
   },
   "pockets_approximate_mm": {
     "usb_c": {
-      "width": 9.0,
+      "width": 9,
       "height": 2.7,
       "depth": 2.1
     },
@@ -109,7 +109,7 @@
       "rear_x": -18.4
     },
     "sim": {
-      "width": 16.0,
+      "width": 16,
       "height": 2.8,
       "depth": 0.44,
       "rear_x": 18.6
@@ -244,5 +244,16 @@
       -27.6,
       27.9
     ]
+  },
+  "candidate_v2": {
+    "status": "review",
+    "source": "model_v2.py",
+    "test": "test_v2.py",
+    "preview": "audit_preview_s25_plus.py",
+    "audit": "audit_optimization.py",
+    "report": "candidate_review.json",
+    "parts": 66,
+    "triangles": 58820,
+    "variants_tested": 14
   }
 }
