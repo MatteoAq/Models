@@ -1,0 +1,218 @@
+{
+  "id": "R016",
+  "version": "1.0.0",
+  "date": "2026-12-14",
+  "status": "accepted",
+  "scope": "Standalone stylized 2D resource; not a 3D gem or physically simulated optical model.",
+  "source_blobs": {
+    "model.svg": "3e28e6c234524f00d435fda92ab65e7ed9f90ecc",
+    "initial.svg": "66418e4c4545e5f1e47e6d15a59f102a3c5efb13",
+    "source_fixture.svg": "37ec27c583f6ab20ab4e1d9cb621da61dcee74b7",
+    "test_model.py": "8e262e3489541110d2c48d704ede2952c92f8ace",
+    "family_review.py": "51fa0ccd47d0c102e1cd0aaca073c3ffa0d1b674"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "CairoSVG": "2.8.2",
+    "numpy": "2.3.5",
+    "Pillow": "12.3.0",
+    "scipy": "1.17.0",
+    "shapely": "2.1.2",
+    "playwright": "1.57.0",
+    "chromium": "144.0.7559.96",
+    "inkscape": "1.4"
+  },
+  "rendering": {
+    "svg_sha256": "7a56bc119c578837de1e6fd02c77b644f6bcfe589481fd9b992d594da9e8ca6b",
+    "bytes": 4314,
+    "elements": 69,
+    "paths": 20,
+    "major_facets": 9,
+    "silhouette_area": 1557.5,
+    "facet_gap_area": 0,
+    "facet_overlap_area": 0,
+    "sizes": {
+      "12": {
+        "connected_components": 1,
+        "nontransparent_pixels": 73,
+        "chromium_mean_premult_delta": 1.3023080065359478,
+        "chromium_silhouette_iou": 0.984375,
+        "inkscape_mean_premult_delta": 0.03129765795206975,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "8016b7b7906c8c85581e871caed63fb6199159e9f3711207ad8aa7a3ef6f46b3",
+        "cairo_border_max_alpha": 2
+      },
+      "20": {
+        "connected_components": 1,
+        "nontransparent_pixels": 183,
+        "chromium_mean_premult_delta": 0.8331960784313724,
+        "chromium_silhouette_iou": 0.9883040935672515,
+        "inkscape_mean_premult_delta": 0.03234803921568627,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "c075b48e1ba4df18d668b4fbc5d1c3e7859a4a1afe13251878f938b725047e88",
+        "cairo_border_max_alpha": 0
+      },
+      "24": {
+        "connected_components": 1,
+        "nontransparent_pixels": 254,
+        "chromium_mean_premult_delta": 1.7916070942265796,
+        "chromium_silhouette_iou": 0.9790794979079498,
+        "inkscape_mean_premult_delta": 0.018287037037037032,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "e2bdfa596470bafedb1b401bb4738fc26b858926e678f92420f72f010f57201c",
+        "cairo_border_max_alpha": 0
+      },
+      "32": {
+        "connected_components": 1,
+        "nontransparent_pixels": 436,
+        "chromium_mean_premult_delta": 0.37663143382352937,
+        "chromium_silhouette_iou": 0.9976076555023924,
+        "inkscape_mean_premult_delta": 0.019244025735294115,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "5ffffbc5822419713da49f4c2857cf84c20a9867d67c9d5a8938db08b1f347b5",
+        "cairo_border_max_alpha": 0
+      },
+      "64": {
+        "connected_components": 1,
+        "nontransparent_pixels": 1648,
+        "chromium_mean_premult_delta": 0.2549065085018382,
+        "chromium_silhouette_iou": 0.9981401115933044,
+        "inkscape_mean_premult_delta": 0.01109475528492647,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "2c37f8c0b634891a005bf25c1f13a0952f76866037e8e91573c38537523a398d",
+        "cairo_border_max_alpha": 0
+      },
+      "256": {
+        "connected_components": 1,
+        "nontransparent_pixels": 25282,
+        "chromium_mean_premult_delta": 0.14066290761910233,
+        "chromium_silhouette_iou": 0.9995227110015115,
+        "inkscape_mean_premult_delta": 0.007084745519301471,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "e324a63b33c85bed25e2834c6eedeafe4b9990eb5d7d16db25316bb7da16d2c4",
+        "cairo_border_max_alpha": 0
+      },
+      "640": {
+        "connected_components": 1,
+        "nontransparent_pixels": 156655,
+        "chromium_mean_premult_delta": 0.12172984882429536,
+        "chromium_silhouette_iou": 0.9997760845504737,
+        "inkscape_mean_premult_delta": 0.006481474034926471,
+        "inkscape_silhouette_iou": 1,
+        "cairo_sha256": "85636e453b0ab2a1fff3494e475fce9646e2cd7f82a03541749ce5834bf5855b",
+        "cairo_border_max_alpha": 0
+      }
+    },
+    "review_sha256": {
+      "sizes.png": "dc47112bd6cfd7d3463ec73b160da62de6ad41a6a0744818de4111b342abecb0",
+      "before-after.png": "a2162bf14dc77f8b947ece1c72fe0859adf30c7e6ba01309be1af4ede1cc9c4b",
+      "source-comparison.png": "6dfc17f10ee9f61dff97e4d117875f478373f3b204a3df641f55fc98ed4de829"
+    },
+    "raw_report_sha256": "5acfb43c3afb7755dfaca72c6c2647e1761bc17108df95bbc163f825e075057f"
+  },
+  "family": {
+    "input_sha256": {
+      "mineral-substrate": "67b4aaf56a8e0da8e326c19b9e020ebb6b409d03d3e9fb13125c9527edf0771c",
+      "living-fibre": "72c80c1d6c53d7fd4995891eb4e7895971af3aaf02b3e78db4df0d503d6c06e7",
+      "conducting-contact": "bd5128ad279574550490397b6b9b596a92a7b044b0a93a5407d7dc45bd9a0835",
+      "faceted-prism": "7a56bc119c578837de1e6fd02c77b644f6bcfe589481fd9b992d594da9e8ca6b"
+    },
+    "pairs": {
+      "mineral-substrate": {
+        "12": {
+          "silhouette_iou": 0.863013698630137,
+          "mean_grayscale_delta": 20.645833333333332
+        },
+        "20": {
+          "silhouette_iou": 0.8789473684210526,
+          "mean_grayscale_delta": 21.0175
+        },
+        "24": {
+          "silhouette_iou": 0.8666666666666667,
+          "mean_grayscale_delta": 21.69097222222222
+        },
+        "32": {
+          "silhouette_iou": 0.8665254237288136,
+          "mean_grayscale_delta": 21.943359375
+        },
+        "64": {
+          "silhouette_iou": 0.8638344226579521,
+          "mean_grayscale_delta": 22.869140625
+        },
+        "160": {
+          "silhouette_iou": 0.8609777777777777,
+          "mean_grayscale_delta": 23.6189453125
+        }
+      },
+      "living-fibre": {
+        "12": {
+          "silhouette_iou": 0.4868421052631579,
+          "mean_grayscale_delta": 36.31944444444444
+        },
+        "20": {
+          "silhouette_iou": 0.5050505050505051,
+          "mean_grayscale_delta": 37.0275
+        },
+        "24": {
+          "silhouette_iou": 0.5018050541516246,
+          "mean_grayscale_delta": 37.35590277777778
+        },
+        "32": {
+          "silhouette_iou": 0.48254620123203285,
+          "mean_grayscale_delta": 37.30859375
+        },
+        "64": {
+          "silhouette_iou": 0.4651410324640766,
+          "mean_grayscale_delta": 38.085693359375
+        },
+        "160": {
+          "silhouette_iou": 0.45539211419618764,
+          "mean_grayscale_delta": 38.60125
+        }
+      },
+      "conducting-contact": {
+        "12": {
+          "silhouette_iou": 0.7702702702702703,
+          "mean_grayscale_delta": 24.854166666666668
+        },
+        "20": {
+          "silhouette_iou": 0.7823834196891192,
+          "mean_grayscale_delta": 27.78
+        },
+        "24": {
+          "silhouette_iou": 0.7545787545787546,
+          "mean_grayscale_delta": 28.76388888888889
+        },
+        "32": {
+          "silhouette_iou": 0.7427385892116183,
+          "mean_grayscale_delta": 29.640625
+        },
+        "64": {
+          "silhouette_iou": 0.7523035230352304,
+          "mean_grayscale_delta": 31.16162109375
+        },
+        "160": {
+          "silhouette_iou": 0.7451587231408613,
+          "mean_grayscale_delta": 32.44109375
+        }
+      }
+    },
+    "sheets": {
+      "family-12171c-0.png": "db127d5d34bd23ea78b9c3f05378f7f4b457f0f43012da48c7f4ef0a86441077",
+      "family-12171c-1.png": "19075414586cd67edfa8e93240cb35abb5e7bf87b9cf444d1cbb2ae95f69abb5",
+      "family-1b2229-0.png": "8e4e8c57034d694bbde4f108203fe98804657a4481931e10df4b027f3e735616",
+      "family-1b2229-1.png": "185270d2cc550b36f2ce6d561621aef61a83fa320c211bfa13e997a0929f1474",
+      "family-e8eee6-0.png": "bda93376f98bc42676153a61252e284b5fd6f955aa32813d7a757e4e00efa5e1",
+      "family-e8eee6-1.png": "599676694a3c555f80725630edc94c58c6c7f0c370d9f35cdbab573e2944d39f"
+    },
+    "raw_report_sha256": "e44b9d7925e5b4c664b9b428be4a8c6b447a5316586013123896c3209eb4cd63"
+  },
+  "visual": "Initial 640 px macro revealed thick nearly uniform edge highlights and an inset-looking rectangular central reflection. Final revision uses tapered edge ribbons and reflections meeting shared facet boundaries. Actual before/after macro and final render inspected. Nine main facets tile the silhouette exactly; no detached shapes, gaps or overlaps in the base geometry. All three size backgrounds and source-glyph approximation inspected, all six family sheets opened. At 20–24 px the pointed outline and light/dark facets read; at 12 px fine reflections merge. Some silhouette similarity to substrate (maximum IoU .879); monochrome distinguishes primarily by vertex shape and lighting, not hue. Refraction deliberately stylized, no calibrated physical tracing.",
+  "limitations": [
+    "2D SVG only; triangle limit not applicable.",
+    "Optical highlights are illustrative, not a physical ray-traced gem; no claim of actual cut dimensions.",
+    "Original glyph comparison is an approximate SVG translation, not a native Canvas capture; in-game integration and performance not measured.",
+    "Four of six family assets compared; full family audit incomplete.",
+    "License NOASSERTION; author-controlled sources, no third-party art copied."
+  ]
+}
