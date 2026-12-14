@@ -1,0 +1,70 @@
+--- model_v2.py	2026-12-14 08:49:04.961796339 +0000
++++ model_high_audit.py	2026-12-14 08:50:00.423831990 +0000
+@@ -98,7 +98,7 @@
+     return PBRMaterial(name=name,baseColorFactor=[*lin,1],metallicFactor=metal,roughnessFactor=rough)
+ 
+ def rounded(w,h,r,x=0,y=0):
+-    n=max(5,radial_segments(r)//4)
++    n=20
+     return translate(Polygon(base.outline(w,h,r,n)),xoff=x,yoff=y)
+ 
+ def extrude(poly,z0,z1):
+@@ -135,8 +135,8 @@
+         for j in range(-count,count+1):
+             x=(i+.5*(j%2))*pitch;y=j*pitch*math.sqrt(3)/2
+             if math.hypot(x,y)<radius-.115:
+-                holes.append(Point(x,y).buffer(hole,quad_segs=2).exterior.coords)
+-    return extrude(Polygon(Point(0,0).buffer(radius,quad_segs=8).exterior.coords,holes),0,.07)
++                holes.append(Point(x,y).buffer(hole,quad_segs=4).exterior.coords)
++    return extrude(Polygon(Point(0,0).buffer(radius,quad_segs=24).exterior.coords,holes),0,.07)
+ 
+ def edge_band(nx,ny,centre,width):
+     edge=W/2 if nx else H/2
+@@ -209,7 +209,7 @@
+             k=(j+1)%len(a);q=np.array([[*a[j],za],[*a[k],za],[*b[k],zb],[*b[j],zb]])
+             faces.extend([q[[0,1,2]],q[[0,2,3]]])
+     prev=plateau;last=Z
+-    for u in np.linspace(1/16,1,16):
++    for u in np.linspace(1/48,1,48):
+         q=legacy.ring_outline(cfg['plateau'],3.8*u)
+         z=Z+legacy.PLATEAU_HEIGHT*(.5-.5*math.cos(math.pi*u))
+         join(prev,q,last,z);prev,last=q,z
+@@ -271,16 +271,16 @@
+     def ring(name,p,material,loc,rot=None,n=128):
+         # Shared angular lattice prevents gaps between mated optical rings.
+         if name.startswith('Lens '):
+-            p=radial_profile(p);n=72
++            n=128
+         elif name=='Flash diffuser':
+-            n=48  # preserve fine concentric relief, not merely its envelope
++            n=128
+         else:
+-            p=radial_profile(p);n=min(n,radial_segments(max(r for r,z in p)))
++            n=128
+         put(name,base.revolved(p,n),material,loc,rot)
+     def plate(name,w,h,r,z0,z1,b,material,loc=(0,0,0),rot=None):
+         b=min(b,(z1-z0)*.49,r*.7)
+         profiles=[(z0,b),(z0+b*.293,b*.293),(z0+b,0),(z1-b,0),(z1-b*.293,b*.293),(z1,b)]
+-        n=max(5,radial_segments(r)//4);loops=[base.outline(w-2*d,h-2*d,r-d,n) for z,d in profiles]
++        n=20;loops=[base.outline(w-2*d,h-2*d,r-d,n) for z,d in profiles]
+         faces=list(base.triangulate(Polygon(loops[0]),z0,True))+list(base.triangulate(Polygon(loops[-1]),z1))
+         for (a,bb),(lo,hi) in zip(zip(profiles,profiles[1:]),zip(loops,loops[1:])):
+             for i in range(len(lo)):
+@@ -314,7 +314,7 @@
+     plate('Receiver slit',14.18,.34,.165,-Z+.045,-Z+.065,.007,dark,(0,RECEIVER,0))
+     for name in list(s.geometry):
+         if name.startswith('Receiver mesh ') or name.startswith('Lens ') or name.startswith('Flash Fresnel lip '):s.delete_geometry(name)
+-    receiver_mesh=Polygon(base.outline(14.08,.29,.14),[Point(-6.72+i*.48,0).buffer(.065,quad_segs=2).exterior.coords for i in range(29)])
++    receiver_mesh=Polygon(base.outline(14.08,.29,.14),[Point(-6.72+i*.48,0).buffer(.065,quad_segs=4).exterior.coords for i in range(29)])
+     put('Receiver perforated grille',extrude(receiver_mesh,0,.025),mat('receiver_mesh',(45,49,54),.25,.60),(0,RECEIVER,-Z+.04),front)
+     for i,((x,y),pupil,shoulder) in enumerate(zip(LENSES,PUPILS,SHOULDERS),1):
+         p=f'Lens {i} '
+@@ -343,7 +343,7 @@
+         if name.startswith(('Flash ','LiDAR ','Rear microphone ')):s.delete_geometry(name)
+     ring('Flash bezel',[(3.01,0),(3.40,0),(3.40,.34),(3.28,.365),(3.01,.35)],mat('flash_ring',tuple(min(255,round(c*1.10)) for c in back),.15,.29),(fx,fy,PLATEAU-.34))
+     diffuser=[(0,0),(3.01,0)]
+-    for r in np.linspace(3.01,0,57):
++    for r in np.linspace(3.01,0,113):
+         t=r/3.01;diffuser.append((r,.35+.085*(1-t*t)+.002*math.sin(math.pi*t)**2*math.sin(2*math.pi*r/.37)))
+     flash_mat=mat('frosted_flash',(255,255,255),0,.34);flash_mat.baseColorTexture=flash_pigment()
+     ring('Flash diffuser',diffuser,flash_mat,(fx,fy,PLATEAU-.34),n=128)
