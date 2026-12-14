@@ -1,18 +1,19 @@
 {
   "id": "R009B",
   "parent_catalog_id": "R009",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Samsung Galaxy S24+ – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model.py",
+  "model": "model_v2.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
     "original_blobs": {
-      "phone_model.py": "e954a43fdfc66e99c85f75956ce26ab1dd1ec376",
-      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+      "phone_model.py": "eb8a78ddb651ed478e1c7b1c55d0807f28233d21",
+      "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e",
+      "external_phone.py": "329abeb7a3c895bfd238569075da10bd73bb4546"
     },
     "shared_primitives": {
       "path": "../iphone-15/model.py",
@@ -36,16 +37,12 @@
     },
     "preview_dependencies": [
       {
+        "path": "../iphone-15/audit_preview.py",
+        "git_blob": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+      },
+      {
         "path": "../iphone-15/pbr_preview.py",
         "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
-      },
-      {
-        "path": "../iphone-17/material_preview.py",
-        "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
-      },
-      {
-        "path": "../galaxy-s24/preview.py",
-        "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
       }
     ],
     "references": [
@@ -58,12 +55,16 @@
       "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s24-plus-review-you-might-forget-that-the-s24-ultra-exists",
       "https://www.lesnumeriques.com/telephone-portable/prise-en-main-des-samsung-galaxy-s24-et-s24-le-retour-de-l-exynos-n217614.html",
       "https://dienmaytientrung.com/uploads/shops/2023_11/den-onyx.png",
-      "https://technave.com/gadget/Samsung-Galaxy-S24-review-A-variant-that-is-more-suitable-for-most-people-37625.html"
+      "https://technave.com/gadget/Samsung-Galaxy-S24-review-A-variant-that-is-more-suitable-for-most-people-37625.html",
+      "https://www.samsung.com/sa_en/smartphones/galaxy-s24/buy/",
+      "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s24-plus",
+      "https://hungmobile.vn/tin-tuc/tren-tay-samsung-s24-plus.html"
     ],
-    "note": "Independent procedural reconstruction. Manufacturer envelope and display diagonal/resolution; camera pitch and local features estimated from photographs. Reuse shared S24 geometry for equal-size assemblies, no copied CAD, photos, logo or stock art.",
+    "note": "Independent procedural Plus profile using accepted S24 v2 geometry, with no imported CAD or copied photos; local sizes estimated.",
     "shared_family": {
-      "path": "../galaxy-s24/model.py",
-      "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+      "path": "../galaxy-s24/model_v2.py",
+      "git_blob": "9c59edbce53cc205b2b472c3139c82100248b5e1",
+      "note": "Private module instance with Plus-specific profile; no changes to R009A."
     }
   },
   "units": "m",
@@ -156,79 +157,82 @@
     }
   },
   "metrics": {
-    "parts": 90,
-    "triangles": 76796,
-    "profile_generator_bytes": 2507,
-    "shared_family_bytes": 13946,
-    "shared_family_incremental_bytes": 1054,
-    "shared_preview_bytes": 5479,
-    "shared_preview_incremental_bytes": 270,
-    "test_bytes": 6170,
-    "comparison_bytes": 1332,
-    "shared_primitives_bytes": 14578,
-    "shared_helpers_bytes": 18396,
-    "glb_cobalt_violet_off_bytes": 2331616,
-    "glb_cobalt_violet_on_bytes": 2440436
+    "parts": 66,
+    "triangles": 56348,
+    "historical_triangles": 76796,
+    "dense_audit_triangles": 190196,
+    "export_vertices": 47922,
+    "generator_bytes": 2867,
+    "shared_family_bytes": 17448,
+    "test_bytes": 6615,
+    "preview_bytes": 1243,
+    "glb_cobalt_violet_off_bytes": 1838696,
+    "glb_cobalt_violet_on_bytes": 1947516,
+    "materials_off_on": [
+      25,
+      26
+    ],
+    "decoded_rgba8_bytes_off_on": [
+      0,
+      2995200
+    ]
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt",
-    "generate": "python model.py --color cobalt-violet --screen on --out exports/galaxy-s24-plus.glb",
-    "test": "python test_model.py --exports exports/variants",
-    "preview": "python -m pip install vtk==9.6.2 && python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/on --size-mm 75.9 158.5 7.7",
-    "edges": "python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/edges --mode edges --size-mm 75.9 158.5 7.7",
-    "materials": "python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/materials --mode materials --size-mm 75.9 158.5 7.7",
-    "palette": "python ../galaxy-s24/preview.py exports/variants --out renders/palette --mode palette --size-mm 75.9 158.5 7.7",
-    "comparison": "python compare.py ../galaxy-s24/exports/galaxy-s24.glb exports/galaxy-s24-plus.glb --out renders/comparison"
+    "generate": "python model_v2.py --color cobalt-violet --screen on --out exports/galaxy-s24-plus.glb",
+    "test": "python test_v2.py --exports exports/variants",
+    "preview": "python audit_preview_plus.py exports/galaxy-s24-plus.glb --out renders/on --rig soft",
+    "dense_audit": "python model_v2.py --dense --out exports/dense.glb",
+    "optimization_audit": "python audit_optimization.py --out optimization-data.json (or --color COLOR per independent job)"
   },
   "qa": {
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
-    "geometry": "PASS: 90 watertight parts, 76796 triangles, nominal body envelope, distinct lens and flash locations, true six blind pockets, disjoint front surface interiors, circular selfie aperture, perforated speaker and SIM eject aperture; every antenna band inside straight wall segment and clear of pockets; common lens, connector, SIM, speaker, flash, selfie and control dimensions and volumes equal to S24. Local dimensions approximate.",
-    "export": "PASS: all fourteen variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
-    "determinism": "PASS: byte-identical repeated exports of all fourteen combinations",
-    "regression": "PASS: all 14 previous R009A GLB hashes matched after shared family parameterization. Other generators unchanged.",
-    "visual": "PASS within external visual-proxy scope: actual imported GLBs in VTK, nine views on/off, seven front/rear color pairs, top/bottom macros, broad/softbox lighting, orthographic same-scale S24/S24+ comparison. After initial inspection adjusted bottom antenna locations and SIM seat to avoid curved wall and pocket interference; all 14 final variants rerun and final sheets reopened. Fixed missing multiplication glyph in comparison title. Reproduced comparison with committed script and matching image SHA-256. Minor aliasing, approximated optical surfaces and non-photoreal materials remain.",
+    "geometry": "PASS: 66 watertight positive-volume parts; six connector/acoustic pockets and two blind control pockets, 25 receiver perforations, real SIM eject aperture; nominal Plus size and distinct layout, disjoint OLED and bezel. 52 shared parts match S24 by local vertex sets rounded to 0.000001 mm, extents, volume and Euler number.",
+    "glb": "PASS: 14 configurations; normalized normals, UV range, finite attributes, image decode, round-trip welded topology; dense/optimized topology and material/image definitions match.",
+    "determinism": "PASS: all 14 repeated byte-identical exports, all historical Plus v1 and all accepted S24 v2 SHA-256 verified.",
+    "visual": "All body/detail sheets, four color sheets, both dense/optimized macro pairs and corrected top/bottom views inspected. Small optical edge aliasing and specular differences remain; no material loss in audited scale. 26 matched artistic pairs, 16 optimization pairs, 84 color frames, two full-resolution macro comparisons.",
+    "optimization": {
+      "report": "optimization_report.json",
+      "historical_triangles": 76796,
+      "dense_triangles": 190196,
+      "optimized_triangles": 56348,
+      "sample_count": 1044560,
+      "max_sample_mm": 0.0068615774575717554,
+      "max_mean_channel_255": 0.24073958333333334,
+      "max_fraction_pixels_gt10": 0.002923828125
+    },
     "variant_sha256": {
-      "cobalt-violet_off": "e37d2d3a89a79d60a43ae60744fd8a2c1298d8e9951f5056659c622d14207a50",
-      "cobalt-violet_on": "c00375bf58638e052d6ed2695cbf77e1f86214632c719f38d6db8246a568f0ad",
-      "amber-yellow_off": "3a055bfe7c00086f9a4648c5c2642b5c17996b6174757e97c4f8de26197420e7",
-      "amber-yellow_on": "dd1a7326a579940c163938c53dc8bde0fb5876be3e9ad7a4edef91de233ca8b2",
-      "marble-gray_off": "f3af653aa43c8d8ef8a28119752dc3d9fe39b4288bc90e475d28398690f1e8e9",
-      "marble-gray_on": "cfacae4128c35c8fde13b6d56912781cf870cc9abc6bfeb8cea035cd98ec7303",
-      "onyx-black_off": "f8920cd70d3dfb268da13b83bfd40c309c790766ae08a379a2f1e526a4711bc1",
-      "onyx-black_on": "1ee8ea3a734ed2dfe54c44aeca9cc29f0e3ce67ca20556e959c07bb0a2d6ecc2",
-      "jade-green_off": "b9a404d131e614abb9d70bb5d107729005b5c6fd1962112931ce7b9726481380",
-      "jade-green_on": "334ec26046305bb2f6245b4f7392747c29596c3e86ebdf753bdaac85e643d2ce",
-      "sapphire-blue_off": "f1db96eed16186c690f676c9e46dfbd38ed491e07d5147dd92bda251479eca25",
-      "sapphire-blue_on": "eda59490327878f73773d46b4f1ffdcd52762d035bebe6ff512c5e82364bf78b",
-      "sandstone-orange_off": "c1c24f585f427d033a34195e4b46c9c392c25e0fb1e7946327574faf707c23a4",
-      "sandstone-orange_on": "75cabdba128d8062919d6eca134d8c9455639255d0f0f79626e0bedf41272537"
+      "amber-yellow_off": "a9ee8952d49b3a69f7ed982e38c9304254b92d3aa21eb53ce06a403243ae3277",
+      "amber-yellow_on": "cf54b53eee06020a1fa663464f7acc8cf3dfcaca89961b2dd26e3533867853a4",
+      "cobalt-violet_off": "f89780d64d743b232781fe9604c17dd974a941962431e84df78730aa71088838",
+      "cobalt-violet_on": "3c215c144f1539480f2c1731c80cdbb94d89908e57468383e8923fdaaea3448c",
+      "jade-green_off": "2e021dc8434233af4ae3f542ce5fa205ac732c374070c0eda2a63b17a9cc4095",
+      "jade-green_on": "2acb5d29b80a263136992bdb09506cf425069de64b71aedfe5709145e779c731",
+      "marble-gray_off": "658ae8aab2b7c9bad12955e2119518acd1d61893020624dce597230d477938c6",
+      "marble-gray_on": "57d6d3eb9f7b4ccd7571a0522b71d38909a17c51ff8ffe25c81e024c31b96cc4",
+      "onyx-black_off": "5768a2165ab119f8b704585280d927c8523409198559c4436a3dd6623e19b249",
+      "onyx-black_on": "91a729e658ee695058584154ddf6b8d69d1e512a9dcabc507775766d8787da5c",
+      "sandstone-orange_off": "e5afdd6df8f1534f429fa6b5dfc124bbea5a86265aca88706c999df756bbd44c",
+      "sandstone-orange_on": "7f3738ca9a1d7f86e41a18978fda57bcbe68f5f91e57833d926d06c6a0bccde9",
+      "sapphire-blue_off": "46d4b3c936ff63747701c4654f52674d68aeb3ac5b7ca50193c74d5dab1df46a",
+      "sapphire-blue_on": "60b6742a86c66f033f37ecb606de03a79ab0592f5f11632d4e50031b4f27bb87"
     },
     "variant_bytes": {
-      "cobalt-violet_off": 2331616,
-      "cobalt-violet_on": 2440436,
-      "amber-yellow_off": 2331608,
-      "amber-yellow_on": 2445172,
-      "marble-gray_off": 2331612,
-      "marble-gray_on": 2440268,
-      "onyx-black_off": 2331628,
-      "onyx-black_on": 2424752,
-      "jade-green_off": 2331608,
-      "jade-green_on": 2441548,
-      "sapphire-blue_off": 2331600,
-      "sapphire-blue_on": 2444484,
-      "sandstone-orange_off": 2331616,
-      "sandstone-orange_on": 2444344
-    },
-    "sha256": {
-      "cobalt_violet_off_glb": "e37d2d3a89a79d60a43ae60744fd8a2c1298d8e9951f5056659c622d14207a50",
-      "cobalt_violet_on_glb": "c00375bf58638e052d6ed2695cbf77e1f86214632c719f38d6db8246a568f0ad",
-      "cobalt_violet_off_contact_sheet": "710e247eea6768f752a54829f8eaa8c0d659bf49a9a177172b827940b3ddc7b5",
-      "cobalt_violet_on_contact_sheet": "252643cda4138f248dfd218f4c904b03014b53ad7a185406d3fbb831b46e944e",
-      "colors_contact_sheet": "b7f72c186926d7f63d407b6a8e4189ef488ae2d55329ac76b3b87bd38e970fde",
-      "edge_contact_sheet": "d9389979cf9d94dbff215e252fcb54404e6419412890adfdd09c73f3a90a7d19",
-      "material_contact_sheet": "504a874de2774ada848c758fcfff1c41109870162c1c284fe748fa14572c5426",
-      "comparison_contact_sheet": "6d315c0fb3208cd5feb26445767e0a34797d967558b1d3405f74e83fe1d10617"
+      "amber-yellow_off": 1838688,
+      "amber-yellow_on": 1952252,
+      "cobalt-violet_off": 1838696,
+      "cobalt-violet_on": 1947516,
+      "jade-green_off": 1838688,
+      "jade-green_on": 1948628,
+      "marble-gray_off": 1838692,
+      "marble-gray_on": 1947348,
+      "onyx-black_off": 1838708,
+      "onyx-black_on": 1931832,
+      "sandstone-orange_off": 1838692,
+      "sandstone-orange_on": 1951424,
+      "sapphire-blue_off": 1838680,
+      "sapphire-blue_on": 1951564
     }
   },
   "limitations": [
@@ -236,7 +240,8 @@
     "International Sub6 layout without mmWave window; no logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
     "SIM tray and connector cavities are blind visual geometry; USB contacts are a simplified visible row, not functional hardware. Antenna and button seams are visual skins.",
     "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
-    "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed. S24+ local details approximate; no engineering drawing available in consulted sources."
+    "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed. S24+ local details approximate; no engineering drawing available in consulted sources.",
+    "Non-transmissive optical proxy, thin edge aliasing and minor specular changes at macro; black low contrast on dark backgrounds. FPS, extreme macro, RenderStudio integration and case fit not tested."
   ],
   "display_spec": {
     "diagonal_full_rectangle_mm": 169.1,
@@ -252,5 +257,261 @@
   "bottom_antenna_centres_rear_x_mm": [
     -27.7,
     27.9
-  ]
+  ],
+  "historical_v1": {
+    "id": "R009B",
+    "parent_catalog_id": "R009",
+    "version": "1.0.0",
+    "name": "Samsung Galaxy S24+ – procedural visual proxy",
+    "category": "H01",
+    "status": "accepted",
+    "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
+    "model": "model.py",
+    "license": "NOASSERTION",
+    "provenance": {
+      "original_project": "MatteoAq/RenderStudio",
+      "original_blobs": {
+        "phone_model.py": "e954a43fdfc66e99c85f75956ce26ab1dd1ec376",
+        "phones.py": "76ce537a8ef6ad9f8f9ff80e2454b4689a84820e"
+      },
+      "shared_primitives": {
+        "path": "../iphone-15/model.py",
+        "git_blob": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+        "symbols": [
+          "outline",
+          "loft",
+          "mesh",
+          "revolved",
+          "glb_scene"
+        ]
+      },
+      "shared_helpers": {
+        "path": "../iphone-13/model.py",
+        "git_blob": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+        "symbols": [
+          "extrude",
+          "apertured_glass",
+          "edge_band"
+        ]
+      },
+      "preview_dependencies": [
+        {
+          "path": "../iphone-15/pbr_preview.py",
+          "git_blob": "ddc95b70a43b61134ca7f1fa4a074da258f4387e"
+        },
+        {
+          "path": "../iphone-17/material_preview.py",
+          "git_blob": "49d6685ba92160aa670865f09c6338c9cb3b7878"
+        },
+        {
+          "path": "../galaxy-s24/preview.py",
+          "git_blob": "581f94d7d4b1f0473d68486dc310f25f4e577168"
+        }
+      ],
+      "references": [
+        "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+        "https://www.samsung.com/ua/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzvdeuc/",
+        "https://www.samsung.com/ie/business/smartphones/galaxy-s/galaxy-s24-plus-amber-yellow-256gb-sm-s926bzydeub/",
+        "https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s24-plus-sandstone-orange-256gb-online-exclusive-sm-s926bzodeub/",
+        "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s24-plus-review",
+        "https://www.techradar.com/phones/samsung-phones/samsung-galaxy-s24-plus-vs-samsung-galaxy-s24-ultra",
+        "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s24-plus-review-you-might-forget-that-the-s24-ultra-exists",
+        "https://www.lesnumeriques.com/telephone-portable/prise-en-main-des-samsung-galaxy-s24-et-s24-le-retour-de-l-exynos-n217614.html",
+        "https://dienmaytientrung.com/uploads/shops/2023_11/den-onyx.png",
+        "https://technave.com/gadget/Samsung-Galaxy-S24-review-A-variant-that-is-more-suitable-for-most-people-37625.html"
+      ],
+      "note": "Independent procedural reconstruction. Manufacturer envelope and display diagonal/resolution; camera pitch and local features estimated from photographs. Reuse shared S24 geometry for equal-size assemblies, no copied CAD, photos, logo or stock art.",
+      "shared_family": {
+        "path": "../galaxy-s24/model.py",
+        "git_blob": "58303deebd3eead55328e8007c04478f082fc96f"
+      }
+    },
+    "units": "m",
+    "axis": "Z-up authoring; glTF Y-up, rear +Z",
+    "origin": "body centre",
+    "body_mm": {
+      "width": 75.9,
+      "height": 158.5,
+      "depth": 7.7,
+      "corner_radius_approx": 9.6
+    },
+    "active_display_approximate_mm": [
+      70.9,
+      153.55
+    ],
+    "camera_approximate_mm": {
+      "rim_diameter": 13.3,
+      "rim_protrusion": 1.25,
+      "lens_centres_from_top_left": [
+        [
+          13.5,
+          13.5
+        ],
+        [
+          13.5,
+          30.9
+        ],
+        [
+          13.5,
+          48.3
+        ]
+      ],
+      "flash_center_from_top_left": [
+        28.0,
+        22.2
+      ],
+      "flash_diameter": 3.96,
+      "front_camera_hole_diameter": 3.4,
+      "front_camera_center_from_top": 5.3
+    },
+    "pockets_approximate_mm": {
+      "usb_c": {
+        "width": 9.0,
+        "height": 2.7,
+        "depth": 2.1
+      },
+      "speaker": {
+        "width": 10.5,
+        "height": 1.2,
+        "depth": 1.25,
+        "rear_x": -20.8
+      },
+      "sim": {
+        "width": 16.0,
+        "height": 2.8,
+        "depth": 0.44,
+        "rear_x": 19.2
+      },
+      "bottom_microphone": {
+        "diameter": 1.26,
+        "depth": 0.85,
+        "rear_x": 9.0
+      },
+      "top_holes": {
+        "diameter": 1.12,
+        "depth": 0.85,
+        "rear_x": [
+          -13.4,
+          -17.8
+        ]
+      }
+    },
+    "parameters": {
+      "color": [
+        "cobalt-violet",
+        "amber-yellow",
+        "marble-gray",
+        "onyx-black",
+        "jade-green",
+        "sapphire-blue",
+        "sandstone-orange"
+      ],
+      "screen": [
+        "off",
+        "on"
+      ],
+      "default": {
+        "color": "cobalt-violet",
+        "screen": "off"
+      }
+    },
+    "metrics": {
+      "parts": 90,
+      "triangles": 76796,
+      "profile_generator_bytes": 2507,
+      "shared_family_bytes": 13946,
+      "shared_family_incremental_bytes": 1054,
+      "shared_preview_bytes": 5479,
+      "shared_preview_incremental_bytes": 270,
+      "test_bytes": 6170,
+      "comparison_bytes": 1332,
+      "shared_primitives_bytes": 14578,
+      "shared_helpers_bytes": 18396,
+      "glb_cobalt_violet_off_bytes": 2331616,
+      "glb_cobalt_violet_on_bytes": 2440436
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt",
+      "generate": "python model.py --color cobalt-violet --screen on --out exports/galaxy-s24-plus.glb",
+      "test": "python test_model.py --exports exports/variants",
+      "preview": "python -m pip install vtk==9.6.2 && python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/on --size-mm 75.9 158.5 7.7",
+      "edges": "python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/edges --mode edges --size-mm 75.9 158.5 7.7",
+      "materials": "python ../galaxy-s24/preview.py exports/galaxy-s24-plus.glb --out renders/materials --mode materials --size-mm 75.9 158.5 7.7",
+      "palette": "python ../galaxy-s24/preview.py exports/variants --out renders/palette --mode palette --size-mm 75.9 158.5 7.7",
+      "comparison": "python compare.py ../galaxy-s24/exports/galaxy-s24.glb exports/galaxy-s24-plus.glb --out renders/comparison"
+    },
+    "qa": {
+      "date": "2026-12-12",
+      "environment": "Linux, Python 3.13.5, NumPy 2.3.5, Shapely 2.1.2, trimesh 4.11.1, Pillow 12.3.0, VTK 9.6.2",
+      "geometry": "PASS: 90 watertight parts, 76796 triangles, nominal body envelope, distinct lens and flash locations, true six blind pockets, disjoint front surface interiors, circular selfie aperture, perforated speaker and SIM eject aperture; every antenna band inside straight wall segment and clear of pockets; common lens, connector, SIM, speaker, flash, selfie and control dimensions and volumes equal to S24. Local dimensions approximate.",
+      "export": "PASS: all fourteen variants, PBR materials, normals, display UV for on, round-trip extents and triangles, topology after welding split normal seams",
+      "determinism": "PASS: byte-identical repeated exports of all fourteen combinations",
+      "regression": "PASS: all 14 previous R009A GLB hashes matched after shared family parameterization. Other generators unchanged.",
+      "visual": "PASS within external visual-proxy scope: actual imported GLBs in VTK, nine views on/off, seven front/rear color pairs, top/bottom macros, broad/softbox lighting, orthographic same-scale S24/S24+ comparison. After initial inspection adjusted bottom antenna locations and SIM seat to avoid curved wall and pocket interference; all 14 final variants rerun and final sheets reopened. Fixed missing multiplication glyph in comparison title. Reproduced comparison with committed script and matching image SHA-256. Minor aliasing, approximated optical surfaces and non-photoreal materials remain.",
+      "variant_sha256": {
+        "cobalt-violet_off": "e37d2d3a89a79d60a43ae60744fd8a2c1298d8e9951f5056659c622d14207a50",
+        "cobalt-violet_on": "c00375bf58638e052d6ed2695cbf77e1f86214632c719f38d6db8246a568f0ad",
+        "amber-yellow_off": "3a055bfe7c00086f9a4648c5c2642b5c17996b6174757e97c4f8de26197420e7",
+        "amber-yellow_on": "dd1a7326a579940c163938c53dc8bde0fb5876be3e9ad7a4edef91de233ca8b2",
+        "marble-gray_off": "f3af653aa43c8d8ef8a28119752dc3d9fe39b4288bc90e475d28398690f1e8e9",
+        "marble-gray_on": "cfacae4128c35c8fde13b6d56912781cf870cc9abc6bfeb8cea035cd98ec7303",
+        "onyx-black_off": "f8920cd70d3dfb268da13b83bfd40c309c790766ae08a379a2f1e526a4711bc1",
+        "onyx-black_on": "1ee8ea3a734ed2dfe54c44aeca9cc29f0e3ce67ca20556e959c07bb0a2d6ecc2",
+        "jade-green_off": "b9a404d131e614abb9d70bb5d107729005b5c6fd1962112931ce7b9726481380",
+        "jade-green_on": "334ec26046305bb2f6245b4f7392747c29596c3e86ebdf753bdaac85e643d2ce",
+        "sapphire-blue_off": "f1db96eed16186c690f676c9e46dfbd38ed491e07d5147dd92bda251479eca25",
+        "sapphire-blue_on": "eda59490327878f73773d46b4f1ffdcd52762d035bebe6ff512c5e82364bf78b",
+        "sandstone-orange_off": "c1c24f585f427d033a34195e4b46c9c392c25e0fb1e7946327574faf707c23a4",
+        "sandstone-orange_on": "75cabdba128d8062919d6eca134d8c9455639255d0f0f79626e0bedf41272537"
+      },
+      "variant_bytes": {
+        "cobalt-violet_off": 2331616,
+        "cobalt-violet_on": 2440436,
+        "amber-yellow_off": 2331608,
+        "amber-yellow_on": 2445172,
+        "marble-gray_off": 2331612,
+        "marble-gray_on": 2440268,
+        "onyx-black_off": 2331628,
+        "onyx-black_on": 2424752,
+        "jade-green_off": 2331608,
+        "jade-green_on": 2441548,
+        "sapphire-blue_off": 2331600,
+        "sapphire-blue_on": 2444484,
+        "sandstone-orange_off": 2331616,
+        "sandstone-orange_on": 2444344
+      },
+      "sha256": {
+        "cobalt_violet_off_glb": "e37d2d3a89a79d60a43ae60744fd8a2c1298d8e9951f5056659c622d14207a50",
+        "cobalt_violet_on_glb": "c00375bf58638e052d6ed2695cbf77e1f86214632c719f38d6db8246a568f0ad",
+        "cobalt_violet_off_contact_sheet": "710e247eea6768f752a54829f8eaa8c0d659bf49a9a177172b827940b3ddc7b5",
+        "cobalt_violet_on_contact_sheet": "252643cda4138f248dfd218f4c904b03014b53ad7a185406d3fbb831b46e944e",
+        "colors_contact_sheet": "b7f72c186926d7f63d407b6a8e4189ef488ae2d55329ac76b3b87bd38e970fde",
+        "edge_contact_sheet": "d9389979cf9d94dbff215e252fcb54404e6419412890adfdd09c73f3a90a7d19",
+        "material_contact_sheet": "504a874de2774ada848c758fcfff1c41109870162c1c284fe748fa14572c5426",
+        "comparison_contact_sheet": "6d315c0fb3208cd5feb26445767e0a34797d967558b1d3405f74e83fe1d10617"
+      }
+    },
+    "limitations": [
+      "Nominal body size manufacturer-specified; local contour, lens and port placement/dimensions, antenna positions, finishes and colors estimated from product photos. No factory CAD or calibration data.",
+      "International Sub6 layout without mmWave window; no logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
+      "SIM tray and connector cavities are blind visual geometry; USB contacts are a simplified visible row, not functional hardware. Antenna and button seams are visual skins.",
+      "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
+      "Shared R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed. S24+ local details approximate; no engineering drawing available in consulted sources."
+    ],
+    "display_spec": {
+      "diagonal_full_rectangle_mm": 169.1,
+      "resolution": [
+        1440,
+        3120
+      ]
+    },
+    "control_approximate_mm": {
+      "volume_center_from_top": 39.0,
+      "side_key_center_from_top": 64.0
+    },
+    "bottom_antenna_centres_rear_x_mm": [
+      -27.7,
+      27.9
+    ]
+  }
 }

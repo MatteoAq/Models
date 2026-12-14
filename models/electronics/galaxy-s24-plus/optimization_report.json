@@ -1,0 +1,1470 @@
+{
+  "variants": {
+    "amber-yellow_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331608,
+        "sha256": "3a055bfe7c00086f9a4648c5c2642b5c17996b6174757e97c4f8de26197420e7"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105612,
+        "sha256": "0dd0aa2b25540f628e2aeb37e70497b1da2ba26cdfcdcd28821fa1cbe021589a"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838688,
+        "sha256": "a9ee8952d49b3a69f7ed982e38c9304254b92d3aa21eb53ce06a403243ae3277"
+      }
+    },
+    "amber-yellow_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2445172,
+        "sha256": "dd1a7326a579940c163938c53dc8bde0fb5876be3e9ad7a4edef91de233ca8b2"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5219172,
+        "sha256": "9086e04fd22a1d9069e0edd5551c5b680f1ea5d8dc48067fcffa2af7e8ee0222"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "37eac82e1c102836431490c1ddb796b7ae22a5d3e28c65fe84086d6f3acdbd79",
+            "bytes": 106656,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1952252,
+        "sha256": "cf54b53eee06020a1fa663464f7acc8cf3dfcaca89961b2dd26e3533867853a4"
+      }
+    },
+    "cobalt-violet_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331616,
+        "sha256": "e37d2d3a89a79d60a43ae60744fd8a2c1298d8e9951f5056659c622d14207a50"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105620,
+        "sha256": "82e49c02e14c4c250c18024cd30afd1c6eb7f33af9c379cad591b2f5675a7612"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838696,
+        "sha256": "f89780d64d743b232781fe9604c17dd974a941962431e84df78730aa71088838"
+      }
+    },
+    "cobalt-violet_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2440436,
+        "sha256": "c00375bf58638e052d6ed2695cbf77e1f86214632c719f38d6db8246a568f0ad"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5214436,
+        "sha256": "88d4821d69fd9f88b0efc4d22e48e23c84c30900f2f7f71daa2cef4f739b70f0"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "5553468576e109dbefb965992c552027c26c61a5780aa10396dcf737cc42eef9",
+            "bytes": 101912,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1947516,
+        "sha256": "3c215c144f1539480f2c1731c80cdbb94d89908e57468383e8923fdaaea3448c"
+      }
+    },
+    "jade-green_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331608,
+        "sha256": "b9a404d131e614abb9d70bb5d107729005b5c6fd1962112931ce7b9726481380"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105612,
+        "sha256": "1edc47b9f2def54f6eb0d919fcc3bf8e25db08ea3b61dad8794798b62c44da79"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838688,
+        "sha256": "2e021dc8434233af4ae3f542ce5fa205ac732c374070c0eda2a63b17a9cc4095"
+      }
+    },
+    "jade-green_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2441548,
+        "sha256": "334ec26046305bb2f6245b4f7392747c29596c3e86ebdf753bdaac85e643d2ce"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5215544,
+        "sha256": "73c6dbc64fe61c58bbbbc8f478b184dea64d220742699dee75b94087ce7d2b72"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "9537c2af99e12b7b940b940089cdcaca0c064d11ab09e983c1a3c752b165d403",
+            "bytes": 103032,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1948628,
+        "sha256": "2acb5d29b80a263136992bdb09506cf425069de64b71aedfe5709145e779c731"
+      }
+    },
+    "marble-gray_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331612,
+        "sha256": "f3af653aa43c8d8ef8a28119752dc3d9fe39b4288bc90e475d28398690f1e8e9"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105616,
+        "sha256": "16d9274f43aee0b3c4d68b0f4bdb6adc6efcd3809a762ff1529ecbd82485c33e"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838692,
+        "sha256": "658ae8aab2b7c9bad12955e2119518acd1d61893020624dce597230d477938c6"
+      }
+    },
+    "marble-gray_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2440268,
+        "sha256": "cfacae4128c35c8fde13b6d56912781cf870cc9abc6bfeb8cea035cd98ec7303"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5214268,
+        "sha256": "c9b975af0236891ce3e5f7f1bce4c23af2ed8cd7d74db2beed3cd104a05ed58e"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "dc41eeade6ab3816426f4027927f276265a7950fdf251235701bc0130b2fd255",
+            "bytes": 101748,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1947348,
+        "sha256": "57d6d3eb9f7b4ccd7571a0522b71d38909a17c51ff8ffe25c81e024c31b96cc4"
+      }
+    },
+    "onyx-black_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331628,
+        "sha256": "f8920cd70d3dfb268da13b83bfd40c309c790766ae08a379a2f1e526a4711bc1"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105632,
+        "sha256": "a191c3039de9a8d62683fb8afce89c40fcdd1eda2f88cb2607642616da5146a7"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838708,
+        "sha256": "5768a2165ab119f8b704585280d927c8523409198559c4436a3dd6623e19b249"
+      }
+    },
+    "onyx-black_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2424752,
+        "sha256": "1ee8ea3a734ed2dfe54c44aeca9cc29f0e3ce67ca20556e959c07bb0a2d6ecc2"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5198752,
+        "sha256": "870e19404b1278a767e2e314a6bfb4cc95b1811ab0b39a25709690633b196306"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "bd3bcff7fb22ccb00c38104bf2ce93fcad27e98158ab96df619f39626e9ac846",
+            "bytes": 86220,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1931832,
+        "sha256": "91a729e658ee695058584154ddf6b8d69d1e512a9dcabc507775766d8787da5c"
+      }
+    },
+    "sandstone-orange_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331616,
+        "sha256": "c1c24f585f427d033a34195e4b46c9c392c25e0fb1e7946327574faf707c23a4"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105620,
+        "sha256": "04c0e14bc644b4bbc60168ecc34d6df5c98ef0dc6f14ad81cca15eefef509ca9"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838692,
+        "sha256": "e5afdd6df8f1534f429fa6b5dfc124bbea5a86265aca88706c999df756bbd44c"
+      }
+    },
+    "sandstone-orange_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2444344,
+        "sha256": "75cabdba128d8062919d6eca134d8c9455639255d0f0f79626e0bedf41272537"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5218344,
+        "sha256": "1e7c45658bf1faebe938d4660a669da0a9b9b24fbeb82713ca8559be65a2995f"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "e5e179b20226f7da076c74f1578e2190ec92f08c7aeac55dbbc3a602ee041b4d",
+            "bytes": 105824,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1951424,
+        "sha256": "7f3738ca9a1d7f86e41a18978fda57bcbe68f5f91e57833d926d06c6a0bccde9"
+      }
+    },
+    "sapphire-blue_off": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 2331600,
+        "sha256": "f1db96eed16186c690f676c9e46dfbd38ed491e07d5147dd92bda251479eca25"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 5105604,
+        "sha256": "954cde12c14fc610e5b3f001e6587bc277407adc5904bc18151081e95ca48b9d"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 25,
+        "textures": 0,
+        "images": [],
+        "decoded_rgba8_bytes": 0,
+        "bytes": 1838680,
+        "sha256": "46d4b3c936ff63747701c4654f52674d68aeb3ac5b7ca50193c74d5dab1df46a"
+      }
+    },
+    "sapphire-blue_on": {
+      "historical": {
+        "triangles": 76796,
+        "vertices": 61824,
+        "primitives": 90,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 2444484,
+        "sha256": "eda59490327878f73773d46b4f1ffdcd52762d035bebe6ff512c5e82364bf78b"
+      },
+      "high": {
+        "triangles": 190196,
+        "vertices": 123514,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 5218480,
+        "sha256": "0abbb98a7c35efa883b2f8912e668e04bbce0df15bb4426a2edaad9e82149ae5"
+      },
+      "optimized": {
+        "triangles": 56348,
+        "vertices": 47922,
+        "primitives": 66,
+        "materials": 26,
+        "textures": 2,
+        "images": [
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          },
+          {
+            "size": [
+              416,
+              900
+            ],
+            "sha256": "25669a4d1ee2ad390270471676d5bb463d50e8ef25098979f1d6b1bacfac7ed7",
+            "bytes": 105976,
+            "rgba8": 1497600
+          }
+        ],
+        "decoded_rgba8_bytes": 2995200,
+        "bytes": 1951564,
+        "sha256": "60b6742a86c66f033f37ecb606de03a79ab0592f5f11632d4e50031b4f27bb87"
+      }
+    }
+  },
+  "geometry": {
+    "Aluminium enclosure": {
+      "high_triangles": 4316,
+      "optimized_triangles": 3996,
+      "sample_count": 37408,
+      "max_sample_mm": 0.0032059729175500998
+    },
+    "Rear matte glass": {
+      "high_triangles": 1004,
+      "optimized_triangles": 1196,
+      "sample_count": 9904,
+      "max_sample_mm": 0.0068615774575717554
+    },
+    "Receiver recess floor": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0024899070380829487
+    },
+    "Receiver perforated grille": {
+      "high_triangles": 2432,
+      "optimized_triangles": 1232,
+      "sample_count": 16392,
+      "max_sample_mm": 0.0046733067480673315
+    },
+    "Lens 1 satin aluminium barrel": {
+      "high_triangles": 3168,
+      "optimized_triangles": 1848,
+      "sample_count": 22572,
+      "max_sample_mm": 0.004650313157153928
+    },
+    "Lens 1 polished rim": {
+      "high_triangles": 2592,
+      "optimized_triangles": 1512,
+      "sample_count": 18468,
+      "max_sample_mm": 0.004601362492347831
+    },
+    "Lens 1 optical backing": {
+      "high_triangles": 576,
+      "optimized_triangles": 336,
+      "sample_count": 4108,
+      "max_sample_mm": 0.004090876987882043
+    },
+    "Lens 1 black surround": {
+      "high_triangles": 2016,
+      "optimized_triangles": 1176,
+      "sample_count": 14364,
+      "max_sample_mm": 0.0041538135569148555
+    },
+    "Lens 1 optical stack": {
+      "high_triangles": 14400,
+      "optimized_triangles": 1848,
+      "sample_count": 73116,
+      "max_sample_mm": 0.003944024993437217
+    },
+    "Lens 1 inner optical cone": {
+      "high_triangles": 10944,
+      "optimized_triangles": 1848,
+      "sample_count": 57564,
+      "max_sample_mm": 0.0020978856348082553
+    },
+    "Lens 1 convex pupil": {
+      "high_triangles": 13824,
+      "optimized_triangles": 1344,
+      "sample_count": 68260,
+      "max_sample_mm": 0.0018966942046965303
+    },
+    "Lens 2 satin aluminium barrel": {
+      "high_triangles": 3168,
+      "optimized_triangles": 1848,
+      "sample_count": 22572,
+      "max_sample_mm": 0.004650313157150497
+    },
+    "Lens 2 polished rim": {
+      "high_triangles": 2592,
+      "optimized_triangles": 1512,
+      "sample_count": 18468,
+      "max_sample_mm": 0.004601362492343857
+    },
+    "Lens 2 optical backing": {
+      "high_triangles": 576,
+      "optimized_triangles": 336,
+      "sample_count": 4108,
+      "max_sample_mm": 0.004090876987875869
+    },
+    "Lens 2 black surround": {
+      "high_triangles": 2016,
+      "optimized_triangles": 1176,
+      "sample_count": 14364,
+      "max_sample_mm": 0.0041538135569148555
+    },
+    "Lens 2 optical stack": {
+      "high_triangles": 14400,
+      "optimized_triangles": 1848,
+      "sample_count": 73116,
+      "max_sample_mm": 0.00394402499343881
+    },
+    "Lens 2 inner optical cone": {
+      "high_triangles": 10944,
+      "optimized_triangles": 1848,
+      "sample_count": 57564,
+      "max_sample_mm": 0.0020978856348082553
+    },
+    "Lens 2 convex pupil": {
+      "high_triangles": 13824,
+      "optimized_triangles": 1344,
+      "sample_count": 68260,
+      "max_sample_mm": 0.001901134252449269
+    },
+    "Lens 3 satin aluminium barrel": {
+      "high_triangles": 3168,
+      "optimized_triangles": 1848,
+      "sample_count": 22572,
+      "max_sample_mm": 0.004650313157150497
+    },
+    "Lens 3 polished rim": {
+      "high_triangles": 2592,
+      "optimized_triangles": 1512,
+      "sample_count": 18468,
+      "max_sample_mm": 0.004601362492338832
+    },
+    "Lens 3 optical backing": {
+      "high_triangles": 576,
+      "optimized_triangles": 336,
+      "sample_count": 4108,
+      "max_sample_mm": 0.00409087698787426
+    },
+    "Lens 3 black surround": {
+      "high_triangles": 2016,
+      "optimized_triangles": 1176,
+      "sample_count": 14364,
+      "max_sample_mm": 0.0041538135569148555
+    },
+    "Lens 3 optical stack": {
+      "high_triangles": 14400,
+      "optimized_triangles": 1848,
+      "sample_count": 73116,
+      "max_sample_mm": 0.00394402499343881
+    },
+    "Lens 3 inner optical cone": {
+      "high_triangles": 10944,
+      "optimized_triangles": 1848,
+      "sample_count": 57564,
+      "max_sample_mm": 0.002097885634809175
+    },
+    "Lens 3 convex pupil": {
+      "high_triangles": 13824,
+      "optimized_triangles": 1344,
+      "sample_count": 68260,
+      "max_sample_mm": 0.0018948511563899593
+    },
+    "Flash bezel": {
+      "high_triangles": 1120,
+      "optimized_triangles": 640,
+      "sample_count": 7920,
+      "max_sample_mm": 0.0023363137362644995
+    },
+    "Flash diffuser": {
+      "high_triangles": 1344,
+      "optimized_triangles": 768,
+      "sample_count": 9504,
+      "max_sample_mm": 0.0019705272422016825
+    },
+    "Flash inner emitter": {
+      "high_triangles": 896,
+      "optimized_triangles": 512,
+      "sample_count": 6340,
+      "max_sample_mm": 0.0009085664529934303
+    },
+    "Volume rocker seam": {
+      "high_triangles": 672,
+      "optimized_triangles": 352,
+      "sample_count": 4608,
+      "max_sample_mm": 0.0032059729175500998
+    },
+    "Volume rocker": {
+      "high_triangles": 1004,
+      "optimized_triangles": 380,
+      "sample_count": 6232,
+      "max_sample_mm": 0.004590086777932277
+    },
+    "Side key seam": {
+      "high_triangles": 672,
+      "optimized_triangles": 352,
+      "sample_count": 4608,
+      "max_sample_mm": 0.003205972917549729
+    },
+    "Side key": {
+      "high_triangles": 1004,
+      "optimized_triangles": 380,
+      "sample_count": 6232,
+      "max_sample_mm": 0.004590086777932748
+    },
+    "USB dark recess floor": {
+      "high_triangles": 1004,
+      "optimized_triangles": 476,
+      "sample_count": 6664,
+      "max_sample_mm": 0.004452203232657751
+    },
+    "USB tongue": {
+      "high_triangles": 1004,
+      "optimized_triangles": 284,
+      "sample_count": 5800,
+      "max_sample_mm": 0.003324148039313037
+    },
+    "USB contact 0": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.001014406571062632
+    },
+    "USB contact 1": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.001014406571062632
+    },
+    "USB contact 2": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710623075
+    },
+    "USB contact 3": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710623075
+    },
+    "USB contact 4": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710622316
+    },
+    "USB contact 5": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710621986
+    },
+    "USB contact 6": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710621986
+    },
+    "USB contact 7": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710622006
+    },
+    "USB contact 8": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710623075
+    },
+    "USB contact 9": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710623238
+    },
+    "USB contact 10": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.001014406571062632
+    },
+    "USB contact 11": {
+      "high_triangles": 1004,
+      "optimized_triangles": 236,
+      "sample_count": 5584,
+      "max_sample_mm": 0.0010144065710626627
+    },
+    "Speaker slot backing": {
+      "high_triangles": 1004,
+      "optimized_triangles": 332,
+      "sample_count": 6016,
+      "max_sample_mm": 0.004363120699359443
+    },
+    "Speaker perforated grille": {
+      "high_triangles": 8288,
+      "optimized_triangles": 4544,
+      "sample_count": 57280,
+      "max_sample_mm": 0.006165616246846126
+    },
+    "SIM tray": {
+      "high_triangles": 656,
+      "optimized_triangles": 464,
+      "sample_count": 5040,
+      "max_sample_mm": 0.002215899716504452
+    },
+    "SIM recess backing": {
+      "high_triangles": 1004,
+      "optimized_triangles": 476,
+      "sample_count": 6664,
+      "max_sample_mm": 0.004946892480731009
+    }
+  },
+  "max_sample_mm": 0.0068615774575717554,
+  "sample_count": 1044560,
+  "visual": {
+    "artistic_pairs": 26,
+    "optimization_pairs": 16,
+    "color_frames": 84,
+    "full_resolution_macro_pairs": 2,
+    "pixel_comparison_size": [
+      640,
+      800
+    ],
+    "comparisons": [
+      {
+        "rig": "soft",
+        "view": "rear-3q",
+        "mean_channel_255": 0.014455078125,
+        "fraction_pixels_gt10": 6.8359375e-05
+      },
+      {
+        "rig": "soft",
+        "view": "camera",
+        "mean_channel_255": 0.11107096354166666,
+        "fraction_pixels_gt10": 0.00078515625
+      },
+      {
+        "rig": "soft",
+        "view": "camera-macro",
+        "mean_channel_255": 0.182474609375,
+        "fraction_pixels_gt10": 0.00266015625
+      },
+      {
+        "rig": "soft",
+        "view": "port",
+        "mean_channel_255": 0.01116015625,
+        "fraction_pixels_gt10": 3.125e-05
+      },
+      {
+        "rig": "soft",
+        "view": "buttons",
+        "mean_channel_255": 0.007447916666666667,
+        "fraction_pixels_gt10": 9.765625e-06
+      },
+      {
+        "rig": "soft",
+        "view": "screen-detail",
+        "mean_channel_255": 0.0015716145833333333,
+        "fraction_pixels_gt10": 9.765625e-06
+      },
+      {
+        "rig": "soft",
+        "view": "top",
+        "mean_channel_255": 0.0002591145833333333,
+        "fraction_pixels_gt10": 0.0
+      },
+      {
+        "rig": "soft",
+        "view": "bottom",
+        "mean_channel_255": 0.0011477864583333333,
+        "fraction_pixels_gt10": 3.90625e-06
+      },
+      {
+        "rig": "contrast",
+        "view": "rear-3q",
+        "mean_channel_255": 0.012629557291666666,
+        "fraction_pixels_gt10": 0.000111328125
+      },
+      {
+        "rig": "contrast",
+        "view": "camera",
+        "mean_channel_255": 0.08842252604166667,
+        "fraction_pixels_gt10": 0.001080078125
+      },
+      {
+        "rig": "contrast",
+        "view": "camera-macro",
+        "mean_channel_255": 0.24073958333333334,
+        "fraction_pixels_gt10": 0.002923828125
+      },
+      {
+        "rig": "contrast",
+        "view": "port",
+        "mean_channel_255": 0.017520182291666665,
+        "fraction_pixels_gt10": 0.000162109375
+      },
+      {
+        "rig": "contrast",
+        "view": "buttons",
+        "mean_channel_255": 0.006289713541666667,
+        "fraction_pixels_gt10": 7.8125e-06
+      },
+      {
+        "rig": "contrast",
+        "view": "screen-detail",
+        "mean_channel_255": 0.0005494791666666666,
+        "fraction_pixels_gt10": 0.0
+      },
+      {
+        "rig": "contrast",
+        "view": "top",
+        "mean_channel_255": 0.00043684895833333336,
+        "fraction_pixels_gt10": 5.859375e-06
+      },
+      {
+        "rig": "contrast",
+        "view": "bottom",
+        "mean_channel_255": 0.0015221354166666666,
+        "fraction_pixels_gt10": 1.953125e-05
+      }
+    ],
+    "max_mean_channel_255": 0.24073958333333334,
+    "max_fraction_pixels_gt10": 0.002923828125,
+    "inspection": "All body/detail sheets, four color sheets, both dense/optimized macro pairs and corrected top/bottom views inspected. Small optical edge aliasing and specular differences remain; no material loss in audited scale.",
+    "frame_sha256": {
+      "baseline-final-soft/bottom.png": "c02697bf70a22a6e68b85fc93c78a1aea1281d2903b79daade7edacd9be88827",
+      "baseline-final-soft/buttons-side.png": "2f6e11de2b1b80efb39c062ca79d76eac6fa452b921ad03e905e50c0cacd8d75",
+      "baseline-final-soft/buttons.png": "8d09835533912d6efe219293f7258e33c3a0dcb5c11bae405d68ccd471058226",
+      "baseline-final-soft/camera-macro.png": "b0ebbbc15399b48b445b1a7e22a74b2a63142f33f34d1be5862b101e1157d6be",
+      "baseline-final-soft/camera.png": "3a0f4304c585ece6f888315b756b5ff35869fdf720aa479eb3c7052362ca27a1",
+      "baseline-final-soft/front-3q.png": "eb2d4a3ef16bdcdd2461fd47ed98f37e2c99ff161f96684df9c6473b8337067c",
+      "baseline-final-soft/front.png": "adb4f2e558be85e87b23f876ca47319f29dbfab3986d6888a61381b4d4e58757",
+      "baseline-final-soft/plain-side.png": "0c20b9d8ccd81107f7e1b9846047d920593f495b65537b2e5feca060382b7504",
+      "baseline-final-soft/port.png": "fe88d6c4b6946fb4eba9cfa096ffcdeb7ba967b7f62fb7b930ed7ec1d57d1f8b",
+      "baseline-final-soft/rear-3q.png": "08b5d219452dc9766a960130a64625e7cd6c0c622f9434b766d84613e7c8d7ca",
+      "baseline-final-soft/rear.png": "4d1b728929cc6ca6b399a401b9e212f88fab8de4f56a1646bbf1b9854861b95e",
+      "baseline-final-soft/screen-detail.png": "8ba95d3a6c579b240c32bce4a0ffbe46df58d083dc5c1205d17297c85fb1e777",
+      "baseline-final-soft/top.png": "d6830b7b7b2911c3ea3ed8ad054f270e5ee3bb12cc8c1607197608f5c01f172a",
+      "baseline-final-contrast/bottom.png": "2f13a6879a35c6070c6d493d2c5b4a65c4cdd691e381f88e25b93d9caf32f8eb",
+      "baseline-final-contrast/buttons-side.png": "0b41fa404373e2b13cf1f0d6580e8beb7b64a2b5be1a0036aa4ded94ea6cc43c",
+      "baseline-final-contrast/buttons.png": "fe33e899ed505452d53005884e79ca4dce84270d42a15c1bcda3cf746f3b7dca",
+      "baseline-final-contrast/camera-macro.png": "e25d01a85d2c572a78a7477dd54b0170c2a1be8d447a282a1dd4e5b5aff5ce41",
+      "baseline-final-contrast/camera.png": "b7d6f3b684898a7b60e8f236a2d7eabb5d3951cc2f29aa147bf6f709e5bbfc26",
+      "baseline-final-contrast/front-3q.png": "41c6369312ef77a8e4d026d56866bef079a6ae76896addfb3034ae96330bab32",
+      "baseline-final-contrast/front.png": "4d6e78d29c33355dd6c0ada92bd39968b33e50279b368169266601e306fdd146",
+      "baseline-final-contrast/plain-side.png": "32077dfabd3ac81adb0fca4943b3c555bb8bc3c97ce59a837db1930230faa9b5",
+      "baseline-final-contrast/port.png": "97e0a68c69e2c72811b40b9726215667fdb91f78ae1ae19a8eba6b714b9f45af",
+      "baseline-final-contrast/rear-3q.png": "6b1754c3276234212701993b03c514626c65ea90597b0e1fccf380919143d38f",
+      "baseline-final-contrast/rear.png": "6ccf8c6bf66b2eff5c1444343ad0c9c83eb6b81fb14c039306ffc0b6118f2f96",
+      "baseline-final-contrast/screen-detail.png": "98ab2daf5f342aaf9d723ade248c6a246dcb1a18cce854cb7434dce1c2d289a5",
+      "baseline-final-contrast/top.png": "95c54273c17ec0a039135f9b0b1fa8186e782ff8d9fda05c99ecce6447b3c136",
+      "candidate-final-soft/bottom.png": "0a2be1ce49eee271c3d4721f12ffc734497034c1e9172fe9a3014af63319bce3",
+      "candidate-final-soft/buttons-side.png": "e7da04860c78e939b567fa0526843914950d4151255582027b42a25e47e6f574",
+      "candidate-final-soft/buttons.png": "ad6eafa65e1165a55804313f0abed083aa60e3dad1be6fce39f2fe85204956c2",
+      "candidate-final-soft/camera-macro.png": "06e93610b3f9cbf6b472d18554cb14e0ecd6ed1aa52912223f62bd2b60994a12",
+      "candidate-final-soft/camera.png": "caa7bdd2ffdbc3a9890279f8241a125e30d25028f365966e306926c23617c6d0",
+      "candidate-final-soft/front-3q.png": "9f0f96a6a380e8369746b996104e4e30c198d1680cd936c3f5d587021d4a6f7e",
+      "candidate-final-soft/front.png": "9dcf4de7e8de2952e3f748b9c3d50ee40680ee0dde5b6c297e23aa5409687330",
+      "candidate-final-soft/plain-side.png": "b6866c869575d4eba4b9b4ed8b8a492377a6ac4bcb25c814feecd27f6d8cda82",
+      "candidate-final-soft/port.png": "7fbbc64430dde53aa7ca74caaf85e91ac2617ef7b303df41de89472e9c716445",
+      "candidate-final-soft/rear-3q.png": "c5b94c0d283d02a0dd46e946edb50e483e36ed3b7bdf9916c5be8dd7f470c35a",
+      "candidate-final-soft/rear.png": "fc6991028539c41a12475a3da55d50c07f00eb6e65251d92db7b2ec02b83cc4c",
+      "candidate-final-soft/screen-detail.png": "bab47e024491f936928598f5cca5b5eb44e1a7e2a46a7947aa0e01d7256ec83d",
+      "candidate-final-soft/top.png": "cd8293b703c7156dd24d38a828e03c68956e14aaa5e6f7246e71bedb2e25f13a",
+      "candidate-final-contrast/bottom.png": "182d0effd83b9b7db36e7e9c55403da74054cb64159a48da2842ce1169fdf86c",
+      "candidate-final-contrast/buttons-side.png": "0fe3646fb452dd64197d74be531cbadc0034760106f7d758eeb071015ac50c3e",
+      "candidate-final-contrast/buttons.png": "2fbc021f88aedd2887e5f7d1abb7d6d386133cae45b98bdf8a5afca6983245c8",
+      "candidate-final-contrast/camera-macro.png": "53bc620ee49bad9f89b9e5a41e295bef5dedee7b6261dc6f77792a9b8af1e937",
+      "candidate-final-contrast/camera.png": "682ca1c9d2dc19cd912275e015bb31769b4c22cdfc7d30e6d22390ffcd397574",
+      "candidate-final-contrast/front-3q.png": "aceac6a954429cea2e02c7b6382c622a9b40db5e5a7e042067aefbfe86e5bce7",
+      "candidate-final-contrast/front.png": "2b4f0ad630f539d78b48ad76edf979b8e93d5381548b900af932a2309e5615ee",
+      "candidate-final-contrast/plain-side.png": "4c456068f1cd3e844a7990d0f4bec5a0dc912b8465c3efc6b307588cc179bc7f",
+      "candidate-final-contrast/port.png": "b63b2be20b52832d145f122f43725dc26d9e8c26ad6939577d355f98fc07c430",
+      "candidate-final-contrast/rear-3q.png": "e51075ddadf0bb8d5c31028829b3b1cf33f76e49395fe18e2e8a90fb4f12ae7a",
+      "candidate-final-contrast/rear.png": "0b04c00d140a55aba30c99b5cc2005856279331272a94d526e25c4bfe140c4a0",
+      "candidate-final-contrast/screen-detail.png": "84ca5dc721bb3d4115659630df89dccef3e0e514a98509f2a3d514d498a773d0",
+      "candidate-final-contrast/top.png": "00769626bc23cb4d095b973c3b8b8a5800352edfd8dd77bfa7349bacc5f42ff8",
+      "high-soft/bottom.png": "34be4dcf98901637f8bba2a567772d4782edee017b53cd4f66ece6179634b48c",
+      "high-soft/buttons.png": "708f8899a177a0c0956a1ed2d8c95f31cd22cb0ee844f8a815d1c7ff40e18c9c",
+      "high-soft/camera-macro.png": "aafaec3a2f0b73d9ca107fbf4f62fc44c03eaab774402d31dc75fd898104ce16",
+      "high-soft/camera.png": "8bd8d704baa0bdbdb2c79d3a1c3c4e51b94509c3f6034ae81331e864934cd6a4",
+      "high-soft/port.png": "e6a9b99c2ed48e6be71d27c3a12de43ca193572b3c7e2615104029ae72c7a0e4",
+      "high-soft/rear-3q.png": "5968b550b603660b1967404a259521f64867aa366923ca46e29e0eed34980303",
+      "high-soft/screen-detail.png": "10e2d37faf46165373ea23d2c56e692ffdbb3a192b61d1b9988bb0f96c8e7273",
+      "high-soft/top.png": "a0c22c1f5b3a8cf08bce66f124a2a125fa04850696d3531db199b99b2fcfc2a5",
+      "high-contrast/bottom.png": "938a58d5f159fb9de82796d3d444d1af2ba6fd12d1bbade18ef884f9540f4149",
+      "high-contrast/buttons.png": "517bf230f52b1606041f859de51b41ea750706cf01ca07b8faab1f2db3de2a52",
+      "high-contrast/camera-macro.png": "ec79abfe01a9fa86363977119de2863c0e6bc92e2a1378d7d42f0cc5451a3c01",
+      "high-contrast/camera.png": "f976ac87c6aafac1eb264d0901ac31bfa822f879485d9cc8af68c186be5bbdc4",
+      "high-contrast/port.png": "ff821422b537de3fcd84ecf3253a4bea78641f413e3aef1b8b1a123a3923a046",
+      "high-contrast/rear-3q.png": "7c1098bd7b7e61f1bfeac219075c1fbe9bc88aadf3b45533114951f408ed78d8",
+      "high-contrast/screen-detail.png": "eab882541b2ebe4de3a5701f2a929500aae5a3e208b6285b9f65af87c3195610",
+      "high-contrast/top.png": "76d8310c1aac8c822470ac45af0957ba5f8150a4c670c3a8335beefa82aeeade",
+      "colors/amber-yellow-off-contrast/camera.png": "30bfe046ac1ec67e78ad4706c7a076d14ccf1e873a9ba3a20865b53e8f0f9cfe",
+      "colors/amber-yellow-off-contrast/front-3q.png": "ed3fe21f0d0a55074f9c33ccfe6c4967c0832c6e7a4d9ffe4bdea9a55aa02e68",
+      "colors/amber-yellow-off-contrast/rear-3q.png": "060450611b299d58797973b1fd5e8b5a7aaed5919be37f68a8792e3d1a7a4e83",
+      "colors/amber-yellow-off-soft/camera.png": "388b0b593e4751d63cfc8e52bd3568bb6a15c5867f7f0031f68c5bacdd998a35",
+      "colors/amber-yellow-off-soft/front-3q.png": "580252e54b0bccbd18ea7cab731c082ea194db4a32605d58283bcf4da270fe17",
+      "colors/amber-yellow-off-soft/rear-3q.png": "c062bf61909f81eb4fbc2826c1b0044e74590d1e6dbffa5d4a731661783fffa2",
+      "colors/amber-yellow-on-contrast/camera.png": "30bfe046ac1ec67e78ad4706c7a076d14ccf1e873a9ba3a20865b53e8f0f9cfe",
+      "colors/amber-yellow-on-contrast/front-3q.png": "9be930f96d2f8e260a8d43c63a7278bfcb006d4f633319e023664295db30c268",
+      "colors/amber-yellow-on-contrast/rear-3q.png": "060450611b299d58797973b1fd5e8b5a7aaed5919be37f68a8792e3d1a7a4e83",
+      "colors/amber-yellow-on-soft/camera.png": "388b0b593e4751d63cfc8e52bd3568bb6a15c5867f7f0031f68c5bacdd998a35",
+      "colors/amber-yellow-on-soft/front-3q.png": "554bca0e491e22a57bfd04e22a92548dd69a338cdaff14eee133687030259a46",
+      "colors/amber-yellow-on-soft/rear-3q.png": "c062bf61909f81eb4fbc2826c1b0044e74590d1e6dbffa5d4a731661783fffa2",
+      "colors/cobalt-violet-off-contrast/camera.png": "1006479e1e370a777b3890b949939cd9a15f28836aeb56bc81b4340f1060c990",
+      "colors/cobalt-violet-off-contrast/front-3q.png": "441b7d2cbbe8873e3dca4ffb358e170da5442cd1379c87b49a0a50e4650ee59a",
+      "colors/cobalt-violet-off-contrast/rear-3q.png": "02faea30d7bc06cc9bdbb7c08ee97f003b4deae74b9d8a594f64145a1840620f",
+      "colors/cobalt-violet-off-soft/camera.png": "969b89034dc99f6bdaacffc3d2b9e86d2766414b1dd1bc62ccd9a1940740a571",
+      "colors/cobalt-violet-off-soft/front-3q.png": "4a77503624436df98cc59ebbe4b4d60dfc399c3f7226ac7a39dd5ef063b43681",
+      "colors/cobalt-violet-off-soft/rear-3q.png": "e8d76dcec52587d3c739ddd1ea8eb6f568d46ae05b3a6f0018e7317352a3b12e",
+      "colors/cobalt-violet-on-contrast/camera.png": "1006479e1e370a777b3890b949939cd9a15f28836aeb56bc81b4340f1060c990",
+      "colors/cobalt-violet-on-contrast/front-3q.png": "d865076c36a0be8374317c3fa1d70cb7a09061c69f6f0951daaa2fc379660b26",
+      "colors/cobalt-violet-on-contrast/rear-3q.png": "02faea30d7bc06cc9bdbb7c08ee97f003b4deae74b9d8a594f64145a1840620f",
+      "colors/cobalt-violet-on-soft/camera.png": "969b89034dc99f6bdaacffc3d2b9e86d2766414b1dd1bc62ccd9a1940740a571",
+      "colors/cobalt-violet-on-soft/front-3q.png": "f5a27486e833918e4cebf41211d3d69d1a34572df8002145f2bc6ffd4db4d80a",
+      "colors/cobalt-violet-on-soft/rear-3q.png": "e8d76dcec52587d3c739ddd1ea8eb6f568d46ae05b3a6f0018e7317352a3b12e",
+      "colors/jade-green-off-contrast/camera.png": "58f2dde70764bf9db1ef6e799e0fe350b18b97fcb0b5829f4240ac5357892274",
+      "colors/jade-green-off-contrast/front-3q.png": "0eb979b511e6d48cab6015eeb18da11cd95e713e1c0f767798638bac44c24f6c",
+      "colors/jade-green-off-contrast/rear-3q.png": "d6d8dc384e6aaaa059e665846bb77dd072cc0b231e8fed04328db8cf2f83774d",
+      "colors/jade-green-off-soft/camera.png": "10f54feaa81d748d98324a6d0b2bd20c8ea27af5c3712c90e81733270415841f",
+      "colors/jade-green-off-soft/front-3q.png": "21dc5c86aa1660e6e9ccaaa72f43b965b540fe8fe9aa01f386115b47f7f32339",
+      "colors/jade-green-off-soft/rear-3q.png": "ac64e850761e787ddb3241481d464e47076619313da080f6ccfee7ac825189c7",
+      "colors/jade-green-on-contrast/camera.png": "58f2dde70764bf9db1ef6e799e0fe350b18b97fcb0b5829f4240ac5357892274",
+      "colors/jade-green-on-contrast/front-3q.png": "5138699547d9b709311894248f1fe7d1d1b8c43e8b076ee3cfe514c962fee777",
+      "colors/jade-green-on-contrast/rear-3q.png": "d6d8dc384e6aaaa059e665846bb77dd072cc0b231e8fed04328db8cf2f83774d",
+      "colors/jade-green-on-soft/camera.png": "10f54feaa81d748d98324a6d0b2bd20c8ea27af5c3712c90e81733270415841f",
+      "colors/jade-green-on-soft/front-3q.png": "731aca0a9c328e4f270eca3a0dfa4809d5069d9a241c6a67812c5438bab21007",
+      "colors/jade-green-on-soft/rear-3q.png": "ac64e850761e787ddb3241481d464e47076619313da080f6ccfee7ac825189c7",
+      "colors/marble-gray-off-contrast/camera.png": "3876615f57d4f9b8e6f2eb1a6cd9190ee63d40bdf55b3754816ee04b25940ce2",
+      "colors/marble-gray-off-contrast/front-3q.png": "f2c54d6dc2741b8aba5f85c691330b28e0f03455cc8d34d14509fd33236d25ee",
+      "colors/marble-gray-off-contrast/rear-3q.png": "e93e8d6652aec8453bc8ab12eb84b47ec5790e2ecb62156639e09fb59d04af32",
+      "colors/marble-gray-off-soft/camera.png": "b41382268c420d75c002d6ae31b27af728d5c1ee6b021a0f2f7d4b2271bc20e4",
+      "colors/marble-gray-off-soft/front-3q.png": "916b79abad0b02c89f05fdb1ebf28ee9cf96dbeccdd157551bfdeaa75a581e97",
+      "colors/marble-gray-off-soft/rear-3q.png": "3708950d7d6dce105862e459ca3e5a7a3a00b60ab044f16d295e0be79ea5e801",
+      "colors/marble-gray-on-contrast/camera.png": "3876615f57d4f9b8e6f2eb1a6cd9190ee63d40bdf55b3754816ee04b25940ce2",
+      "colors/marble-gray-on-contrast/front-3q.png": "09dff0713a151f2e51de00b2ecd3c56c93608b4dab71045aafa72946c82de063",
+      "colors/marble-gray-on-contrast/rear-3q.png": "e93e8d6652aec8453bc8ab12eb84b47ec5790e2ecb62156639e09fb59d04af32",
+      "colors/marble-gray-on-soft/camera.png": "b41382268c420d75c002d6ae31b27af728d5c1ee6b021a0f2f7d4b2271bc20e4",
+      "colors/marble-gray-on-soft/front-3q.png": "25ad38d3f49228f1dcadb9250b4761a1c99e77f66b4372347979ee5ddd969345",
+      "colors/marble-gray-on-soft/rear-3q.png": "3708950d7d6dce105862e459ca3e5a7a3a00b60ab044f16d295e0be79ea5e801",
+      "colors/onyx-black-off-contrast/camera.png": "c94b8217a4ad7c6e742ac1075cbc5ce84499f84bb6903384666eea8c12640bc3",
+      "colors/onyx-black-off-contrast/front-3q.png": "30ccc36de91f6880049bb76721ba3bb8d32056e67cf8189a630feced153bdbab",
+      "colors/onyx-black-off-contrast/rear-3q.png": "b6205f901b88a122e007070eaf55a3992e053af20ce3c869f389a07e90155ae0",
+      "colors/onyx-black-off-soft/camera.png": "d1c3eccbdd431f8874da63716f83c840c16ecd3d9b15502a2257d443397f55c0",
+      "colors/onyx-black-off-soft/front-3q.png": "41994e4af471f33afd82c3e986fce5f8cda798746c652412fa1b092a836b75df",
+      "colors/onyx-black-off-soft/rear-3q.png": "a59f84acdd39e4c3ed20dbe9f56a0e1c245d42d091c511c49ffa533828ccc6a1",
+      "colors/onyx-black-on-contrast/camera.png": "c94b8217a4ad7c6e742ac1075cbc5ce84499f84bb6903384666eea8c12640bc3",
+      "colors/onyx-black-on-contrast/front-3q.png": "b5b04012483fe16a3ffa6604d8dfde7025da1a4d143a1f9f70fcc9f8eb14c437",
+      "colors/onyx-black-on-contrast/rear-3q.png": "b6205f901b88a122e007070eaf55a3992e053af20ce3c869f389a07e90155ae0",
+      "colors/onyx-black-on-soft/camera.png": "d1c3eccbdd431f8874da63716f83c840c16ecd3d9b15502a2257d443397f55c0",
+      "colors/onyx-black-on-soft/front-3q.png": "11e2ff075ec99bdc5fa2278e3209aa965434f4562ae0c00bff4d178589f9ba86",
+      "colors/onyx-black-on-soft/rear-3q.png": "a59f84acdd39e4c3ed20dbe9f56a0e1c245d42d091c511c49ffa533828ccc6a1",
+      "colors/sandstone-orange-off-contrast/camera.png": "389b213eb178c9b813c11f148b8ea85008210084237ae53a34f965e04a0444df",
+      "colors/sandstone-orange-off-contrast/front-3q.png": "5da11d057e362edeff08613f0a0a224722906fda3c9f503106fe1235d7564913",
+      "colors/sandstone-orange-off-contrast/rear-3q.png": "5a8576d73beecb18b64b3ff9ab537399af15f6834395561335780cbf19190ddb",
+      "colors/sandstone-orange-off-soft/camera.png": "d92d6a49e9b97c01e873befe1845bb76bb337d66afbf38ee98b60a8a7284331b",
+      "colors/sandstone-orange-off-soft/front-3q.png": "964d2a4af42dcfa5b5515c34236bdc6aa426df91e8bafc315a9543b4bd58b83c",
+      "colors/sandstone-orange-off-soft/rear-3q.png": "1a348656ed4e81d083db71572fa6ce48455758020c2bd90431036a3083155985",
+      "colors/sandstone-orange-on-contrast/camera.png": "389b213eb178c9b813c11f148b8ea85008210084237ae53a34f965e04a0444df",
+      "colors/sandstone-orange-on-contrast/front-3q.png": "03481807e99ece3f3d3c84a83ec4fd922fed10a579984d6d3364fd0f8756580e",
+      "colors/sandstone-orange-on-contrast/rear-3q.png": "5a8576d73beecb18b64b3ff9ab537399af15f6834395561335780cbf19190ddb",
+      "colors/sandstone-orange-on-soft/camera.png": "d92d6a49e9b97c01e873befe1845bb76bb337d66afbf38ee98b60a8a7284331b",
+      "colors/sandstone-orange-on-soft/front-3q.png": "f735082402ada998bb7aa8b3e117c8b576b0b991738c8631a75331b72ec39321",
+      "colors/sandstone-orange-on-soft/rear-3q.png": "1a348656ed4e81d083db71572fa6ce48455758020c2bd90431036a3083155985",
+      "colors/sapphire-blue-off-contrast/camera.png": "c9ac1f0744cc584187a6ae1909cdd374e1f0b05d3ff136e666dd8b97a4dca0c8",
+      "colors/sapphire-blue-off-contrast/front-3q.png": "7f16af4bed16a27dedcc46df0a584acf92035a8b987982be099f6fc2c63669f2",
+      "colors/sapphire-blue-off-contrast/rear-3q.png": "84636fec6bd6e3a9ef1cd16e41d0a022a7075221f51816010dc4bad98e98aaa4",
+      "colors/sapphire-blue-off-soft/camera.png": "f9568271287a4a1391aaf714a283dca272c96ef92fa263a58ebf6d843d3dcc7a",
+      "colors/sapphire-blue-off-soft/front-3q.png": "c73c03258c5cb2e127cddc6584523e1d9b41c2e37c2fb730e4109bfb14801b88",
+      "colors/sapphire-blue-off-soft/rear-3q.png": "8fdd988fbd47a8d0407e338c84510b75ed850aa1223fc185cf506fbd24cbd555",
+      "colors/sapphire-blue-on-contrast/camera.png": "c9ac1f0744cc584187a6ae1909cdd374e1f0b05d3ff136e666dd8b97a4dca0c8",
+      "colors/sapphire-blue-on-contrast/front-3q.png": "ffe84bc41798ed9d4310ca0c525160eb19275c635579f94636e041eb2ea60262",
+      "colors/sapphire-blue-on-contrast/rear-3q.png": "84636fec6bd6e3a9ef1cd16e41d0a022a7075221f51816010dc4bad98e98aaa4",
+      "colors/sapphire-blue-on-soft/camera.png": "f9568271287a4a1391aaf714a283dca272c96ef92fa263a58ebf6d843d3dcc7a",
+      "colors/sapphire-blue-on-soft/front-3q.png": "af4a97c9fbcb10d5e5269391917427db29f66738ba53e9f0cc68aae55a532f33",
+      "colors/sapphire-blue-on-soft/rear-3q.png": "8fdd988fbd47a8d0407e338c84510b75ed850aa1223fc185cf506fbd24cbd555"
+    }
+  },
+  "family_regression": {
+    "shared_parts": 52,
+    "centered_vertices_rounded_to_mm": 1e-06,
+    "max_coordinate_difference_rounded_mm": 0,
+    "accepted_s24_variant_hashes_verified": 14,
+    "historical_plus_variant_hashes_verified": 14,
+    "generator_blob": "9c59edbce53cc205b2b472c3139c82100248b5e1"
+  }
+}
