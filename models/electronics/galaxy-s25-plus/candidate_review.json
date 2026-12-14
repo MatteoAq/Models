@@ -1,0 +1,145 @@
+{
+  "id": "R010B",
+  "version": "2.0.0-candidate",
+  "status": "review",
+  "date": "2026-12-14",
+  "source_blobs": {
+    "model_v2": "9401ea367d3515dc63f245fc45f8ad00e80a4800",
+    "test_v2": "92cc3fb58d47dbe8b4d7f1d9fc9d94cc7f52bcce",
+    "audit_preview_s25_plus": "009dd240b0e3d811047c4477b711519b4ec1c265",
+    "audit_optimization": "ed421ba88c7b42af56d948895696febe96e0d0a6"
+  },
+  "dependencies": {
+    "s25_v2": "3c454a2195effd3ca038ff2b651cfe48ab3ac6aa",
+    "s25_optics": "cdcdc2ff8fea0357439b154ab1a94dcf5148b32a",
+    "s24_v2": "9c59edbce53cc205b2b472c3139c82100248b5e1",
+    "preview": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+  },
+  "metrics": {
+    "parts": 66,
+    "historical_parts": 90,
+    "historical_triangles": 83964,
+    "dense_triangles": 188468,
+    "optimized_triangles": 58820,
+    "dense_vertices": 124378,
+    "optimized_vertices": 50810,
+    "navy_off_historical_bytes": 2629124,
+    "navy_off_dense_bytes": 5119180,
+    "navy_off_optimized_bytes": 1935600,
+    "navy_on_historical_bytes": 2749544,
+    "navy_on_dense_bytes": 5239624,
+    "navy_on_optimized_bytes": 2056044,
+    "materials_off_on": [
+      25,
+      26
+    ],
+    "textures_off_on": [
+      0,
+      2
+    ],
+    "decoded_texture_rgba8_bytes_off_on": [
+      0,
+      2995200
+    ],
+    "sample_count": 1047908,
+    "max_sample_mm": 0.0065408024782875095,
+    "max_sample_part": "Rear matte glass"
+  },
+  "variants": {
+    "navy_off": {
+      "bytes": 1935600,
+      "sha256": "41a99f043ed58d03d8a18b0213283e472fd609dcacdcf57a8c11174df010bb5e"
+    },
+    "navy_on": {
+      "bytes": 2056044,
+      "sha256": "ad97798847c118673ab8b04d4dcc8e2847c70dd3cded45601a30cc14e762e6d9"
+    },
+    "icyblue_off": {
+      "bytes": 1935584,
+      "sha256": "91c459337d25104f34c771c814bf69331a66a8046f70c0347c238ab591613085"
+    },
+    "icyblue_on": {
+      "bytes": 2068632,
+      "sha256": "44d3cacfd402ce5ea15c94aeb0a781497f86e06751be691a7d04f64b7bdd4e9b"
+    },
+    "mint_off": {
+      "bytes": 1935584,
+      "sha256": "ad89863b1a58b7fa255b7aa20487bb7a347e53912877426fa1dfbef87c45bfcd"
+    },
+    "mint_on": {
+      "bytes": 2064184,
+      "sha256": "5289e9a8bb648961eb7908e16aa590e008e04ead1cb4b3354675f18df0ca45b2"
+    },
+    "silver-shadow_off": {
+      "bytes": 1935588,
+      "sha256": "6aae6d6698150dde58f2cb5d08294da34ad2c34cf9d73d2f4a8a96c65c92aa22"
+    },
+    "silver-shadow_on": {
+      "bytes": 2064636,
+      "sha256": "2e27a210f090e1c32a9449cceb9119c37ea5068c2ee77c08e82471a745582c42"
+    },
+    "blueblack_off": {
+      "bytes": 1935608,
+      "sha256": "b19ed74e97fbbce36410a23ca5423bc1d515065e62f2bb6f169411acbc8b502d"
+    },
+    "blueblack_on": {
+      "bytes": 2044892,
+      "sha256": "c3bb0afbf0429ac01f7894826a62354dfb2e26645f95e41c2ae97ff374e10cd2"
+    },
+    "coralred_off": {
+      "bytes": 1935596,
+      "sha256": "a017a31d7a09e3872bd666f8fa7ef611659db6eb21dcb00d1879c170b4406a6b"
+    },
+    "coralred_on": {
+      "bytes": 2058784,
+      "sha256": "17bcb8851612d086452ad6561fb24f9cab8174638f720b8ff4ed2f0916801679"
+    },
+    "pinkgold_off": {
+      "bytes": 1935584,
+      "sha256": "dfe677488147eebb4a496f82eabdae38960ab8ec80f4f742808a5459c545be89"
+    },
+    "pinkgold_on": {
+      "bytes": 2066624,
+      "sha256": "74ad00a77d9fbf69810ca18e47ad1712c5acc7fd2c8a0f2e756f4996d7e528ac"
+    }
+  },
+  "tests": {
+    "final_variant_count": 14,
+    "determinism": "PASS, each configuration generated twice",
+    "geometry_roundtrip": "PASS: physical recesses, closed parts, scale, material and UV presence, round-trip",
+    "dense_comparison": "PASS: all 14 configurations preserve materials, images, topology, connectivity, valid normal and UV attributes. Bidirectional sampled deviation on navy off.",
+    "common_assemblies": 52,
+    "s25_control_navy_on_sha256": "e2811468ff9c0827268751cb4e9b7fa25723a98d1d809beadb139659f6420c0d",
+    "historical_v1_exports_reproduced_in_this_cycle": false,
+    "local_dependency_scope": "Exact S25 v2 and optics, S24 v2 and preview sources; relevant shared iPhone functions from local mirror. R010A control matched its canonical hash."
+  },
+  "visual": {
+    "views_per_rig": 14,
+    "rigs": [
+      "soft",
+      "contrast"
+    ],
+    "resolution": [
+      640,
+      800
+    ],
+    "soft_max_mean_abs_rgb_8bit": 0.2581471354166667,
+    "contrast_max_mean_abs_rgb_8bit": 0.40414127604166666,
+    "palette_frames": 56,
+    "palette_size": [
+      400,
+      500
+    ],
+    "observations": "Actual candidate and matched dense renders: common optical assemblies, buttons and ports are coherent, slight reflection differences at camera macro. Thin light edge aliasing and low contrast in dark colors remain. Palette sheets opened in both screen states and both rigs."
+  },
+  "pending": [
+    "Reproduce original R010B v1 exports against historical hashes and compare actual old/new GLBs at matched scale and illumination.",
+    "Inspect all remaining full-resolution matched views and any visible seams; fix if needed.",
+    "Final acceptance only after complete historical and visual audit."
+  ],
+  "commands": [
+    "python test_v2.py --exports exports/variants",
+    "python audit_optimization.py --variants exports/variants --out audit_full.json (fresh output for a new revision)",
+    "python audit_preview_s25_plus.py exports/variants/navy-on.glb --out preview --rig contrast"
+  ]
+}
