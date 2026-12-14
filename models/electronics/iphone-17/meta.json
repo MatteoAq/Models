@@ -1,12 +1,12 @@
 {
   "id": "R008A",
   "parent_catalog_id": "R008",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "iPhone 17 – procedural visual proxy",
   "category": "H01",
   "status": "accepted",
   "scope": "External product visualization, not manufacturing CAD or optimized mobile game LOD",
-  "model": "model_v2.py",
+  "model": "model_v21.py",
   "license": "NOASSERTION",
   "provenance": {
     "original_project": "MatteoAq/RenderStudio",
@@ -123,64 +123,87 @@
   },
   "metrics": {
     "parts": 66,
-    "triangles": 142800,
-    "generator_bytes": 19176,
+    "triangles": 56872,
+    "generator_bytes": 21569,
     "audit_preview_bytes": 3133,
-    "test_bytes": 10535,
-    "glb_sage_off_bytes": 5223316,
-    "glb_sage_on_bytes": 5334212
+    "test_bytes": 10561,
+    "glb_sage_off_bytes": 2532964,
+    "glb_sage_on_bytes": 2643864,
+    "exported_vertices": 48880
   },
   "commands": {
     "install": "python -m pip install -r ../iphone-15/requirements.txt && python -m pip install vtk==9.6.2",
-    "generate": "python model_v2.py --color sage --screen off --out exports/iphone17-v2.glb",
-    "test": "python test_v2.py --out audit --resume",
-    "preview": "python audit_preview_17.py audit/sage-off.glb --out audit/sage-off-soft --rig soft --resume",
-    "preview_all": "python test_v2.py --out audit --render-only --resume"
+    "generate": "python model_v21.py --color sage --screen off --out exports/iphone17-v21.glb",
+    "test": "python test_v21.py --out qa-v21 --resume",
+    "preview": "python audit_preview_17.py qa-v21/sage-off.glb --out qa-v21/sage-off-soft --rig soft --resume",
+    "preview_all": "python test_v21.py --out qa-v21 --render-only --resume",
+    "optimization": "python audit_optimization.py --qa qa-v21 --out optimization-metrics.json --resume"
   },
   "qa": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "environment": "Linux, Python 3.13, NumPy, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
-    "geometry": "PASS: every mesh watertight, consistently wound and positive volume; measured extents, non-overlapping glass/display, matched rear cutouts, optical radial seams, machined control and SIM pockets, recessed front camera, port and grille geometry.",
-    "export": "PASS: all ten variants, normals, UV, PBR and textures, round-trip triangle counts, bounds and welded topology.",
-    "determinism": "PASS: all ten variants twice exported byte-identically.",
-    "regression": "Existing generator sources unchanged. Rebuilt v1 sage-off SHA-256 exactly matched historical QA. No changes to RenderStudio.",
-    "visual": "PASS for external visual proxy: 70 intact final PNGs, 10 sheets, both lighting rigs, all five colors, on/off states, front/rear/side/top/bottom, macro optics, control/SIM/buttons/port and front camera; v1/v2 same camera and light comparisons. Black macro opened under both lights. Lens geometry reads as deep rounded components rather than flat rings; flash is continuous; joined plateau perimeter, frame and glass. Dark finish loses some contrast under dark rig.",
-    "source_id": "a2993cffaa920134de228e4d72fd8c6806bc3e793644b23f08728bd0de374f37",
+    "geometry": "PASS all original geometric checks; 66 closed parts, 56872 triangles; per-part topology unchanged, bounds within 0.01 mm; sampled deviation 0.007614 mm.",
+    "export": "PASS all ten variants; identical materials, texture bytes, mesh attribute layout; raw normal/UV checks and decoded embedded images.",
+    "determinism": "PASS all ten variants twice byte-identical; reproduced all ten historical v2.0 hashes.",
+    "visual": "Both light rigs and all five colors, on/off; first candidate flash lost visible rings. Final 0.00025 mm profile tolerance restores rings. Thin optical reflections differ slightly; no substantial degradation at reviewed scale. 30 matched pairs, 60 color frames, eight sheets inspected and two full-resolution macro comparisons.",
+    "source_id": "0bfa3ede0f764abafff8984501b18f45e1c45a99ed850367a21dd0ec16b08b8a",
     "variant_sha256": {
-      "sage-off": "b22438f4fcf44ed7d1a7b6d550e019a7510699d47394c906adadb5a22ce8c64c",
-      "sage-on": "5972a7d803987cb60979bfe61350a19c181a2ae13049510b0c44c24fde59e4bf",
-      "mist-blue-off": "1d759ee35ddb51bfcf552d54577372f6e3cc04e97c195623272d1ef9c59574dd",
-      "mist-blue-on": "82fbd64634b56070237a28305c22b4703dec8853398564181269fd34157e7d78",
-      "lavender-off": "fb1a1c1b352003864b7df4b474cbb18c6e1a7fa1805d03152be02dbc363804a2",
-      "lavender-on": "033de195eed1d16667d5880983d74f4064c1071e4b5661b678b8114c771e60a8",
-      "white-off": "f96935a94985d6c1033830d09db8c85282a8bbf4d2485e4ba98ba9a3e875f35c",
-      "white-on": "4733783ba1384f634f9c24b995cf40d4677260250d03b0a5f8e045cc8530793f",
-      "black-off": "696fa9180ede5e4cf814c5e34f650d63f2b56c06598dda4cda68211c120ef28b",
-      "black-on": "dafe458c27947a4ffc3d2616f7e29c2c2fb079dafde898b86bd859f56b68207b"
+      "sage-off": "88aa215732f62b702391c0866048581ea29942f405baa1258491c2018027672f",
+      "sage-on": "faca29cd02ccabef4116f92e4e75ede7c289058ad3d0a27da15c276d46653da1",
+      "mist-blue-off": "d01d464e7c643a52eeba462e363e983c112daaa831c1625a3ab64eb6d3deb333",
+      "mist-blue-on": "3bff5af21ee6410b76e19c564a27860031db99e4d18234930d086cb904d5bab9",
+      "lavender-off": "5fcaedcb815e43cdfcadce070cecf5ed870a17c6c960fe018c5b482775e64d2b",
+      "lavender-on": "fcd734f0ce085e2300589c33c459163c68b4add9e516cb425f853e50284966bd",
+      "white-off": "cabe7fb62ab1f050e3626d0e3413645ad2de60609f108648075fa637a0c65c09",
+      "white-on": "fd837272d4f7b709f6643cb654ddf49ae234d55ed80d6ce63a91be282f17eca4",
+      "black-off": "af5aacbbb6c5975b0d8cd38c97ec24c0486e0d57e8aef1b2cd450b0c5933d470",
+      "black-on": "c2301ad837bb50874b672254c4ebc6621ab5e53ea336a0e14f2fdf130a96d64d"
     },
-    "rendered_sha256": {
-      "contrast-before-after.png": "110f1f25a718b985a6551721eafab46ddc1d851acb9e03e500bc337e0b08d7de",
-      "contrast-black-camera.png": "5ebe6b903fcd219769c99acc7bd88db22ed60954c390337005cb24a84fab5e2a",
-      "contrast-body.png": "7f8c6569ba566a10ec3bda7236bca0fae36c9a2c27f11fb97f9095b1af41ef0b",
-      "contrast-colors.png": "faeb101581a6e7bcb153a41cf1124f0538f84dbc101bebce0ca21560dd14a48b",
-      "contrast-details.png": "b2080c51893fbb58f1ac87e800b05654cabe6bee68c5bfa44285299589114fd9",
-      "soft-before-after.png": "b1ab754c7f53ecac7a7cb480bc3667de0248c3d01d1772348eb96cb19a410c0e",
-      "soft-black-camera.png": "ec5adb01c58dce104c40b8adcb42363b7558a56fc5e9fa9e390df2166c549055",
-      "soft-body.png": "756ff5438a06f2c755a11d9ecf4440f4a38a3dba56a885c25408e35f5301d858",
-      "soft-colors.png": "c5aa97d39c46cf1435bafdec4df62dff6a0acfd9b3fee858fabf33ce13fdec19",
-      "soft-details.png": "a47c5b9e6467b32997a0bd6c391c787bd09141698b424bfe21a5cd0e36b42f80"
+    "render_sha256": {
+      "colors-off-contrast.png": "ea4a2cda54efa7b77fb902d5b571e67fedc2ea12b961608ee49531ca2475b7eb",
+      "colors-off-soft.png": "b8a151ee6c86dbbb32d1e0c474027dbbf748122147fb6d91634f3b1cb8c34999",
+      "colors-on-contrast.png": "42af7b615b806355feec772cbe05100f43d92bd76e622cd0338bd4579d010371",
+      "colors-on-soft.png": "75bc5697881579a2d1d19a9efe230a3893bd9bea3732f17e37ddd8cfa54689a3",
+      "compare-contrast-body.png": "d1ade9716a95cb95d0bd85979d46b5c21cf21b650619e231abb153fd7fcd4f86",
+      "compare-contrast-details.png": "77505f7ede04a1726d301179fc359aaf2ff89e8779eb3f2810305e322eb3c4d6",
+      "compare-soft-body.png": "41b723e1e240a33d5984e77b73f6c7fea4a72b42fbbb80288f590f27a83f9a9e",
+      "compare-soft-details.png": "5223b69fbaf324c55af75ce7ee71e1190def65fd08f846d64e0d078efe4dff98",
+      "macro-contrast.png": "b1335442236405044c80ea65e34a24bef74d93e1d3ac6ece3ecfa057214ecc92",
+      "macro-soft.png": "388cf4ac46d4fb50f3dc810a3d9f69d057f2ac8196969854e9f3600cdadc9191"
     },
-    "source_sha256": {
-      "model_v2.py": "ae73f778acb83c4f1ffacd1da7da3d3cc52f78969fe585fa596b51845ce864b1",
-      "test_v2.py": "5d403cc73f0231e682390e42529c59d0df07f301bd5b830f5b93e4411f3822ea",
-      "audit_preview_17.py": "e7dd7f17a0fbc37a656c1eec0875412dc258039dfd38ad2262769f4bdeb6bfeb"
+    "tested_git_blobs": {
+      "../iphone-13/model.py": "a1b3a2155ad8959799463708e1381be19e2c2b51",
+      "../iphone-15/model.py": "0605195971755cb6ff18cde4537ff3dbd782e7c2",
+      "../iphone-15/audit_preview.py": "e5470c83a9483734965727ce3d1bd0bf1e38f88e",
+      "../iphone-15/pbr_preview.py": "ddc95b70a43b61134ca7f1fa4a074da258f4387e",
+      "../iphone-15/requirements.txt": "d810727c8747ecd2ba002baed970245f24c99b37",
+      "../iphone-16/model.py": "b267c0f87b19f9b48e5c5b9eb57fe3abb823c48d",
+      "model.py": "bc81afacac28ce2f74159fecb09795f6ce63f3e1",
+      "model_v2.py": "e29f012e3e5ce666aca42eaa170bf0f2f58ee865",
+      "test_v2.py": "5b563c85dacc04c52c1d99964736031504ec0e5c",
+      "audit_preview_17.py": "a214ac7dca7a65840102da39477a08e7094f62df",
+      "model_v21.py": "f9656bd7349116a0980758f37954a4a82211df18",
+      "test_v21.py": "c60029e9d99655b855c3d53452927388a2797ad7",
+      "audit_optimization.py": "edcd092eb002afb82e013114d84729d204ee74f7",
+      "optimization_report.json": "15bece8bd692970e15e5ded8f906cf2128f508fa"
+    },
+    "optimization": {
+      "report": "optimization_report.json",
+      "baseline_triangles": 142800,
+      "optimized_triangles": 56872,
+      "sample_points": 714928,
+      "max_sampled_mm": 0.007614227345140802,
+      "matched_frame_pairs": 30,
+      "color_frames": 60,
+      "full_resolution_macro_pairs": 2
     }
   },
   "limitations": [
     "Local radii, antenna positions and colours are approximate, not manufacturing dimensions.",
     "No physical refraction/transmission, official logo/wallpaper or internal construction. Minor residual edge aliasing and low contrast on black under the dark rig; white flash may be subtle under broad light.",
     "No rig, optimized LOD, case fit or RenderStudio integration verification.",
-    "Intentionally touching or internally intersecting assemblies; not a single printable solid."
+    "Intentionally touching or internally intersecting assemblies; not a single printable solid.",
+    "Minor thin reflection differences; extreme macro and performance not measured."
   ],
   "historical_v1": {
     "version": "1.0.0",
@@ -261,6 +284,71 @@
       "No logo, official wallpaper, internal components, optical transmission, certified tolerances, animation or game LOD.",
       "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
       "Shared family and primitives required from the same repo; no external application or network needed after dependencies installed."
+    ]
+  },
+  "historical_v20": {
+    "version": "2.0.0",
+    "model": "model_v2.py",
+    "metrics": {
+      "parts": 66,
+      "triangles": 142800,
+      "generator_bytes": 19176,
+      "audit_preview_bytes": 3133,
+      "test_bytes": 10535,
+      "glb_sage_off_bytes": 5223316,
+      "glb_sage_on_bytes": 5334212
+    },
+    "commands": {
+      "install": "python -m pip install -r ../iphone-15/requirements.txt && python -m pip install vtk==9.6.2",
+      "generate": "python model_v2.py --color sage --screen off --out exports/iphone17-v2.glb",
+      "test": "python test_v2.py --out audit --resume",
+      "preview": "python audit_preview_17.py audit/sage-off.glb --out audit/sage-off-soft --rig soft --resume",
+      "preview_all": "python test_v2.py --out audit --render-only --resume"
+    },
+    "qa": {
+      "date": "2026-12-13",
+      "environment": "Linux, Python 3.13, NumPy, Shapely 2.1.2, trimesh 4.11.1, VTK 9.6.2",
+      "geometry": "PASS: every mesh watertight, consistently wound and positive volume; measured extents, non-overlapping glass/display, matched rear cutouts, optical radial seams, machined control and SIM pockets, recessed front camera, port and grille geometry.",
+      "export": "PASS: all ten variants, normals, UV, PBR and textures, round-trip triangle counts, bounds and welded topology.",
+      "determinism": "PASS: all ten variants twice exported byte-identically.",
+      "regression": "Existing generator sources unchanged. Rebuilt v1 sage-off SHA-256 exactly matched historical QA. No changes to RenderStudio.",
+      "visual": "PASS for external visual proxy: 70 intact final PNGs, 10 sheets, both lighting rigs, all five colors, on/off states, front/rear/side/top/bottom, macro optics, control/SIM/buttons/port and front camera; v1/v2 same camera and light comparisons. Black macro opened under both lights. Lens geometry reads as deep rounded components rather than flat rings; flash is continuous; joined plateau perimeter, frame and glass. Dark finish loses some contrast under dark rig.",
+      "source_id": "a2993cffaa920134de228e4d72fd8c6806bc3e793644b23f08728bd0de374f37",
+      "variant_sha256": {
+        "sage-off": "b22438f4fcf44ed7d1a7b6d550e019a7510699d47394c906adadb5a22ce8c64c",
+        "sage-on": "5972a7d803987cb60979bfe61350a19c181a2ae13049510b0c44c24fde59e4bf",
+        "mist-blue-off": "1d759ee35ddb51bfcf552d54577372f6e3cc04e97c195623272d1ef9c59574dd",
+        "mist-blue-on": "82fbd64634b56070237a28305c22b4703dec8853398564181269fd34157e7d78",
+        "lavender-off": "fb1a1c1b352003864b7df4b474cbb18c6e1a7fa1805d03152be02dbc363804a2",
+        "lavender-on": "033de195eed1d16667d5880983d74f4064c1071e4b5661b678b8114c771e60a8",
+        "white-off": "f96935a94985d6c1033830d09db8c85282a8bbf4d2485e4ba98ba9a3e875f35c",
+        "white-on": "4733783ba1384f634f9c24b995cf40d4677260250d03b0a5f8e045cc8530793f",
+        "black-off": "696fa9180ede5e4cf814c5e34f650d63f2b56c06598dda4cda68211c120ef28b",
+        "black-on": "dafe458c27947a4ffc3d2616f7e29c2c2fb079dafde898b86bd859f56b68207b"
+      },
+      "rendered_sha256": {
+        "contrast-before-after.png": "110f1f25a718b985a6551721eafab46ddc1d851acb9e03e500bc337e0b08d7de",
+        "contrast-black-camera.png": "5ebe6b903fcd219769c99acc7bd88db22ed60954c390337005cb24a84fab5e2a",
+        "contrast-body.png": "7f8c6569ba566a10ec3bda7236bca0fae36c9a2c27f11fb97f9095b1af41ef0b",
+        "contrast-colors.png": "faeb101581a6e7bcb153a41cf1124f0538f84dbc101bebce0ca21560dd14a48b",
+        "contrast-details.png": "b2080c51893fbb58f1ac87e800b05654cabe6bee68c5bfa44285299589114fd9",
+        "soft-before-after.png": "b1ab754c7f53ecac7a7cb480bc3667de0248c3d01d1772348eb96cb19a410c0e",
+        "soft-black-camera.png": "ec5adb01c58dce104c40b8adcb42363b7558a56fc5e9fa9e390df2166c549055",
+        "soft-body.png": "756ff5438a06f2c755a11d9ecf4440f4a38a3dba56a885c25408e35f5301d858",
+        "soft-colors.png": "c5aa97d39c46cf1435bafdec4df62dff6a0acfd9b3fee858fabf33ce13fdec19",
+        "soft-details.png": "a47c5b9e6467b32997a0bd6c391c787bd09141698b424bfe21a5cd0e36b42f80"
+      },
+      "source_sha256": {
+        "model_v2.py": "ae73f778acb83c4f1ffacd1da7da3d3cc52f78969fe585fa596b51845ce864b1",
+        "test_v2.py": "5d403cc73f0231e682390e42529c59d0df07f301bd5b830f5b93e4411f3822ea",
+        "audit_preview_17.py": "e7dd7f17a0fbc37a656c1eec0875412dc258039dfd38ad2262769f4bdeb6bfeb"
+      }
+    },
+    "limitations": [
+      "Local radii, antenna positions and colours are approximate, not manufacturing dimensions.",
+      "No physical refraction/transmission, official logo/wallpaper or internal construction. Minor residual edge aliasing and low contrast on black under the dark rig; white flash may be subtle under broad light.",
+      "No rig, optimized LOD, case fit or RenderStudio integration verification.",
+      "Intentionally touching or internally intersecting assemblies; not a single printable solid."
     ]
   }
 }
