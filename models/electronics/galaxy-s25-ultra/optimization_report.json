@@ -1,0 +1,415 @@
+{
+  "id": "R010C",
+  "version": "2.0.0",
+  "status": "accepted",
+  "date": "2026-12-14",
+  "source_blobs": {
+    "model_v2": "adb2c143e346915e1ee15722b243d3c0608efd5b",
+    "test_v2": "e9a5bd81c3af7b992756fbee66d7088819ce8852",
+    "audit_preview_s25_ultra": "8f33b70456cb04ecc68d574e2cb2252dda626fbb",
+    "audit_optimization": "c0a4a638bffd2284c12afa5ebcd5da8a0615ae36",
+    "audit_pen": "742cb9a40e32109186e6f2c25d118fe897c41f03",
+    "audit_historical": "fb75a4efaad92d72395fed7022b0de8f37e1a208"
+  },
+  "dependencies": {
+    "s24_ultra_v2": "7c54c786999705989dd1d33136122418fb5d7f92",
+    "s24_v2": "9c59edbce53cc205b2b472c3139c82100248b5e1",
+    "preview": "e5470c83a9483734965727ce3d1bd0bf1e38f88e"
+  },
+  "metrics": {
+    "parts": 84,
+    "historical_parts": 107,
+    "historical_triangles": 97384,
+    "dense_triangles": 192512,
+    "optimized_triangles": 59808,
+    "dense_vertices": 132946,
+    "optimized_vertices": 53486,
+    "silverblue_off_historical_bytes": 3208048,
+    "silverblue_on_historical_bytes": 3327240,
+    "silverblue_off_dense_bytes": 5809784,
+    "silverblue_on_dense_bytes": 5928964,
+    "silverblue_off_optimized_bytes": 2149920,
+    "silverblue_on_optimized_bytes": 2269124,
+    "materials_off_on": [
+      34,
+      35
+    ],
+    "textures_off_on": [
+      2,
+      4
+    ],
+    "decoded_texture_rgba8_bytes_off_on": [
+      131072,
+      3126272
+    ],
+    "sample_count": 1064556,
+    "max_sample_mm": 0.007078451791872165,
+    "max_sample_part": "S Pen tapered nib",
+    "changed_parts": 67,
+    "historical_vertices": 80486,
+    "historical_materials_off_on": [
+      32,
+      33
+    ],
+    "historical_textures_off_on": [
+      1,
+      3
+    ],
+    "historical_decoded_texture_rgba8_bytes_off_on": [
+      65536,
+      3060736
+    ]
+  },
+  "variants": {
+    "titanium-silverblue_off": {
+      "optimized": {
+        "bytes": 2149920,
+        "sha256": "655ce798b8b03d4325e90ca4311fee62256030fdc5d3947adde02f5d397ba0a7"
+      },
+      "dense": {
+        "bytes": 5809784,
+        "sha256": "f290d634c83559c22f833cb4d2f1d1af864546ee6517b57a0ea6bbd9fe256dae"
+      },
+      "historical": {
+        "bytes": 3208048,
+        "sha256": "bb6906e42a97d3941c0fbca1b6648f05a4c1e0d9e8d9906fc324da73d3b3b51c"
+      }
+    },
+    "titanium-silverblue_on": {
+      "optimized": {
+        "bytes": 2269124,
+        "sha256": "ca6b869d1b44057c5fee5caa97688130a2b52f02b569e0cefe1a60180a820836"
+      },
+      "dense": {
+        "bytes": 5928964,
+        "sha256": "45aa22d2458dddb6a10d66499b5d430a0ba68c9ebb1abac8a0348457c4f4eee0"
+      },
+      "historical": {
+        "bytes": 3327240,
+        "sha256": "b0f5d1206704e56a694035601a680511f93042ea2a7fb602dc72bb74209d9252"
+      }
+    },
+    "titanium-black_off": {
+      "optimized": {
+        "bytes": 2149940,
+        "sha256": "b3f9f15919245ead696c965cef42dd827917bf30ea005b60f93b8e54d1dcb2c1"
+      },
+      "dense": {
+        "bytes": 5809804,
+        "sha256": "c4390b8d841f5feb8b8202a3908e7a68436785d7cc7cc4c783a8299f0b24c16b"
+      },
+      "historical": {
+        "bytes": 3208068,
+        "sha256": "9c38eaae20adf27dd0afc201fc8b363e542e06890a86f60b5c0a8fb5b4cb9268"
+      }
+    },
+    "titanium-black_on": {
+      "optimized": {
+        "bytes": 2251480,
+        "sha256": "5a06da85c03063f3d822cbce516ed0f5ef3f62679c5f772ae0227fd8d6e4076b"
+      },
+      "dense": {
+        "bytes": 5911328,
+        "sha256": "faa1e004bc37d45dede31c1c090c2919a975bf35e9fa151eb446e2e9d4b99e92"
+      },
+      "historical": {
+        "bytes": 3309604,
+        "sha256": "aedd89e03c5c929502fb7b2c9e1f62d84d0182df233ba82b29fbe02bcee96250"
+      }
+    },
+    "titanium-gray_off": {
+      "optimized": {
+        "bytes": 2149888,
+        "sha256": "04e1595e7acbd40fde9fa08a93895dfea5472ab167e542702cfde92718d33b4c"
+      },
+      "dense": {
+        "bytes": 5809752,
+        "sha256": "0eb19a590cc8b0a5b3c2721569a8b242794717ac9612a22ce3a6a477b3136133"
+      },
+      "historical": {
+        "bytes": 3208016,
+        "sha256": "fe8b780b35ca97678b07cffa8b0947ffefe44f507caa2615a3b1b3e9811f2b3c"
+      }
+    },
+    "titanium-gray_on": {
+      "optimized": {
+        "bytes": 2267936,
+        "sha256": "d1ff71649a29c82387548412536d60b3a5a0cdd005220fe8c7d0b87dcf693475"
+      },
+      "dense": {
+        "bytes": 5927780,
+        "sha256": "04c211f80ca083b2e1a64aafa6e0850dec9bf7c140bce99da710e1d11be53444"
+      },
+      "historical": {
+        "bytes": 3326052,
+        "sha256": "fc5e71cca670ec89fa722228a80394e8c60b086879cf00fe01662533d2648fd7"
+      }
+    },
+    "titanium-whitesilver_off": {
+      "optimized": {
+        "bytes": 2149888,
+        "sha256": "95bb53db18caf38fb9ff51006f56a8339796642c2ae5de558848056b0428ed4d"
+      },
+      "dense": {
+        "bytes": 5809748,
+        "sha256": "db57359d559798f909130c33a339edf7d38099ac23aec96dfd5b3763152c1cef"
+      },
+      "historical": {
+        "bytes": 3208012,
+        "sha256": "6d5083364581e0c465dc4edcafac0b2c662346012dd439eeb14163e6526a467a"
+      }
+    },
+    "titanium-whitesilver_on": {
+      "optimized": {
+        "bytes": 2276464,
+        "sha256": "76246a003c30ec2272ec71d6b235a48b6d4b407b7c020b7d40fe64f80493d552"
+      },
+      "dense": {
+        "bytes": 5936304,
+        "sha256": "25c1e0ddb20e828501b94a355c044562f23098bac76cea587dba6ccf66e711b8"
+      },
+      "historical": {
+        "bytes": 3334580,
+        "sha256": "a0852c2b6bbd3dce340433a693d5dce76df79f34b6a5d72e5a4a285e0f77394e"
+      }
+    },
+    "titanium-jetblack_off": {
+      "optimized": {
+        "bytes": 2149944,
+        "sha256": "ae27b5f80223465eed259b927ec786470f224d726d2647f535085a5b603e56bb"
+      },
+      "dense": {
+        "bytes": 5809804,
+        "sha256": "003dabeec9e96ebffc0bd2c76348e2925ddbf18881271dbcb02144a8bb2d6061"
+      },
+      "historical": {
+        "bytes": 3208072,
+        "sha256": "b44c6f632695c1c5636e5c814cb79ada05b39f62ac4a220ece624eda65d2c656"
+      }
+    },
+    "titanium-jetblack_on": {
+      "optimized": {
+        "bytes": 2249576,
+        "sha256": "a6c800d59f79d60a8d0bb4fdbbc5d711479a751d83892e48149e35edf1ef709c"
+      },
+      "dense": {
+        "bytes": 5909424,
+        "sha256": "a8135e2c829087ec01cf34494f7b98ff490f94f870714bbeb3c8ba1888e5f932"
+      },
+      "historical": {
+        "bytes": 3307700,
+        "sha256": "6071fb7bf43949494b9c486f3d40d5580694e122d2c42eb2e7d548e944f140ec"
+      }
+    },
+    "titanium-jadegreen_off": {
+      "optimized": {
+        "bytes": 2149924,
+        "sha256": "ab1ea7235f69d83eef3103a1bbac0f433d6f9561132b5b8a107a1f3a0a001dcd"
+      },
+      "dense": {
+        "bytes": 5809788,
+        "sha256": "c6c901cb7664da2de4e2d38bc5372d5895eec1313676e873c7747ec64baae84d"
+      },
+      "historical": {
+        "bytes": 3208052,
+        "sha256": "0756f0209da2bea4eff34e6222aa20745099aec212b331675874105bb4fdede4"
+      }
+    },
+    "titanium-jadegreen_on": {
+      "optimized": {
+        "bytes": 2270476,
+        "sha256": "58a8635b58f58ad810dffbbc2229f20164edd3e1f51a9c6825d36f2b2fc17906"
+      },
+      "dense": {
+        "bytes": 5930320,
+        "sha256": "60048eb3fc0016de9f2fa06e91b24443edbf53620ec1d5642e5896ee58774206"
+      },
+      "historical": {
+        "bytes": 3328592,
+        "sha256": "56bb9b1eecda18edf7ae562293b7308aaf77952ebe9b5468643b89b76bbe5614"
+      }
+    },
+    "titanium-pinkgold_off": {
+      "optimized": {
+        "bytes": 2149924,
+        "sha256": "e8eab505d07dab84ceee667da0321eeb88572907d83fa59f706b55d62786ff05"
+      },
+      "dense": {
+        "bytes": 5809788,
+        "sha256": "92558a63a5577f68dd4458ef9598c828d51f196def6d88a63fd9ac1d18b40c34"
+      },
+      "historical": {
+        "bytes": 3208052,
+        "sha256": "5cc854b989604b56cb3526bd21a7ba7f0b446222cdd92efc0ef4821c05f3e508"
+      }
+    },
+    "titanium-pinkgold_on": {
+      "optimized": {
+        "bytes": 2275364,
+        "sha256": "862fa3d152feb562114ee083fecd49ce28c623903c0ba370da641bdb2a2b831b"
+      },
+      "dense": {
+        "bytes": 5935208,
+        "sha256": "41c531b77dc92b07b428dfa8e6fe29a053104c153a9f2202e63ab3ddc89ebaca"
+      },
+      "historical": {
+        "bytes": 3333480,
+        "sha256": "6438dbcb3dd3878887b9fba56148bf625f4e2463e023b2c009064b3287b49f73"
+      }
+    }
+  },
+  "tests": {
+    "final_variant_count": 14,
+    "determinism": "PASS, each configuration generated twice; interrupted pinkgold rechecked",
+    "geometry_roundtrip": "PASS: real pen channel and 5 separate stylus meshes, nine blind recesses, closed parts, scale, GLB materials, UV and round-trip",
+    "dense_comparison": "PASS all 14: normals, UVs, identical material definitions, image hashes, topology, connectivity and bounds. Sampled bidirectional deviation on Silverblue off; 67 changed parts. All working GLB file hashes independently compared with audit.",
+    "historical_v1_hashes_reproduced": 14,
+    "local_dependency_scope": "Exact S25 Ultra v1/v2 and S24 Ultra v1/v2 generator blobs, S24 v2, preview and v2 test/audit sources; relevant shared iPhone and historical S24 routines in local mirror rather than full clone. All 14 historical SHA-256 and sizes reproduced; R009C v2 control matched.",
+    "s24_ultra_v2_control_sha256": "9db55b51a1d6a37fc0ff2e07c43b7dd2e1c8ebf316b76bfa2e56e0bc4a862272",
+    "pen_positions": "PASS: seated, ejected 25 mm, detached; exact five nodes transformed, all other node matrices unchanged; original GLB SHA-256 unchanged."
+  },
+  "visual": {
+    "views_per_rig": 17,
+    "rigs": [
+      "soft",
+      "contrast"
+    ],
+    "resolution": [
+      640,
+      800
+    ],
+    "soft_max_mean_abs_rgb_8bit": 0.09270703125,
+    "contrast_max_mean_abs_rgb_8bit": 0.25853059895833336,
+    "palette_frames": 56,
+    "palette_size": [
+      400,
+      500
+    ],
+    "observations": "Compared against public manufacturer-style rear and side product imagery and original v1 GLBs. v2 retains silhouette, five independent rear modules, titanium rail, port placement and seated pen cap. Smoother concentric highlights and recessed matte periscope mask eliminate the conspicuous bright double outline of v1, laser sensors individually visible in soft rig. Inspected full phone views, palette, 16 macro triples (camera, periscope, sensors, grazing, port, pen, buttons, screen), and pen positions under both rigs. Small reflection differences, dark finishes low contrast, slight thin-edge raster aliasing, opaque optics and approximate texture/material remain.",
+    "historical_vs_working_pairs": 34,
+    "dense_vs_working_pairs": 34,
+    "high_resolution_macro_triples": 16,
+    "high_resolution_macro_size": [
+      1000,
+      1250
+    ],
+    "high_resolution_mean_abs_rgb_8bit": {
+      "soft": {
+        "camera-macro": 0.0850728,
+        "periscope": 0.0913696,
+        "small-sensors": 0.07129653333333333,
+        "camera-grazing": 0.0493344,
+        "port": 0.0115128,
+        "pen-cap": 0.0222832,
+        "buttons": 0.0052848,
+        "screen-detail": 0.0012869333333333332
+      },
+      "contrast": {
+        "camera-macro": 0.26162773333333333,
+        "periscope": 0.13263946666666668,
+        "small-sensors": 0.047735733333333336,
+        "camera-grazing": 0.045334933333333334,
+        "port": 0.0206048,
+        "pen-cap": 0.029882666666666665,
+        "buttons": 0.0053752,
+        "screen-detail": 0.00043066666666666665
+      }
+    },
+    "pen_frames": 6,
+    "pen_frame_size": [
+      1000,
+      1250
+    ],
+    "sheet_sha256": {
+      "history-contrast-macro.png": "ac16a92beb15fe265eea6b67b5562c87c16942f296b07971d7bb0934a3a2dd42",
+      "history-contrast-whole.png": "0abf2594666c55cbbe804d3e160b08377f2e5e0b9a5d4b38b50a6bbba873dd48",
+      "history-soft-macro.png": "a4ddf33260af1eb1a79ffc993c39547cf757b53841b79cece3ffd4947d7d96c9",
+      "history-soft-whole.png": "d7d0ec15e15bf8efa0965faaa66cc98b64e5b9b1590ab6c378b312d86efe6660",
+      "contrast-joins.png": "fbea81342bfee79258fc8cded789e38dbd0b87a9884db7ff64b609a7b4451e25",
+      "contrast-optics.png": "13e03b8610a4287b5e3224baf5100498321d82f49d07a50831e75814cae82d95",
+      "soft-joins.png": "9868ebb304108164160ca9bc12eb3d5f1a0b418db4d410a7e923f97ddb7ba145",
+      "soft-optics.png": "095a52f5299ad6115ff87e5a4a7094c0e8f2f791a6e2937c321c7f26bcf2996c",
+      "palette-contrast-off.png": "af5b6b5024eea0d7ef53e7ac3d8d5e250577c3fdf6f39a767c3e693c465ffc88",
+      "palette-contrast-on.png": "6034ea7ea644bcad8db4b1e504217d5efb43e265cef40dd938a477ef77ad5faf",
+      "palette-soft-off.png": "35cdeeb68b192dc18c318b2d07e985e00ad147d7eaa70b745dbbaa16eb20beb0",
+      "palette-soft-on.png": "a8eed4d6eb0e643f5cc47dbb47e7acfbb74890edcc5d266a493c6c998582206e",
+      "pen-sheet.png": "059649c311c2d9b33f009eddd8e9fcd439c5b8cb61d8b6a4dc1006de98ce2e91"
+    }
+  },
+  "pending": [],
+  "commands": [
+    "python test_v2.py --exports exports/variants",
+    "python audit_optimization.py --variants exports/variants --out audit_full.json (use fresh report for changed source)",
+    "python audit_preview_s25_ultra.py exports/variants/titanium-silverblue-on.glb --out preview --rig contrast",
+    "python audit_historical.py --exports exports/historical",
+    "python audit_pen.py exports/variants/titanium-silverblue-on.glb --out preview/pen"
+  ],
+  "geometry_examples": {
+    "Camera 1 optical cone": [
+      14400,
+      1680,
+      72360,
+      0.0038740954722847956
+    ],
+    "Camera 2 optical cone": [
+      14400,
+      1680,
+      72360,
+      0.0038740954722747472
+    ],
+    "Camera 3 optical cone": [
+      14400,
+      1680,
+      72360,
+      0.003874095472272235
+    ],
+    "Camera 1 convex pupil": [
+      13824,
+      1512,
+      69016,
+      0.0012027877639628941
+    ],
+    "Camera 2 convex pupil": [
+      13824,
+      1512,
+      69016,
+      0.0015244635612920929
+    ],
+    "Camera 4 optical cone": [
+      9408,
+      1408,
+      48672,
+      0.003952854048726861
+    ],
+    "Speaker perforated grille": [
+      8288,
+      4544,
+      57280,
+      0.006165693758889581
+    ],
+    "Titanium enclosure": [
+      4652,
+      4332,
+      40432,
+      0.003205972917552717
+    ],
+    "S Pen tapered nib": [
+      512,
+      256,
+      3460,
+      0.007078451791872165
+    ]
+  },
+  "geometry_example_columns": [
+    "dense_triangles",
+    "optimized_triangles",
+    "sample_count",
+    "max_sample_mm"
+  ],
+  "limitations": [
+    "Approximate shape, finish, color and local dimensions; no manufacturer CAD, optical transmission, measured reflectance or internal hardware.",
+    "Slight raster aliasing and small differences in macro reflections; dark colors less legible under contrast rig.",
+    "Stylus motion verified in inspection copies only, not functional retention hardware. No FPS, physical case fit, RenderStudio integration measured.",
+    "Local mirror not full clone; all historical hashes and canonical R009C v2 control reproduced."
+  ]
+}
