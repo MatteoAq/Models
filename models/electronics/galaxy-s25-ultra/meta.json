@@ -76,7 +76,7 @@
     "large_centres_from_top_left": [
       [
         14.5,
-        14.0
+        14
       ],
       [
         14.5,
@@ -84,7 +84,7 @@
       ],
       [
         14.5,
-        53.0
+        53
       ]
     ],
     "small_camera_center_from_top_left": [
@@ -95,7 +95,7 @@
     "small_rim_protrusion": 0.975,
     "laser_af_center_from_top_left": [
       31.2,
-      14.0
+      14
     ],
     "laser_af_rim_diameter": 8.56,
     "laser_af_protrusion": 0.525,
@@ -110,9 +110,9 @@
     ],
     "rear_microphone_center_from_top_left": [
       23.5,
-      14.0
+      14
     ],
-    "selfie_center_from_top": 5.0,
+    "selfie_center_from_top": 5,
     "selfie_aperture_diameter": 3.4
   },
   "s_pen_mm": {
@@ -133,7 +133,7 @@
   },
   "pockets_approximate_mm": {
     "usb_c": {
-      "width": 9.0,
+      "width": 9,
       "height": 2.7,
       "depth": 2.1
     },
@@ -266,5 +266,16 @@
     "Pen channel is blind visual geometry, not functional retention hardware; pen nib and button geometry approximate. USB contacts simplified; antenna and button seams visual skins.",
     "Separate assemblies intentionally touch or overlap internally; not a single printable solid.",
     "Shared R009C/R009A/R001/R002 sources required from same repo; no external application or network needed after dependencies installed."
-  ]
+  ],
+  "candidate_v2": {
+    "status": "review",
+    "source": "model_v2.py",
+    "test": "test_v2.py",
+    "audit": "audit_optimization.py",
+    "preview": "audit_preview_s25_ultra.py",
+    "report": "candidate_review.json",
+    "parts": 84,
+    "triangles": 59808,
+    "variants_tested": 14
+  }
 }
