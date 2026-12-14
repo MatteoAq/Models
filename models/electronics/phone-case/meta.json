@@ -48,14 +48,14 @@
         "height": 147.6,
         "depth": 7.8,
         "corner": 11.1,
-        "camera_x": -17.0,
-        "camera_y": 55.0,
+        "camera_x": -17,
+        "camera_y": 55,
         "camera_width": 34.1,
         "camera_height": 34.1,
         "camera_radius": 9.3,
         "camera_rise": 3.48,
         "bottom_x": 2.5,
-        "bottom_width": 43.0,
+        "bottom_width": 43,
         "bottom_height": 4.4
       },
       "case_bounds_mm": [
@@ -79,7 +79,7 @@
         "camera_y": 61.26,
         "camera_width": 35.93,
         "camera_height": 35.93,
-        "camera_radius": 12.0,
+        "camera_radius": 12,
         "camera_rise": 3.48,
         "bottom_x": -0.55,
         "bottom_width": 47.2,
@@ -116,7 +116,7 @@
         255
       ],
       "roughness": 0.075,
-      "transmission": 1.0,
+      "transmission": 1,
       "ior": 1.49,
       "attenuation_color_linear": [
         0.97,
@@ -132,7 +132,7 @@
         255
       ],
       "roughness": 0.12,
-      "transmission": 1.0,
+      "transmission": 1,
       "ior": 1.49,
       "attenuation_color_linear": [
         0.34,
@@ -164,12 +164,12 @@
         53
       ],
       "roughness": 0.46,
-      "transmission": 0.0,
+      "transmission": 0,
       "ior": 1.49,
       "attenuation_color_linear": [
-        1.0,
-        1.0,
-        1.0
+        1,
+        1,
+        1
       ],
       "attenuation_distance_m": 0.008
     }
@@ -271,5 +271,17 @@
     "Default R011 continuous sidewalls and common bottom opening; dedicated controls/port variants available in separate R012 module. No MagSafe or structural deformation, locking mechanism or drop-test claims.",
     "Renderer uses approximate single-path transmission and studio reflections; frost sampling approximates scattering, no full global illumination. GLB viewers must support KHR transmission/ior/volume.",
     "Assembly supports iPhone 15 and 15 Plus only; arbitrary input profile must be independently checked. No print-ready certification or engineering tolerances."
-  ]
+  ],
+  "candidate_v2": {
+    "status": "review",
+    "source": "model_v2.py",
+    "audit": "audit_empty.py",
+    "report": "candidate_review.json",
+    "empty_variants_tested": 8,
+    "working_triangles": {
+      "iphone-15": 5044,
+      "iphone-15-plus": 5276
+    },
+    "fit_verified": false
+  }
 }
