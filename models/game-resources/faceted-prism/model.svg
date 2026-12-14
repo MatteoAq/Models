@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Faceted cyan prism, a polished double-ended crystal">
+  <defs>
+    <linearGradient id="upperLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4fffa"/><stop offset=".48" stop-color="#95f5ed"/><stop offset="1" stop-color="#2d9fbd"/></linearGradient>
+    <linearGradient id="upperFace" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#9ff3f1"/><stop offset=".36" stop-color="#4ac7d9"/><stop offset="1" stop-color="#166b9c"/></linearGradient>
+    <linearGradient id="upperRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c3d6"/><stop offset="1" stop-color="#16527b"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffef"/><stop offset=".28" stop-color="#56d9dc"/><stop offset=".75" stop-color="#2fa2be"/><stop offset="1" stop-color="#a9f2e8"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#45b9d1"/><stop offset=".25" stop-color="#80eced"/><stop offset=".57" stop-color="#47b9d5"/><stop offset="1" stop-color="#236ca6"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#298da9"/><stop offset=".65" stop-color="#175b87"/><stop offset="1" stop-color="#54c9dd"/></linearGradient>
+    <linearGradient id="lowerLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72e0df"/><stop offset="1" stop-color="#276a9e"/></linearGradient>
+    <linearGradient id="lowerFace" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#349dc5"/><stop offset=".54" stop-color="#77d8df"/><stop offset="1" stop-color="#1d6a9c"/></linearGradient>
+    <linearGradient id="lowerRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173f70"/><stop offset="1" stop-color="#3cb1ce"/></linearGradient>
+    <linearGradient id="refraction" gradientUnits="userSpaceOnUse" x1="24" y1="28" x2="39" y2="48"><stop stop-color="#e0fff8" stop-opacity=".67"/><stop offset=".48" stop-color="#cbfff6" stop-opacity=".20"/><stop offset="1" stop-color="#e3fff8" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="topReflection" gradientUnits="userSpaceOnUse" x1="34" y1="5" x2="27" y2="26"><stop stop-color="#e9fff7" stop-opacity=".08"/><stop offset=".55" stop-color="#e9fff7" stop-opacity=".56"/><stop offset="1" stop-color="#d7fff8" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="sideReflection" gradientUnits="userSpaceOnUse" x1="46" y1="25" x2="50" y2="42"><stop stop-color="#a9f9ee" stop-opacity=".07"/><stop offset=".58" stop-color="#a9f9ee" stop-opacity=".26"/><stop offset="1" stop-color="#a9f9ee" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <!-- One opaque silhouette under shared facet boundaries prevents antialias gaps. -->
+  <path d="M34 5L55 20 51 41 30 59 12 43 10 23Z" fill="#3189b1"/>
+  <path d="M34 5L10 23 19 27Z" fill="url(#upperLeft)"/>
+  <path d="M34 5L19 27 42 25Z" fill="url(#upperFace)"/>
+  <path d="M34 5L42 25 55 20Z" fill="url(#upperRight)"/>
+  <path d="M10 23L19 27 20 47 12 43Z" fill="url(#left)"/>
+  <path d="M19 27L42 25 40 45 20 47Z" fill="url(#front)"/>
+  <path d="M42 25L55 20 51 41 40 45Z" fill="url(#right)"/>
+  <path d="M12 43L20 47 30 59Z" fill="url(#lowerLeft)"/>
+  <path d="M20 47L40 45 30 59Z" fill="url(#lowerFace)"/>
+  <path d="M40 45L51 41 30 59Z" fill="url(#lowerRight)"/>
+  <!-- Refraction meets the facet boundaries instead of suggesting a separate inset panel. -->
+  <path d="M34 5L24 26.565 31.7 25.896Z" fill="url(#topReflection)"/>
+  <path d="M19 27L30.2 26.026 41 35 40 45 26.4 46.36Z" fill="url(#refraction)"/>
+  <path d="M30.2 26.026L42 25 41 35Z" fill="#0c719f" opacity=".28"/>
+  <path d="M20 47L26.4 46.36 40 45 30 43.1Z" fill="#124f90" opacity=".22"/>
+  <path d="M42 25L55 20 51 41 44.6 43.327Z" fill="url(#sideReflection)"/>
+  <path d="M20 47L30 59 36.2 45.38 28.8 49.8Z" fill="#c0f8ec" opacity=".26"/>
+  <!-- Tapered reflection ribbons at selected edges, no uniform outline. -->
+  <path d="M34 5L10 23 19 27 18.9 26.55 10.85 22.9Z" fill="#f1fff8" opacity=".70"/>
+  <path d="M19 27L42 25 33.5 26.16 19.35 27.42 20 47 19.05 28Z" fill="#d5fff3" opacity=".74"/>
+  <path d="M42 25L55 20 45.4 24.12 42.24 25.38 40 45 41.55 29.5Z" fill="#c3faf1" opacity=".57"/>
+  <path d="M12 43L20 47 29 46.1 20.12 47.42Z" fill="#cbfff4" opacity=".47"/>
+</svg>
