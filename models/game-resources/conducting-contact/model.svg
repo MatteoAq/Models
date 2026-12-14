@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" role="img" aria-label="Conducting contact: exposed semiconductor in a gold contact package">
+  <defs>
+    <linearGradient id="lead" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f9dfa0"/><stop offset=".18" stop-color="#e4b75c"/><stop offset=".8" stop-color="#d6a245"/><stop offset="1" stop-color="#bd8734"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#635c4b"/><stop offset=".45" stop-color="#383630"/><stop offset="1" stop-color="#25282a"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0ad"/><stop offset=".35" stop-color="#dfb44b"/><stop offset=".68" stop-color="#aa7026"/><stop offset="1" stop-color="#f8d775"/>
+    </linearGradient>
+    <linearGradient id="silicon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a9b5b4"/><stop offset=".38" stop-color="#667d81"/><stop offset="1" stop-color="#3b5055"/>
+    </linearGradient>
+    <!-- Three leads per long side, one per short side; original glyph topology. -->
+    <g id="leadShape">
+      <path d="M-30 -2.6H-20L-17 -2V2H-20L-30 2.6L-31 1.6V-1.6Z" fill="#81521e" transform="translate(0 1.7)"/>
+      <path d="M-30 -2.6H-20L-17 -2V2H-20L-30 2.6L-31 1.6V-1.6Z" fill="url(#lead)"/>
+      <path d="M-29.8 -1.7H-21" fill="none" stroke="#fff0a5" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+    <g id="bondRow" fill="none" stroke="#e9c66c" stroke-width=".75" stroke-linecap="round">
+      <path d="M-12 -10Q-9 -9 -7 -5.7M-13 0Q-10 -1 -7 0M-12 10Q-9 9 -7 5.7"/>
+    </g>
+  </defs>
+  <g transform="matrix(.7872 -.1536 .2784 .7392 31.23 29.84)">
+    <g transform="translate(0 3)">
+      <use href="#leadShape" xlink:href="#leadShape" transform="translate(0 -11)"/>
+      <use href="#leadShape" xlink:href="#leadShape"/>
+      <use href="#leadShape" xlink:href="#leadShape" transform="translate(0 11)"/>
+      <g transform="rotate(180)">
+        <use href="#leadShape" xlink:href="#leadShape" transform="translate(0 -11)"/>
+        <use href="#leadShape" xlink:href="#leadShape"/>
+        <use href="#leadShape" xlink:href="#leadShape" transform="translate(0 11)"/>
+      </g>
+      <use href="#leadShape" xlink:href="#leadShape" transform="rotate(90)"/>
+      <use href="#leadShape" xlink:href="#leadShape" transform="rotate(-90)"/>
+    </g>
+    <!-- A single body, with thickness projected downwards in the image. -->
+    <path d="M-17 -20H18L21 -17V18L18 21H-18L-21 18V-16Z" fill="#181c1d" transform="translate(-2.2 6.2)"/>
+    <path d="M-21 -16V18L-23.2 24.2V-9.8Z" fill="#252829"/>
+    <path d="M-21 18L-18 21L-20.2 27.2L-23.2 24.2Z" fill="#424036"/>
+    <path d="M-18 21H18L15.8 27.2H-20.2Z" fill="#34302a"/>
+    <path d="M18 21L21 18L18.8 24.2L15.8 27.2Z" fill="#4a4130"/>
+    <path d="M-17 -20H18L21 -17V18L18 21H-18L-21 18V-16Z" fill="url(#ceramic)"/>
+    <path d="M-17 -20H18L21 -17V18L18 21H-18L-21 18V-16Z M-13 -16L-17 -12V13L-14 16H14L17 13V-13L14 -16Z" fill="url(#rim)" fill-rule="evenodd"/>
+    <path d="M-13 -16L-17 -12V13L-14 16H14L17 13V-13L14 -16Z" fill="#24251f"/>
+    <path d="M-12 -13L-14 -11V12L-11 13H11L14 11V-11L12 -13Z" fill="#6c522a"/>
+    <path d="M-11 -11H11V11H-11Z" fill="#b89953"/>
+    <!-- Contact fingers end at the cavity wall and connect to die pads. -->
+    <g fill="#f2d380">
+      <path d="M-16 -12H-11V-8H-16ZM-16 -2H-11V2H-16ZM-16 8H-11V12H-16Z"/>
+      <path d="M16 -12H11V-8H16ZM16 -2H11V2H16ZM16 8H11V12H16Z"/>
+      <path d="M-2 -15H2V-10H-2ZM-2 15H2V10H-2Z"/>
+    </g>
+    <path d="M-8 -8H8V8H-8Z" fill="#283b3c" transform="translate(.6 1.5)"/>
+    <path d="M-8 -8H8V8H-8Z" fill="url(#silicon)"/>
+    <path d="M-6.7 -6.7H6.7V6.7H-6.7Z" fill="#506568"/>
+    <g fill="#98aaa5">
+      <path d="M-5.7 -5.7H-1.6V3.7H-5.7ZM-.3 -5.7H5.7V-2.6H-.3ZM-.3 -1.6H5.7V2H-.3ZM-5.7 4.7H5.7V5.7H-5.7ZM1 3H5.7V4H1Z"/>
+    </g>
+    <path d="M-4.8 -4.8V2.8M-3.5 -4.8V2.8M.6 -4.8H4.8M.6 -3.7H4.8M.6 -.7H4.8M.6 .5H4.8" fill="none" stroke="#526a69" stroke-width=".45"/>
+    <path d="M-6.2 -6.2H6.2V6.2H-6.2Z" fill="none" stroke="#d3d9c2" stroke-width=".38" opacity=".8"/>
+    <g fill="#e2d4a0">
+      <path d="M-7.5 -6.2h1v1h-1zm0 5.7h1v1h-1zm0 5.7h1v1h-1zM6.5 -6.2h1v1h-1zm0 5.7h1v1h-1zm0 5.7h1v1h-1zM-.5 -7.5h1v1h-1zm0 14h1v1h-1z"/>
+    </g>
+    <use href="#bondRow" xlink:href="#bondRow"/>
+    <use href="#bondRow" xlink:href="#bondRow" transform="rotate(180)"/>
+    <path d="M0 -12Q-1 -9 0 -7M0 12Q1 9 0 7" fill="none" stroke="#efd182" stroke-width=".75" stroke-linecap="round"/>
+    <path d="M-17 -18.9H17.5L19.7 -16.7" fill="none" stroke="#fff3be" stroke-width=".6" stroke-linecap="round"/>
+    <circle cx="-17.8" cy="-15.6" r="1" fill="#5d4320"/>
+  </g>
+</svg>
