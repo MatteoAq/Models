@@ -1,6 +1,6 @@
 # R007B – iPhone 16 Pro Max
 
-Версия 2.0.0 · accepted в рамках самостоятельной внешней визуальной модели, не заводского CAD. Повторный аудит 13.12.2026.
+Версия 2.1.0 · accepted в рамках самостоятельной внешней визуальной модели, не заводского CAD. Повторный аудит 13.12.2026, оптимизация 14.12.2026.
 
 ## Сборка
 
@@ -8,39 +8,39 @@
 
 ```sh
 python -m pip install -r ../iphone-15/requirements.txt
-python model_v2.py --color desert --screen off --out exports/iphone16promax-v2.glb
-python model_v2.py --color natural --screen on --out exports/iphone16promax-lit.glb
-python test_v2.py --out qa
+python model_v21.py --color desert --screen off --out exports/iphone16promax-v21.glb
+python model_v21.py --color natural --screen on --out exports/iphone16promax-lit.glb
+python test_v21.py --out qa-v21
 python -m pip install vtk==9.6.2
-python audit_preview_max.py exports/iphone16promax-v2.glb --out renders/r007b --rig soft
-python test_v2.py --out qa --render
+python audit_preview_max.py exports/iphone16promax-v21.glb --out renders/r007b --rig soft
+python test_v21.py --out qa-v21 --render
 ```
 
-Четыре цвета: desert, natural, white, black; экран off/on. Канонический генератор – model_v2.py. Исторический профиль model.py и общие исходники R007A/R005/R001/R002 сохранены без изменений. Все материалы и оригинальная текстура дисплея генерируются локально. Построение в мм, экспорт GLB в метрах Y-up. После установки зависимостей сеть и RenderStudio не требуются.
+Четыре цвета: desert, natural, white, black; экран off/on. Канонический генератор – model_v21.py; model_v2.py сохранён как исторический эталон. Исторический профиль model.py и общие исходники R007A/R005/R001/R002 сохранены без изменений. Все материалы и оригинальная текстура дисплея генерируются локально. Построение в мм, экспорт GLB в метрах Y-up. После установки зависимостей сеть и RenderStudio не требуются.
 
 Для продолжения прерванной проверки той же ревизии:
 
 ```sh
-python test_v2.py --out qa --resume
-python test_v2.py --out qa --render-only --resume
+python test_v21.py --out qa-v21 --resume
+python test_v21.py --out qa-v21 --render-only --resume
 ```
 
 Допускается выбор вариантов через --variants и света через --rig. При изменении исходников использовать новый каталог QA.
 
-## Сопоставимые рендеры и сравнение семейства
+## Сравнение с эталоном и семейством
 
 ```sh
-python model.py --out before.glb
+python model_v2.py --out before.glb
 python audit_preview_max.py before.glb --out before-soft --rig soft --views rear-3q camera camera-edge port buttons sim camera-control screen-detail --resume
 python audit_preview_max.py before.glb --out before-contrast --rig contrast --views rear-3q camera camera-edge port buttons sim camera-control screen-detail --resume
-# Предварительно собрать Desert-off v2 соседнего R007A:
-(cd ../iphone-16-pro && python test_v2.py --out qa --variants desert-off)
-python audit_preview_max.py ../iphone-16-pro/qa/desert-off.glb --out pro-scale --rig soft --views rear front
-python test_family.py ../iphone-16-pro/qa/desert-off.glb qa/desert-off.glb --out qa/family-results.json
-python review_v2.py --qa qa --before . --pro-scale pro-scale
+# Предварительно собрать Desert-off v2.1 соседнего R007A:
+(cd ../iphone-16-pro && python test_v21.py --out qa-v21 --variants desert-off)
+python audit_preview_max.py ../iphone-16-pro/qa-v21/desert-off.glb --out pro-scale --rig soft --views rear front
+python test_family.py ../iphone-16-pro/qa-v21/desert-off.glb qa-v21/desert-off.glb --out qa-v21/family-results.json
+python audit_optimization.py --qa qa-v21 --out optimization-metrics.json --resume
 ```
 
-Для сравнения в одинаковом масштабе используется одна ортогональная камера Max для обоих телефонов. Скрипт листов использует системный DejaVu Sans. Исторический экспорт воспроизводится неизменным model.py; сравниваемый Pro соответствует R007A v2.0.
+Для сравнения в одинаковом масштабе используется одна ортогональная камера Max для обоих телефонов. Скрипт листов использует системный DejaVu Sans. Исторический экспорт v2.0 воспроизводится неизменным model_v2.py; сравниваемый Pro соответствует R007A v2.1.
 
 ## Геометрия и материалы
 
@@ -52,7 +52,13 @@ python review_v2.py --qa qa --before . --pro-scale pro-scale
 
 Референсы: [Apple](https://support.apple.com/en-us/121032), [размерный чертёж](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16-pro-max.pdf), [TechRadar](https://www.techradar.com/phones/iphone/iphone-16-pro-max-review), [Digital Trends](https://www.digitaltrends.com/phones/iphone-16-pro-max-review/), [Ken Rockwell](https://www.kenrockwell.com/apple/iphone-16-pro-max.htm). Заводская геометрия, фирменные изображения и CAD не копировались.
 
-## Проверки
+## Оптимизация v2.1 (14.12.2026)
+
+178 428 → 64 604 треугольника (−63,79%), 119 012 → 55 676 экспортированных вершин, Desert-off GLB 6 859 932 → 3 717 776 байт. Все 77 деталей, 34/36 материалов (off/on), 5/7 ссылок на текстуры и исходные изображения сохранены. Уникальные декодированные текстуры RGBA8 занимают 10 027 008 байт off / 11 114 496 байт on – без изменений, без учёта mip-уровней. Сокращены избыточные радиальные отсчёты и профили колодцев, линз, плеча площадки, малых фасок и перфорации. Реальные углубления, размеры, границы сопряжений и отверстия сохранены. Тонкий профиль вспышки (допуск хорды 0,00025 мм) взят из проверенного R007A v2.1; бюджет на 7,67% выше ориентира 60 тыс. сохраняет эту общую оптику и индивидуальный корпус Max с десятью портами.
+
+Все 8 исторических SHA-256 v2.0 воспроизведены, все 8 финальных GLB проверены и дважды экспортированы побайтово одинаково. Материалы, встроенные изображения, топология и число связных компонентов деталей совпадают; нормали единичные, UV в диапазоне 0–1. На 892 060 выборочных точках максимальное обнаруженное отклонение 0,009757 мм; это не гарантированный предел. Сопоставлены 30 пар кадров при двух схемах света (1280×1600 → 640×800), дополнительно 48 цветовых кадров 640×800; открыты и осмотрены 8 листов и 2 полноразмерных макросравнения. Максимальная средняя абсолютная разница канала 0,1643/255, доля пикселей с разницей более 10/255 не выше 0,2165%. Силуэт, оптика, переходы, Camera Control, десять портов и рельеф вспышки сохранены в проверенном масштабе. Небольшие изменения тонких отражений остаются. Проверено совпадение 38 общих деталей оптимизированных Pro/Max: отклонение центрированных вершин 0,00000936 мм. FPS, крайнее макро, посадка и интеграция RenderStudio не проверены. Измерения по вариантам, деталям, текстурам и хеши – в `optimization_report.json`; старый генератор и другие модели не изменены.
+
+## Проверки v2.0 (исторические)
 
 77 отдельно замкнутых деталей, 178 428 треугольников. Все восемь комбинаций проверены на объём, нормали, конечность координат, отсутствие вырожденных граней, габариты, позиции камер, выступ и высоту площадки. Проверены сопряжения оптических поверхностей, полное вхождение основания площадки в стекло, фактические углубления LiDAR, микрофона, Camera Control, рамки и SIM, отверстие фронтальной камеры, десять нижних акустических отверстий. Проверены PBR, UV, парные карты пигмента и шероховатости титана и стекла, пигмент вспышки, эмиссионная текстура дисплея и геометрия после обратного импорта GLB. Все восемь вариантов экспортированы побайтово одинаково дважды.
 
@@ -62,7 +68,7 @@ VTK 9.6.2, две неизменные схемы студийного свет�
 
 Дополнительно проверены реальные Desert-off GLB Pro и Max: после объединения швов и компенсации переноса 38 общих деталей имеют совпадающее число вершин и граней и взаимно однозначное соответствие центрированных вершин в допуске 0,0001 мм. Максимальное измеренное отклонение около 0,00000936 мм. Это проверка совпадения формы общих деталей моделей, а не физической точности телефона или порядка триангуляции. Разница ширины и высоты корпуса 6,13 и 13,42 мм подтверждена. Лист same-scale.png открыт и осмотрен.
 
-model_v2.py – 20 843 байта; test_v2.py – 10 527 байт; desert-off GLB – 6 859 932 байта, desert-on – 6 947 548 байт. Увеличение GLB связано с геометрией и картами материалов. Хеши восьми экспортов, точных исходников и 11 листов в meta.json. При завершении записи повторно сверены сохранённые GLB, листы и опубликованные Git blobs. Бинарные производные файлы в Git не добавляются.
+model_v2.py – 20 843 байта; test_v2.py – 10 527 байт; desert-off GLB – 6 859 932 байта, desert-on – 6 947 548 байт. Увеличение GLB связано с геометрией и картами материалов. Исторические хеши восьми экспортов, точных исходников и 11 листов в meta.json → historical_v20. При завершении записи повторно сверены сохранённые GLB, листы и опубликованные Git blobs. Бинарные производные файлы в Git не добавляются.
 
 ## Ограничения
 
