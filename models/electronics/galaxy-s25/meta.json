@@ -453,14 +453,12 @@
     ]
   },
   "candidate_v2": {
-    "status": "review",
-    "source": "model_v2.py",
-    "optics": "optics_v2.py",
-    "test": "test_v2.py",
-    "preview": "audit_preview_s25.py",
+    "status": "experimental_review_not_canonical",
+    "branch": "r010a-pbr-review",
     "report": "candidate_review.json",
     "parts": 66,
-    "triangles": 56780,
-    "variants_tested": 14
+    "triangles": 59084,
+    "variants_tested": 14,
+    "canonical": false
   }
 }
