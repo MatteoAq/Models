@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Faceted cyan prism, a polished double-ended crystal">
+  <defs>
+    <linearGradient id="upperLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4fffa"/><stop offset=".48" stop-color="#95f5ed"/><stop offset="1" stop-color="#2d9fbd"/></linearGradient>
+    <linearGradient id="upperFace" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#9ff3f1"/><stop offset=".36" stop-color="#4ac7d9"/><stop offset="1" stop-color="#166b9c"/></linearGradient>
+    <linearGradient id="upperRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c3d6"/><stop offset="1" stop-color="#16527b"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffef"/><stop offset=".28" stop-color="#56d9dc"/><stop offset=".75" stop-color="#2fa2be"/><stop offset="1" stop-color="#a9f2e8"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#45b9d1"/><stop offset=".25" stop-color="#80eced"/><stop offset=".57" stop-color="#47b9d5"/><stop offset="1" stop-color="#236ca6"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#298da9"/><stop offset=".65" stop-color="#175b87"/><stop offset="1" stop-color="#54c9dd"/></linearGradient>
+    <linearGradient id="lowerLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72e0df"/><stop offset="1" stop-color="#276a9e"/></linearGradient>
+    <linearGradient id="lowerFace" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#349dc5"/><stop offset=".54" stop-color="#77d8df"/><stop offset="1" stop-color="#1d6a9c"/></linearGradient>
+    <linearGradient id="lowerRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173f70"/><stop offset="1" stop-color="#3cb1ce"/></linearGradient>
+    <linearGradient id="refraction" gradientUnits="userSpaceOnUse" x1="24" y1="28" x2="39" y2="48"><stop stop-color="#e0fff8" stop-opacity=".6"/><stop offset=".45" stop-color="#cbfff6" stop-opacity=".14"/><stop offset="1" stop-color="#e3fff8" stop-opacity=".34"/></linearGradient>
+  </defs>
+  <!-- One opaque silhouette under shared facet boundaries prevents antialias gaps. -->
+  <path d="M34 5L55 20 51 41 30 59 12 43 10 23Z" fill="#3189b1"/>
+  <path d="M34 5L10 23 19 27Z" fill="url(#upperLeft)"/>
+  <path d="M34 5L19 27 42 25Z" fill="url(#upperFace)"/>
+  <path d="M34 5L42 25 55 20Z" fill="url(#upperRight)"/>
+  <path d="M10 23L19 27 20 47 12 43Z" fill="url(#left)"/>
+  <path d="M19 27L42 25 40 45 20 47Z" fill="url(#front)"/>
+  <path d="M42 25L55 20 51 41 40 45Z" fill="url(#right)"/>
+  <path d="M12 43L20 47 30 59Z" fill="url(#lowerLeft)"/>
+  <path d="M20 47L40 45 30 59Z" fill="url(#lowerFace)"/>
+  <path d="M40 45L51 41 30 59Z" fill="url(#lowerRight)"/>
+  <!-- Transmitted back-plane reflections, limited to their respective facets. -->
+  <path d="M34 5L24 25.9 31.7 24.9Z" fill="#e4fff6" opacity=".55"/>
+  <path d="M19.2 29L30.2 28.1 40.1 36.2 39.5 42.8 25.2 45.9Z" fill="url(#refraction)"/>
+  <path d="M30.2 28.1L39.8 27.3 40.1 36.2Z" fill="#0c719f" opacity=".36"/>
+  <path d="M20.1 44.6L25.2 45.9 39.5 42.8 39.3 44.4 20 46.3Z" fill="#124f90" opacity=".32"/>
+  <path d="M43 26L52.8 22.1 49.8 39.7 45.8 41.3Z" fill="#8be9ef" opacity=".23"/>
+  <path d="M20.8 48.1L30 59 35.8 48.3 28.8 50.8Z" fill="#c0f8ec" opacity=".26"/>
+  <!-- Directional narrow highlights follow the actual facet edges. -->
+  <path d="M34 5L10 23 19 27 18.8 26.1 11.6 23Z" fill="#f1fff8" opacity=".71"/>
+  <path d="M19 27L42 25 41.9 25.65 19.65 27.8 20 47 19.1 45.8Z" fill="#d5fff3" opacity=".66"/>
+  <path d="M42 25L55 20 53.8 21.3 42.6 25.9 40 45 40 42.7Z" fill="#c3faf1" opacity=".58"/>
+  <path d="M12 43L20 47 40 45 39.1 45.8 20.25 47.8Z" fill="#cbfff4" opacity=".47"/>
+</svg>
