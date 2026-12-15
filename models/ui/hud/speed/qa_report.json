@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-15",
+  "sizes_px": [
+    12,
+    16,
+    20,
+    24,
+    32,
+    48,
+    256
+  ],
+  "renderer_checks": 21,
+  "deterministic_cairo_chromium": true,
+  "tint_alpha_checks": 21,
+  "invalid_parameter_checks": 5,
+  "all_border_alpha": 0,
+  "components": 2,
+  "max_premult_delta": 2.145452069716776,
+  "min_cross_renderer_iou": 0.8571428571428571,
+  "svg_sha256": "5d500bfd5e73a1efb8c5a311756c517524f46c806ba36b0e4429f126ab7ca288",
+  "bytes": 299,
+  "peer_sha256": [
+    "ce348ca5e95886d9e5ea71e160ab9f93a298fa41e66a84c4ec2ea5201fb63adc",
+    "1b32c2d19f7fbafb7cdc08aa82046b7d064e556b57684ca23d303eec18393cac"
+  ],
+  "comparison": {
+    "12": {
+      "centroid_x": 11.829441091577015,
+      "centroid_y": 11.999212805038047,
+      "area_viewbox": 119.56078431372549,
+      "pause": {
+        "silhouette_iou": 0.5,
+        "coverage_ratio": 0.7554013875123885
+      },
+      "play": {
+        "silhouette_iou": 0.391304347826087,
+        "coverage_ratio": 0.8727814038703767
+      }
+    },
+    "16": {
+      "centroid_x": 11.737974543032635,
+      "centroid_y": 11.998723451491157,
+      "area_viewbox": 119.23235294117646,
+      "pause": {
+        "silhouette_iou": 0.5714285714285714,
+        "coverage_ratio": 0.7523104331366216
+      },
+      "play": {
+        "silhouette_iou": 0.38461538461538464,
+        "coverage_ratio": 0.869394582770379
+      }
+    },
+    "20": {
+      "centroid_x": 11.743912837517765,
+      "centroid_y": 11.99829464708669,
+      "area_viewbox": 119.20941176470588,
+      "pause": {
+        "silhouette_iou": 0.47692307692307695,
+        "coverage_ratio": 0.7519412979981477
+      },
+      "play": {
+        "silhouette_iou": 0.31343283582089554,
+        "coverage_ratio": 0.868938832633572
+      }
+    },
+    "24": {
+      "centroid_x": 11.773790746582543,
+      "centroid_y": 11.997108307045215,
+      "area_viewbox": 119.34117647058824,
+      "pause": {
+        "silhouette_iou": 0.47368421052631576,
+        "coverage_ratio": 0.7531927531927533
+      },
+      "play": {
+        "silhouette_iou": 0.3368421052631579,
+        "coverage_ratio": 0.87005746633502
+      }
+    },
+    "32": {
+      "centroid_x": 11.750635221287999,
+      "centroid_y": 11.998066617388897,
+      "area_viewbox": 119.37132352941175,
+      "pause": {
+        "silhouette_iou": 0.4427710843373494,
+        "coverage_ratio": 0.7518687303748576
+      },
+      "play": {
+        "silhouette_iou": 0.33048433048433046,
+        "coverage_ratio": 0.8710523774265203
+      }
+    },
+    "48": {
+      "centroid_x": 11.755409938501002,
+      "centroid_y": 11.999120268359258,
+      "area_viewbox": 119.24313725490197,
+      "pause": {
+        "silhouette_iou": 0.5,
+        "coverage_ratio": 0.7508735538516625
+      },
+      "play": {
+        "silhouette_iou": 0.3393782383419689,
+        "coverage_ratio": 0.8703442649931663
+      }
+    },
+    "256": {
+      "centroid_x": 11.748489239632109,
+      "centroid_y": 11.999780885949157,
+      "area_viewbox": 119.12619485294118,
+      "pause": {
+        "silhouette_iou": 0.503026290902213,
+        "coverage_ratio": 0.7500687947762846
+      },
+      "play": {
+        "silhouette_iou": 0.34061578171091444,
+        "coverage_ratio": 0.8706743362466252
+      }
+    }
+  },
+  "contrast_ratios": {
+    "#12171c": 14.800313774639898,
+    "#1b2229": 13.188482474486417,
+    "#28333d": 10.571176115321016,
+    "#e8eee6": 13.547784977614759
+  },
+  "review_sha256": {
+    "before-after.png": "89472793f3e5fda38454eb84f658ea584097b1d942442d33936d30ca002eb1c4",
+    "backgrounds.png": "2348d1fb6f903b64d59654a763f9426b9aa5c08d8e3da5ffda52106f4b7a0013",
+    "hud-context.png": "d9c7cdccf050ee8d3efd6fc19a7a5f93a52da76738a9cf044aabce1c5444a2a7"
+  },
+  "raw_local_report_sha256": "5ca305f83ddd1f5986f46bbe163a6c50e67be2c2b8e24d001355923464e37a7f",
+  "tested_git_blobs": {
+    "model.svg": "9b669e243a7e1a912725e67cb6dc56721e2c0bcf",
+    "initial.svg": "4ccb97d3b5065f510cfa90b77d558d9b7365f6e4",
+    "export.py": "d23594ff2778e48f0e51788e54e86850e4448144",
+    "test_model.py": "e1d72ea60483f443cc40882393d51efb75d84ba7"
+  },
+  "visual": "Actual initial and final icons compared at 12–96 px and on four backgrounds. Source has taller, wider, pointed triangles and left-weighted coverage; final has equal rounded triangle shapes, compact height and explicit gap. Both parts remain separated at 12 px; compared with exact pause/play SVGs. Opened final before/after, backgrounds and 16/20/32 px source-derived HUD mockup. No frame or ornament. Mockup is not native capture."
+}
