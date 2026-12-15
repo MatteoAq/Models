@@ -1,0 +1,65 @@
+{
+  "id": "R020/ball-halo",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Independent screen-space point-emitter halo, CPU/offline. Not entire ball or ability rendering.",
+  "name": "Particle halo",
+  "name_ru": "Ореол шаров",
+  "category": "VFX / энергия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python; RGB PNG, optional float32 RGB NPY halo-only layer",
+  "model": "model.py",
+  "parameters": {
+    "radius": {
+      "default": 4,
+      "min": 1.5,
+      "max": 7.5,
+      "unit": "px"
+    },
+    "strength": {
+      "default": 1,
+      "min": 0,
+      "max": 2
+    },
+    "balls": "finite x,y and integer RGB per emitter",
+    "protect": "optional boolean HxW"
+  },
+  "metrics": {
+    "model_bytes": 3578,
+    "sha256": "659520fdd830063c48555ce54e64c52a5237701bd76199d2ba81f0a8ed6d0c71"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "effects_render.go/ballLightBudget, balls; render.go/glow, disk",
+    "source_blobs": {
+      "effects_render.go": "9690635632bc03c71a59c1abff208f9c61fe57f2",
+      "effects_render_test.go": "ed56c4ceb865a747238332e1a1bbbbb87c1f7c80",
+      "render.go": "f785664aa39de68eebd2255de4ff18eb4b5d80ae",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "reference": "https://store.steampowered.com/app/8400/Geometry_Wars_Retro_Evolved/",
+    "note": "External gameplay reference searched; PDF screenshot retrieval failed, no claim of external screenshot inspection. Actual synthetic source-profile reconstruction and own rendered comparisons inspected. No third-party art used."
+  },
+  "commands": {
+    "test": "python test_model.py --out qa",
+    "export": "python model.py qa/input.png qa/balls.json --protect qa/protect.png --out halo.png --light halo.npy"
+  },
+  "tested_git_blobs": {
+    "model.py": "a88b092c82ec2bcb5aaab756280b606bffbf9398",
+    "test_model.py": "56de0b4c8bb7b41636d5661cc07be184a6708cdf",
+    "qa_report.json": "6c18a7be6d6a165aed2806a13d5ec096b0de7deb",
+    "requirements.txt": "55c44e30e099fdd015766d90b10cdf026f642add"
+  },
+  "review_sha256": {
+    "comparison.png": "62ef1f2df436cb35ba3f547baf74c9b10f7e8d64425d201865c69942c2e8c479",
+    "detail.png": "87aa5b2e0565cad17c0329e3e009ca23803b46e2d8fe25a6eae7e851d6639463"
+  },
+  "limitations": [
+    "Native integration and performance not measured; CPU reference implementation.",
+    "Display-space headroom compression, not physical lighting or HDR; halo fades on white background.",
+    "Lexicographic painter order for overlapping opaque cores; not a depth sort.",
+    "No trails, highlights, special states or ability effects; those are not this halo.",
+    "Protect blocks drawing but does not suppress an emitter's light outside the mask."
+  ]
+}

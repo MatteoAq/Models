@@ -1,0 +1,11 @@
+{
+  "budget_steps": 8997,
+  "single_emitter_cases": 72,
+  "offscreen_extra": 3000,
+  "coincident_emitters": 3000,
+  "invalid_inputs_rejected": 9,
+  "protected_pixels_changed": 0,
+  "deterministic_and_reversed_order": true,
+  "cli_png_npy_roundtrip": true,
+  "model_sha256": "659520fdd830063c48555ce54e64c52a5237701bd76199d2ba81f0a8ed6d0c71"
+}
