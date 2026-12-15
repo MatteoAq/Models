@@ -1,0 +1,53 @@
+{
+  "id": "R019/repeat",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic family; parent R019 remains in-progress",
+  "name": "Repeat last launch",
+  "name_ru": "Повтор запуска",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; geometry unchanged"
+  },
+  "metrics": {
+    "svg_bytes": 324,
+    "stroke_width": 2.3,
+    "radius": 8.5,
+    "sha256": "7e577f00cba528f4f55d498d33cdd273da61b37bed68503f0897b1ecafee4b26"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"repeat\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://note.com/toqsan/n/na45ea54d7725",
+      "https://plays.org/adventure-time-avalaunch/",
+      "https://gg.deals/game/jigsaw-realms-villages-nintendo-switch/"
+    ],
+    "note": "Actual replay/retry screenshots inspected for semantic convention only; independently redrawn from AxiomFall glyph. One-shot launchSelected(LastP,LastV) action available if Quest[0]>0, HaveLast and free(LastP) in button list; no loop or toggle. Original project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out repeat-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "At 12px arrowhead is less legible; prefer 16–20px or larger with label.",
+    "Native integration and performance not measured; context is a static mockup.",
+    "License NOASSERTION; no third-party contour copied."
+  ]
+}
