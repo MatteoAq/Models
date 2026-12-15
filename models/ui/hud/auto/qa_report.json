@@ -1,0 +1,92 @@
+{
+  "id": "R019/auto",
+  "version": "1.0.0",
+  "date": "2026-12-15",
+  "status": "accepted",
+  "bytes": 326,
+  "svg_sha256": "619496f215414be9620c50c59edb7c83225154ffd58c245b36737f9782795151",
+  "sizes_px": [
+    12,
+    16,
+    20,
+    24,
+    32,
+    48,
+    256
+  ],
+  "renderer_checks": 42,
+  "tint_alpha_checks": 42,
+  "invalid_parameter_checks": 10,
+  "state_alpha_checks": 7,
+  "deterministic_cairo_chromium": true,
+  "components": 5,
+  "holes": 0,
+  "border_alpha": 0,
+  "area_viewbox_range": [
+    130.37254901960785,
+    132.00980392156862
+  ],
+  "centroid_x_range": [
+    11.9985669930738,
+    11.999936229866508
+  ],
+  "centroid_y_range": [
+    11.998089324098402,
+    11.999909597612913
+  ],
+  "max_premult_delta": 3.2153952205882357,
+  "min_cross_renderer_iou": 0.9285714285714286,
+  "max_peer_iou": 0.13636363636363635,
+  "peer_coverage_ratio_range": [
+    0.8228145728145728,
+    1.1070641628572366
+  ],
+  "aim_iou": {
+    "12": 0,
+    "16": 0,
+    "20": 0,
+    "24": 0,
+    "32": 0.017094017094017096,
+    "48": 0.008,
+    "256": 0.007511737089201878
+  },
+  "contrast": {
+    "#12171c": [
+      14.800313774639898,
+      11.272524482217658
+    ],
+    "#1b2229": [
+      13.188482474486417,
+      10.044887820668102
+    ],
+    "#28333d": [
+      10.571176115321016,
+      8.051440218110514
+    ],
+    "#e8eee6": [
+      13.547784977614759,
+      5.912677693591977
+    ]
+  },
+  "peer_sha256": {
+    "pause/pause.svg": "ce348ca5e95886d9e5ea71e160ab9f93a298fa41e66a84c4ec2ea5201fb63adc",
+    "pause/play.svg": "1b32c2d19f7fbafb7cdc08aa82046b7d064e556b57684ca23d303eec18393cac",
+    "speed/model.svg": "5d500bfd5e73a1efb8c5a311756c517524f46c806ba36b0e4429f126ab7ca288",
+    "pan/pan.svg": "b3de1ba2adbda94b665a55c0967190267cee46658b5366e74fa1e0630498cdb1",
+    "pan/aim.svg": "656e827ea6ad6c9a79f2160564b9593243838da07118394457089324370f2bed"
+  },
+  "review_sha256": {
+    "before-after.png": "e922ec27df0f15110815a27f91022c08005ca474797059f9377b1740e4d95352",
+    "backgrounds.png": "69dea8a15cfcf22da49eea4c177594fae555d76fb9f7f29f07f18117dd46fe00",
+    "hud-context.png": "f8d9493c0e509a5adc344b32095f4eaabdca3115fb80657d6e9d206588692719"
+  },
+  "raw_local_report_sha256": "2724a1869d1fea9d600c9274dcdf09fa41add6e66df9201c6bcf041d1a5fcf40",
+  "tested_git_blobs": {
+    "model.svg": "1d48ef2a8db2e29dc1a6cb6b11ab46fa6f26914e",
+    "initial.svg": "ffc2b596b581be74a46ba58f39013c64c59abc78",
+    "candidate.svg": "d126363ea1ac5942ad40f18319fec94409f8e4ab",
+    "export.py": "8e1e673e37a5d9a66ebeb641592d6e994132a1a8",
+    "test_model.py": "64a99e7f1cdc72e2050f9097a8066a1b7aadb90b"
+  },
+  "visual": "Reviewed actual source, candidate, compact and shorter-arm alternatives alongside exact pan/aim. Source is wider and has sharp elbow joins; final brackets have a common 2.1-unit round stroke, smaller outer footprint, separated gaps and a slightly strengthened center dot. Compared final two colors at 12–80px, four backgrounds at 12–48px, and all seven displayed states in a source-derived HUD mockup at 16/20/32px. Five separate elements remain readable; corners differ from round aim ring and four directional arrows. At 12px corners are small and softened; 16–20px is preferred. Color alone communicates toggle state in original; retain visible state or accessible pressed label. No native capture."
+}
