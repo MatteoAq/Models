@@ -1,0 +1,14 @@
+{
+  "source_points": 99,
+  "signed_zero_cases": 27,
+  "extra_cases": 6,
+  "geometry_and_svg_cases": 132,
+  "circle_checks": 924,
+  "renders": 47,
+  "inkscape_renders": 1,
+  "random_layouts": 5000,
+  "invalid_inputs_rejected": 7,
+  "deterministic_cli": true,
+  "model_bytes": 6743,
+  "model_sha256": "c33fa12c11accdda61fc9330609a6d186eee36f7e50726e1761d605d0088592b"
+}

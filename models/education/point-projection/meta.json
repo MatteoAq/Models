@@ -1,0 +1,57 @@
+{
+  "id": "R021",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Point and three projection planes",
+  "name_ru": "Точка и три плоскости проекций",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "x": "finite number ±1e6",
+    "y": "finite number ±1e6",
+    "z": "finite number ±1e6",
+    "name": "one uppercase Latin letter, default A"
+  },
+  "metrics": {
+    "model_bytes": 6743,
+    "sha256": "c33fa12c11accdda61fc9330609a6d186eee36f7e50726e1761d605d0088592b",
+    "viewBox": [
+      0,
+      0,
+      920,
+      480
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/lecture-projections.mjs": "97486b40c4fa9156073a4dcb156bb406e41900bb"
+    },
+    "references": [
+      "https://eduamti.ru/mod/page/view.php?id=4409",
+      "https://eduamti.ru/pluginfile.php/6005/mod_page/content/3/image016.jpg"
+    ],
+    "note": "Independent single-point geometry, not university scans or assignment solver. Source unchanged."
+  },
+  "commands": {
+    "export": "python model.py 40 30 55 --out point.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "8f749bae5a335050eb93872919002f10aa59b03c",
+    "test_model.py": "6b4e6840a0b6292e05726b6f52ee5589dd92e3b5",
+    "qa_report.json": "1e6c3bd8caab4abb43d26b4f0acea0cf9bedce14"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Single point, not multiple-point assignments or pyramid solver.",
+    "Auto-fit display, not physical print scale.",
+    "System fonts; very close coordinates can coincide visually.",
+    "No native SiteMath integration."
+  ]
+}
