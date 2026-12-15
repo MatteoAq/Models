@@ -1,0 +1,75 @@
+{
+  "id": "R019/stats",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Statistics navigation glyph; R019 remains in-progress",
+  "name": "Statistics",
+  "name_ru": "Статистика",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 279,
+    "bar_width": 4,
+    "bar_gap": 3,
+    "bar_heights": [
+      8,
+      12,
+      16
+    ],
+    "corner_radius": 0.6,
+    "baseline": 20,
+    "sha256": "e4b46e60f135f408ca488819bced0e57a3669f251352cedb49f3694dab24f6ce"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"stats\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "stats.go": "464bf96e7d090079e42680afe53909887317103c",
+      "stats_render.go": "81a1e08eb3b4b59dd8f9a771d559b94a7a0a4966",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://ttchub.org/regcenters/webadmin/tools/documents/GA4_Tip_Sheet.pdf#page=6"
+    ],
+    "note": "GA4 Reports navigation screenshot on PDF page 6 visually inspected to confirm bar chart as report-navigation convention, not copied. AxiomFall lower navigation item Statistics (P) opens game statistics with real/game time and history. Original project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out stats-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "f2a038cd3521d94e44872b948c1bc32603d76b53",
+    "initial.svg": "edb891693df27402eae9d716c3213289d8f16320",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "fe379d4d1775edbbc47533b166dc9b6838cfce0e",
+    "qa_report.json": "0cfe94bcf45559e5864d31fd8404bd3ee3a09bdd",
+    "requirements.txt": "3c44a4b77d4d45ee31ebf1ec253c44ac128bf230"
+  },
+  "review_sha256": {
+    "variants.png": "342b100da5a372aef895f65c417e7517e00ba48e9f5931e2a0a9eb0d3bb0f204",
+    "before_after.png": "e34f20e262fd680abee83995ddf346d757c6af7ba9f0986f1c311f06f8f7c9ad",
+    "family.png": "c393579080969a18d2d2d3a8376c1f23381777f589006c9feb8bc6348efc3fc2"
+  },
+  "limitations": [
+    "Prefer 16 px or larger and a label, since small bar edges are antialiased.",
+    "Static family mockup, not native integration or performance measurement.",
+    "Initial.svg is a normalized geometric translation, not native capture.",
+    "License NOASSERTION."
+  ]
+}
