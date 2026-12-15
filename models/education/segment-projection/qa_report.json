@@ -1,0 +1,14 @@
+{
+  "source_pairs": 20,
+  "signed_cases": 26,
+  "extra_cases": 4,
+  "random_cases": 1000,
+  "geometry_svg_cases": 1050,
+  "triangle_checks": 2100,
+  "invalid_inputs_rejected": 4,
+  "cairo_renders": 24,
+  "inkscape_renders": 1,
+  "cli_roundtrip": true,
+  "model_bytes": 6673,
+  "model_sha256": "f1ce56b29b5b2863a1c767dc4febff9ec4716c87b3d795f1e0d54f1b2518c1fe"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "R022",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Segment projection and true length",
+  "name_ru": "Отрезок, натуральная величина и углы наклона",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "A": "finite xyz triple ±1e6",
+    "B": "finite xyz triple ±1e6, distinct from A"
+  },
+  "metrics": {
+    "model_bytes": 6673,
+    "sha256": "f1ce56b29b5b2863a1c767dc4febff9ec4716c87b3d795f1e0d54f1b2518c1fe",
+    "viewBox": [
+      0,
+      0,
+      960,
+      520
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/lecture-projections.mjs": "97486b40c4fa9156073a4dcb156bb406e41900bb"
+    },
+    "references": [
+      "https://dgng.pstu.ru/eprac/prob/3/",
+      "https://dgng.pstu.ru/eprac/img/36",
+      "https://dgng.pstu.ru/eprac/img/38"
+    ],
+    "note": "Independent generator, detached right triangles, no scans or source UI copied. Source unchanged."
+  },
+  "commands": {
+    "export": "python model.py 10 -10 30 60 -50 -50 --out segment.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "fe7457f383fbcf8df382a64542fa96c8d4c493c2",
+    "test_model.py": "dcfb1dc40dc3726f80c5a56cba5ef68a0fe26aa4",
+    "qa_report.json": "0aefb4d9ad41a8f37d238cafcba0981874505a22"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Automatic display scales, not physical print scale.",
+    "Coincident endpoints rejected; very close coordinates may coincide visually.",
+    "System fonts; thin triangles omit crowded vertex labels/arc.",
+    "No native SiteMath integration."
+  ]
+}
