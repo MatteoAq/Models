@@ -1,0 +1,65 @@
+{
+  "id": "R019/quests",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Quest journal navigation glyph; R019 remains in-progress",
+  "name": "Quest journal",
+  "name_ru": "Журнал заданий",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 336,
+    "stroke_width": 2.1,
+    "row_spacing": 6.5,
+    "sha256": "d91b074012cba7bf28aac8ab6c98ff98c5d2ffb6e0e65cc5b10b423ee9b3ee60"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"quests\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "quests.go": "69997692740eaf5d7a1b6bb62c409522021645d9",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/microsoft-education/downloadables/Microsoft-To-Do-Quick-Guide.pdf#page=1"
+    ],
+    "note": "Microsoft To Do quick-guide page 1 screenshots inspected for checkmarks and task-list semantics. No third-party contour copied. AxiomFall quests is a navigation item (J); ready reward marker is separate. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out quests-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "bd23075d4caed4d7e8c3f5325677c7b8a8266281",
+    "initial.svg": "91391f4a8bc1424b0fe2f31f9f46b4bca71d3e81",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "251753daec32eb86a6e70da720958d8f733b4b6c",
+    "qa_report.json": "4536c7e645fd2fdebddffcda5ad6d1ccbd76759c"
+  },
+  "review_sha256": {
+    "before_after.png": "f0d6ee76e693da67c5e58708a3afca589ac06cc313424fe233e51c9b9b38f404",
+    "family.png": "3c00c359d679cdc11ed22b1f6be61dc72f522e0df869781e7e7ea288cf80edf1"
+  },
+  "limitations": [
+    "Prefer 16 px or larger and a label; raster at 12 px is softened.",
+    "Static family mockup, not native integration or performance measurement.",
+    "Initial.svg is a normalized geometric translation, not native capture.",
+    "License NOASSERTION."
+  ]
+}
