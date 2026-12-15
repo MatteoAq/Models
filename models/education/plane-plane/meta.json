@@ -1,0 +1,57 @@
+{
+  "id": "R023/plane-plane",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Plane-plane intersection by level cuts",
+  "name_ru": "Пересечение двух плоскостей",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "N": "nonzero finite normal ±1e9",
+    "c": "finite plane offset ±1e9",
+    "M": "nonzero finite normal ±1e9, not parallel to N",
+    "e": "finite plane offset ±1e9",
+    "K": "finite xyz point ±1e9"
+  },
+  "metrics": {
+    "model_bytes": 9179,
+    "sha256": "689deb7231cee53563cf0431af8a7a766dd7bd5fd54e0e0398f6ab2a0fe43aa6",
+    "viewBox": [
+      0,
+      0,
+      1060,
+      700
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/task4-task6-spatial-invariants.mjs": "2fede7d86489af7a50e1ea292ed14651a6b377b4"
+    },
+    "references": [
+      "https://swsu.ru/sveden/files/MU_LZ_Inghenernaya_grafika_1.pdf"
+    ],
+    "note": "Independent symbolic construction, source numeric fixtures rounded to 14 significant digits, digitized drawing units not physical mm; no scans or source UI copied. Source unchanged."
+  },
+  "commands": {
+    "export": "python model.py 1 2 3 -50 3 -1 1 20 50 10 20 --out planes.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "5fa40f772c8c43c36c140da8b7053b9ef6491e9a",
+    "test_model.py": "b478f06aa9d5cedf246370cc8a1985cfb3ed85a8",
+    "qa_report.json": "f466e5ff711666b69730ddf1fe9a401eb75c28f5"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Local symbolic geometry, not a complete assignment solver or physical print scale.",
+    "Parallel or coincident planes and C outside ±1e12 rejected.",
+    "Very small angles or coincident projections may visually merge; system fonts.",
+    "No native SiteMath integration."
+  ]
+}
