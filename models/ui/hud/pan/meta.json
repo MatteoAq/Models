@@ -1,0 +1,66 @@
+{
+  "id": "R019/pan",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic family of two action states; parent R019 remains in-progress",
+  "name": "Camera movement / aiming",
+  "name_ru": "Камера / Прицел",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "states": {
+    "aim_mode": {
+      "model": "pan.svg",
+      "action": "switch to camera movement",
+      "color": "#e6e9ed",
+      "bytes": 306,
+      "sha256": "b3de1ba2adbda94b665a55c0967190267cee46658b5366e74fa1e0630498cdb1"
+    },
+    "camera_mode": {
+      "model": "aim.svg",
+      "action": "switch to aiming",
+      "color": "#eac88b",
+      "bytes": 271,
+      "sha256": "656e827ea6ad6c9a79f2160564b9593243838da07118394457089324370f2bed"
+    }
+  },
+  "parameters": {
+    "color": "Optional #RRGGBB explicit stroke; geometry unchanged",
+    "pan_mode": "Current mode: true is camera movement, false is aiming; exported icon shows target action"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"pan\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "touch.go": "21ece26a0a00f5f7c7b4e82bf575fc309b2d957b",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://cdn.edex.adobe.com/v3/uploads/resourceFile/2022/0a0b25c4-99ac-40c2-89ac-077fed849a93/dc7f2549-c5c5-4529-9310-b20a11979de6.pdf#page=86",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/unity-editor/editor-windows-views-reference/using-the-scene-view/scene-view-navigation"
+    ],
+    "note": "Adobe Photoshop toolbar screenshot (PDF page 86) reviewed for clearly separated four-direction movement arrows; independent redraw based on source HUD. No third-party artwork copied."
+  },
+  "commands": {
+    "export": "python export.py --mode camera --out switch-to-aim.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Native integration and performance not measured; context is source-derived mockup.",
+    "Default colors are for dark HUD; choose suitable tint on light backgrounds.",
+    "12px arrowheads and ring are affected by antialiasing; use 16–20px or larger with label where feasible.",
+    "License NOASSERTION."
+  ]
+}
