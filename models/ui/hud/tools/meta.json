@@ -1,0 +1,71 @@
+{
+  "id": "R019/tools",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Field tools panel glyph; R019 remains in-progress",
+  "name": "Field tools",
+  "name_ru": "Функции",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 275,
+    "dot_radius": 3.5,
+    "dot_centers": [
+      6.5,
+      17.5
+    ],
+    "gap": 4,
+    "margin": 3,
+    "sha256": "f15a88d000bdf81ba09fa5977a86e8d7ef1af8980334e99c5efe45ccaea8e397"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"tools\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "tool_panel.go": "789ddebd9e3abe3e42cda48883f14e63c0257719",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://assets.td.org/m/1ffa361a38301b76/original/CHAP-2024-SOS-Nebraska-Special-Projects-Volunteer-Google-Workspace-Tips-Tutorials.pdf#page=4"
+    ],
+    "note": "Google Drive toolbar screenshot on PDF page 4 inspected for app-grid semantics; no copied contours. AxiomFall tools opens a panel of available unlocked field actions, not settings. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out tools-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "0c320be34a795da7582520fd05ddef3941e92f10",
+    "initial.svg": "3b9ba253cde38ca524077d348bd05d35f716c8b7",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "552957186f69333986dad3113a6efeb9fc392aba",
+    "qa_report.json": "fd5585cf5e88e33d381a93a2bb6473ab9129ec0f",
+    "requirements.txt": "3c44a4b77d4d45ee31ebf1ec253c44ac128bf230"
+  },
+  "review_sha256": {
+    "variants.png": "03f0ec1d350c834b9c58c74dac266ba0d3a5f1396c79ccabb3f6972c84422a73",
+    "before_after.png": "3cce72bf870dc56c500470ea43a499283c1ce377bebf852a6b5b8f915cf8621c",
+    "family.png": "b3268e23c1a8e3bcaa652213b486f523dd9e337f6e5037b0eda974170bd4197b"
+  },
+  "limitations": [
+    "Prefer 16 px or larger and a label; dots soften at 12 px.",
+    "Static family mockup, not native integration or performance measurement.",
+    "Initial.svg is a normalized geometric translation, not native capture.",
+    "License NOASSERTION."
+  ]
+}
