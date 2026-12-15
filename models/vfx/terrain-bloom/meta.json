@@ -1,0 +1,69 @@
+{
+  "id": "R020/terrain-bloom",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Independent screen-space terrain emission, CPU/offline. R020 remains in-progress.",
+  "name": "Terrain bloom",
+  "name_ru": "Неоновое свечение рельефа",
+  "category": "VFX / энергия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python; RGB PNG composite and optional float32 RGB additive NPY",
+  "model": "model.py",
+  "parameters": {
+    "radius": {
+      "default": 2.6,
+      "min": 0.6,
+      "max": 32,
+      "unit": "screen px, Gaussian sigma"
+    },
+    "strength": {
+      "default": 0.65,
+      "min": 0,
+      "max": 3
+    },
+    "emit": "bool HxW, required",
+    "protect": "optional bool HxW; emit overrides if overlap, both protected from light"
+  },
+  "metrics": {
+    "model_bytes": 3331,
+    "sha256": "6bafdf159e9cb3dc96cb8ac22e475f8a9732def1571e83c073caa896a49f9d36"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "neon.go/terrainBloom",
+    "source_blobs": {
+      "neon.go": "e125b2d0c90347819dcc645f07cd793608739ffe",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "effects_render.go": "9690635632bc03c71a59c1abff208f9c61fe57f2",
+      "render.go": "f785664aa39de68eebd2255de4ff18eb4b5d80ae",
+      "neon_stability_test.go": "46a376cd2970bd7ecefbb6d404aa7e0b2d1d98b1",
+      "material_render_test.go": "d193f9bd353d95bf7867312d0ebb7202fb2679a3",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://store.steampowered.com/app/8400/Geometry_Wars_Retro_Evolved/",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8400/0000002221.1920x1080.jpg?t=1447351073"
+    ],
+    "note": "Actual Geometry Wars Steam screenshot inspected for sharp emissive cores and soft spill. No art copied. QA baseline is a numerical port of the source full-scan arithmetic with explicit masks and full-grid expansion, not actual in-game capture or a byte-identical port of tracking/fast paths. Source unchanged."
+  },
+  "commands": {
+    "test": "python test_model.py --out qa",
+    "export": "python model.py qa/input.png qa/emit.png --protect qa/protect.png --out glow.png --light glow.npy"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.py": "88235926c4519da41477ac64c8bb3cfcf332f278",
+    "reference.py": "f69241e9e8d51e89ab3aff7bc55bdc03bca793d2",
+    "test_model.py": "c0b79dd47f91cd4a2c8854716d607615047e019c",
+    "qa_report.json": "95fa615b72e0bc71c96cd98999144f8e61ac0e00",
+    "requirements.txt": "05b3c10699d1bee71ee39682f4066ccada35a2b7"
+  },
+  "limitations": [
+    "CPU offline implementation, not real-time replacement for AxiomFall; measured median 178.72 ms at 1920x1080 on current test runtime, no native integration benchmark.",
+    "Display-space RGB addition, not physical lighting, HDR or PBR; float layer can exceed 255 at high strength; output PNG clamps.",
+    "Masks are binary; anti-aliased fractional emission coverage not represented.",
+    "Boundary outside frame is zero, no wrap; full-resolution filtering uses more memory than the source quarter-resolution approach.",
+    "License NOASSERTION."
+  ]
+}

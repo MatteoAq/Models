@@ -1,0 +1,39 @@
+{
+  "fixtures": [
+    {
+      "cell_px": 1,
+      "emitting_pixels": 14873,
+      "old_lit_pixels": 63904,
+      "new_lit_pixels": 67164,
+      "protected_pixels_changed": 0
+    },
+    {
+      "cell_px": 4,
+      "emitting_pixels": 38192,
+      "old_lit_pixels": 41344,
+      "new_lit_pixels": 48519,
+      "protected_pixels_changed": 0
+    },
+    {
+      "cell_px": 12,
+      "emitting_pixels": 54144,
+      "old_lit_pixels": 29676,
+      "new_lit_pixels": 36602,
+      "protected_pixels_changed": 0
+    },
+    {
+      "cell_px": 24,
+      "emitting_pixels": 50568,
+      "old_lit_pixels": 23022,
+      "new_lit_pixels": 33236,
+      "protected_pixels_changed": 0
+    }
+  ],
+  "sparse_cases": 288,
+  "sparse_visible_8bit": 288,
+  "max_recentered_float_delta": 0.0,
+  "source_integer_energy_phase_span_max": 11,
+  "invalid_inputs_rejected": 9,
+  "cli_png_and_npy_roundtrip": true,
+  "model_sha256": "6bafdf159e9cb3dc96cb8ac22e475f8a9732def1571e83c073caa896a49f9d36"
+}
