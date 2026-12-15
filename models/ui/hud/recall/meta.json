@@ -1,0 +1,63 @@
+{
+  "id": "R019/recall",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Single fleet recall action; parent R019 remains in-progress",
+  "name": "Recall fleet",
+  "name_ru": "Возврат шаров",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 296,
+    "stroke_width": 2.1,
+    "sha256": "de43f5ef119b97cd0778febed9abd29d6958a1609ca6f1a1efae149cef488c02"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"recall\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "contracts.go": "d8d0cf4642a35b91697668f3d9f7ca6010842c1c",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://labpub.com/starter/WD21-L1-starter.pdf#page=4",
+      "https://support.microsoft.com/en-us/office/foundations-experiences/undo-redo-or-repeat-an-action"
+    ],
+    "note": "Actual Word Quick Access toolbar screenshot reviewed on PDF page 4 for visual convention of directional return vs repeat. Independent redraw of original U-shaped AxiomFall glyph; no third-party contour copied. R recalls active balls to LastP, reorients their flight; 30s cooldown, Shift+R selected type after Quest[4]>=3. Not undo and not repeat-launch. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out recall-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "0bf589eac7ae8dfc3fc16ae9fc80e7d48db367b0",
+    "initial.svg": "2c53f395d31ac948cdfabc1d7cecd3b83301fd24",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "b5a2f117a925579b73b4d938f71bfee195d57a29",
+    "qa_report.json": "009ea31664ddbe2a34cf0af3d8fb768245030549"
+  },
+  "limitations": [
+    "At 12px antialiasing softens arrowhead; prefer 16–20px and label.",
+    "Cooldown is a separate HUD label/state, not embedded in geometry.",
+    "Native integration and performance not measured; context is static mockup.",
+    "Initial SVG is normalized geometric translation, not native capture.",
+    "License NOASSERTION."
+  ]
+}
