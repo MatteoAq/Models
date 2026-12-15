@@ -1,0 +1,64 @@
+{
+  "id": "R020/terrain-cell",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Procedural 2D terrain material; R020 remains in-progress",
+  "name": "Terrain cell material",
+  "name_ru": "Материал ячейки рельефа",
+  "category": "VFX / энергия",
+  "license": "NOASSERTION",
+  "format": "Python; SVG or RGBA PNG",
+  "model": "model.py",
+  "parameters": {
+    "material": "integer 0..5",
+    "hp": "integer 0..255, zero transparent",
+    "width": "integer 1..2048 px",
+    "height": "integer 1..2048 px",
+    "zoom": "finite positive, default min(width,height)",
+    "survey": "boolean, ignore positive HP for color"
+  },
+  "metrics": {
+    "model_bytes": 3482,
+    "sha256": "66a88c4cbd858d0364fc98e2a8c9906b21f22fa05a3edb61d65ea39993cff4f9"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "material_render.go/neonCellStyled",
+    "source_blobs": {
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "terrain_detail.go": "6cc387235c39c52b4186991657e434d10f252f74",
+      "render.go": "f785664aa39de68eebd2255de4ff18eb4b5d80ae",
+      "material_render_test.go": "d193f9bd353d95bf7867312d0ebb7202fb2679a3",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://kodiqi.itch.io/idle-breakout",
+      "https://kotaku.com/games/idle-breakout"
+    ],
+    "note": "Actual Idle Breakout screenshots reviewed for separated readable brick cells; its light background and numeric HP representation were not copied. Original six AxiomFall hues and brightness ramp preserved; original source unchanged."
+  },
+  "commands": {
+    "export": "python model.py --material 3 --hp 20 --width 24 --height 24 --out cell.svg",
+    "test": "python test_model.py --out qa",
+    "integration": "python test_model.py --out qa --bloom ../terrain-bloom/model.py"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.py": "74c5e639a86bd7a6ee7104d3072f16fe93101326",
+    "reference.py": "fdb2c2e2e4a9ba1334b274a9573f0d0cc8a0c0d6",
+    "test_model.py": "b3935ced9eca150b20ae56370e256a29ef59dd9e",
+    "requirements.txt": "c755ab1764713956b1527379a19fe58a8b0f49ff",
+    "qa_report.json": "b5f167c2a69d68eda747a591c1594b408b4a5d36"
+  },
+  "review_sha256": {
+    "variants.png": "7706239eb8954f4909ae9c3272f3f40d57c948ef3e72e01205277222586d89e2",
+    "comparison.png": "69002cb11bd9e8b9702b17e527514abd8267b69cfa5b2dce6b744ba5a888050d"
+  },
+  "limitations": [
+    "Display-space, tuned for dark green background; not HDR/PBR.",
+    "Zoom color interpolation is smooth before quantization; integer rectangle dimensions change discretely.",
+    "SVG native-size raster tested with CairoSVG only; no native game integration or real-time performance measurement.",
+    "License NOASSERTION."
+  ]
+}
