@@ -1,0 +1,174 @@
+{
+  "id": "R017",
+  "version": "1.0.0",
+  "date": "2026-12-15",
+  "status": "accepted",
+  "source_blobs": {
+    "model.svg": "f59aada2226725938b1e692fbb136ab07ab7113b",
+    "initial.svg": "40e3917b65ffcef3ae04d8addcba7eba6d3a2f48",
+    "source_fixture.svg": "1b9aecb2241b2158f035e7eb9cc4683ceece82e9",
+    "test_model.py": "7fa634309bd292acad8a026ac7f7090d7942c07c"
+  },
+  "raw_report_sha256": "ae476611e8c9fe127e46c8979a4aa4cd243d8f6d8e27ae4a251018c2ba3554f1",
+  "rendering": {
+    "svg_sha256": "c17a45a80addc0ee60d193bc7ce36a155d5a8838ae9719fd3d6fa984086a964c",
+    "bytes": 5171,
+    "elements": 44,
+    "paths": 20,
+    "surface_faces": 13,
+    "gap_area": 0,
+    "overlap_area": 0,
+    "sizes": {
+      "12": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "393466e3b16494af546251faba138c479c0201806413fe7297eeae64ea75b972",
+        "chromium_sha256": "2be2186b729acfc8403fe7cab63eda3b9e7f4f284c75bdf5cf1da178848fc9b5",
+        "inkscape_sha256": "1dad409fea3024e198083bbcc1d34adeebd0d5da421eecbf3c3a2aab8cc8d4e2",
+        "chromium_mean_premult_delta": 1.720200163398693,
+        "chromium_silhouette_iou": 0.9875,
+        "inkscape_mean_premult_delta": 0.015767973856209167,
+        "inkscape_silhouette_iou": 1
+      },
+      "20": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "b9cd0eeda5114f1161bd379c5962fc99d87eb21bd7d822c9b01bc83346750280",
+        "chromium_sha256": "6d5bd2533faf0263e0b63895d352fb4c6933b3428a104dde55628064014d6e5c",
+        "inkscape_sha256": "000451396564cf0e1588bb5f4bb9775d72c9bf8c3fc4ccbd6df8d1bd8494056a",
+        "chromium_mean_premult_delta": 0.9788259803921568,
+        "chromium_silhouette_iou": 1,
+        "inkscape_mean_premult_delta": 0.01062500000000001,
+        "inkscape_silhouette_iou": 1
+      },
+      "24": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "61360a818ad43eef945728a3734eda06c30a6d20cd9e71b281f023308e542bd8",
+        "chromium_sha256": "75ad3f7dfebbb9afdc0103a914306858b6d392ac353db173407ea77353fbefd4",
+        "inkscape_sha256": "c814c06006a90f195a864e72149c9d30e672561a0d263cc41327ea81ae3fd0ae",
+        "chromium_mean_premult_delta": 0.5895969498910676,
+        "chromium_silhouette_iou": 0.9966887417218543,
+        "inkscape_mean_premult_delta": 0.007965686274509796,
+        "inkscape_silhouette_iou": 1
+      },
+      "32": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "789aede720925dd2602a270dbfa2e89918894c93727a4081ad9f0b9809a0ea86",
+        "chromium_sha256": "efe90795dd259171cf1817c8e970182c9ce2e94b0d4f27e0b1f02ea586ffa72a",
+        "inkscape_sha256": "01bf9ba1c0f94a66d53354bc921c9d8abc27683ae78ef0c9af16aee3bf14b424",
+        "chromium_mean_premult_delta": 0.4399126838235294,
+        "chromium_silhouette_iou": 1,
+        "inkscape_mean_premult_delta": 0.0058603324142156915,
+        "inkscape_silhouette_iou": 1
+      },
+      "64": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "602f0ba10ac3e57386bbb7fc6f5f677c3c209bddae415d47e363b03ebf95985e",
+        "chromium_sha256": "bda68da55660f630466d8b51328f7048bb871358f0513924f08833514ffb2815",
+        "inkscape_sha256": "e9b65a79318a05b802bc24d2e621e2633aadeb1b96a88160877cb3a5ccac3913",
+        "chromium_mean_premult_delta": 0.4012551700367647,
+        "chromium_silhouette_iou": 0.9985372988785958,
+        "inkscape_mean_premult_delta": 0.09843654258578431,
+        "inkscape_silhouette_iou": 1
+      },
+      "256": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "9602011d680032317228163f50d71a626ea4f884e7667c5962de8fd43b3fa428",
+        "chromium_sha256": "1ac5910628eea520686e18ba571c7236982a986f733d4f878da8d273e34918fd",
+        "inkscape_sha256": "dde66b5de9b69f4fe803d2f1f6d1bfd20dd68c57e087bc6c6ae04a5877a0e7c1",
+        "chromium_mean_premult_delta": 0.22753491869159775,
+        "chromium_silhouette_iou": 0.9995335240701579,
+        "inkscape_mean_premult_delta": 0.0425323486328125,
+        "inkscape_silhouette_iou": 1
+      },
+      "640": {
+        "connected_components": 1,
+        "border_max_alpha": 0,
+        "cairo_sha256": "c0e42222cfa6ac2295486608272582e40db5a644c7ae1807eaf6b99c1a3dc168",
+        "chromium_sha256": "a8fd51df035229df4db0095e9b0249a43b808a3f69516720217818c361598208",
+        "inkscape_sha256": "9a1ae4adaa8103bb749b742b9f87831e4ba3bd74b9f70ee747641ce6bb0e0fe2",
+        "chromium_mean_premult_delta": 0.16424136651731003,
+        "chromium_silhouette_iou": 0.9997701654808537,
+        "inkscape_mean_premult_delta": 0.025306681315104166,
+        "inkscape_silhouette_iou": 1
+      }
+    },
+    "review_sha256": {
+      "sizes.png": "68900f96fcab9d9d03a1e4c3a7e7fc628842f78d30f075f70baaf2ecc6bb79f8",
+      "before-after.png": "8c0fc7c971588412a71737af67d29b38e0ff8b07ee1bed03b6cdfed30a5f0e20",
+      "source-comparison.png": "4c811148e56a67f88722f52323b9047e9218722879810ae20fbae48bc5cfce2e"
+    }
+  },
+  "family": {
+    "baseline": "R016 accepted rendered comparison sheets, hash-verified; no fresh sibling SVG rendering claimed",
+    "baseline_report_blob": "560d95158c9b079db03a481e09a566849f00a7dc",
+    "baseline_input_sha256": {
+      "mineral-substrate": "67b4aaf56a8e0da8e326c19b9e020ebb6b409d03d3e9fb13125c9527edf0771c",
+      "living-fibre": "72c80c1d6c53d7fd4995891eb4e7895971af3aaf02b3e78db4df0d503d6c06e7",
+      "conducting-contact": "bd5128ad279574550490397b6b9b596a92a7b044b0a93a5407d7dc45bd9a0835",
+      "faceted-prism": "7a56bc119c578837de1e6fd02c77b644f6bcfe589481fd9b992d594da9e8ca6b"
+    },
+    "baseline_sheet_sha256": {
+      "family-12171c-0.png": "db127d5d34bd23ea78b9c3f05378f7f4b457f0f43012da48c7f4ef0a86441077",
+      "family-12171c-1.png": "19075414586cd67edfa8e93240cb35abb5e7bf87b9cf444d1cbb2ae95f69abb5",
+      "family-1b2229-0.png": "8e4e8c57034d694bbde4f108203fe98804657a4481931e10df4b027f3e735616",
+      "family-1b2229-1.png": "185270d2cc550b36f2ce6d561621aef61a83fa320c211bfa13e997a0929f1474",
+      "family-e8eee6-0.png": "bda93376f98bc42676153a61252e284b5fd6f955aa32813d7a757e4e00efa5e1",
+      "family-e8eee6-1.png": "599676694a3c555f80725630edc94c58c6c7f0c370d9f35cdbab573e2944d39f"
+    },
+    "sheets": {
+      "family-12171c-0.png": "883c58cd2b5c6cc101d5552e5a0224c46aceee6dd0a698dc4ed876761933a10f",
+      "family-12171c-1.png": "8dfca970748f9b1df59062ba2c6ad17af18d29f10061e82ab2d94e4504a6edaa",
+      "family-1b2229-0.png": "9450907e96abb1dcc8d1eefa36bff69e7e3311f6e2d2ef58e8bd3ddf5593cf7b",
+      "family-1b2229-1.png": "8dd5e244143472b05b46091ee51263a6a376cfd5c86bf7bcc652771eae7c1cc8",
+      "family-e8eee6-0.png": "a31b61f342cd521fd72102dd03ea456a7a10cdd793b11b538b3d5de030199c36",
+      "family-e8eee6-1.png": "e051fc626f7f307398550aa6b769e52e705a100a5b61d24f0d305f97aaaf300f"
+    },
+    "gray_delta": {
+      "mineral-substrate": {
+        "12": 11.819444444444445,
+        "20": 13.8425,
+        "24": 14.875,
+        "32": 15.5947265625,
+        "64": 17.45947265625,
+        "160": 18.78578125
+      },
+      "living-fibre": {
+        "12": 38.36805555555556,
+        "20": 39.2575,
+        "24": 39.755208333333336,
+        "32": 40.0615234375,
+        "64": 41.070556640625,
+        "160": 41.937890625
+      },
+      "conducting-contact": {
+        "12": 29.84722222222222,
+        "20": 31.2325,
+        "24": 32.510416666666664,
+        "32": 33.2705078125,
+        "64": 34.813232421875,
+        "160": 36.0666015625
+      },
+      "faceted-prism": {
+        "12": 25,
+        "20": 25.8825,
+        "24": 26.578125,
+        "32": 26.9501953125,
+        "64": 27.845947265625,
+        "160": 28.744609375
+      }
+    }
+  },
+  "visual": "Initial actual 640px macro showed a tray-like wide rim and coarse parallel stripes. Narrowed chamfers by about half in projected coordinates, softened and increased density of directional grain, changed face and edge lighting. Final before/after inspected at 640px; one flat face, eight chamfer faces and four visible side faces share exact vertices. Fine grain remains subordinate to broad anisotropic highlight; no floating embellishments, gaps or detached edges. Actual three-background size sheet, approximate source glyph comparison and six five-resource family sheets inspected. At 20–24px slab thickness and bevel are readable; 12px silhouette and overall highlight remain but fine texture and facets merge, especially similar to substrate in monochrome. Minimum grayscale difference 11.819/255 against prior composited renders; not an alpha-mask IoU measurement.",
+  "limitations": [
+    "Stylized 2D asset only; triangle limit not applicable.",
+    "Anodized-like violet coloration is fictional alloy appearance; no claim of metallurgical composition, measured reflectance or physical dimensions.",
+    "Source glyph comparison is an approximate SVG translation, not a native Canvas capture; native integration and performance not measured.",
+    "Five of six resources compared using verified R016 sheets, not newly rendered sibling files.",
+    "License NOASSERTION; source project unchanged; reference photos not copied."
+  ]
+}
