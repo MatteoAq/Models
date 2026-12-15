@@ -1,0 +1,108 @@
+{
+  "id": "R017",
+  "version": "1.0.0",
+  "name": "Dense alloy plate",
+  "name_ru": "Плотная пластина сплава",
+  "category": "Игровые ресурсы / металл",
+  "status": "accepted",
+  "scope": "Standalone stylized 2D vector resource",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "center": [
+    32,
+    32
+  ],
+  "base_color": "#c799ff",
+  "tags": [
+    "2D",
+    "vector",
+    "stylized",
+    "game",
+    "metal",
+    "alloy",
+    "brushed",
+    "plate"
+  ],
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/componentIcon(4)",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "components.go": "bdb4ea37655bbf85cafc09d8020124bc8788cea2",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de",
+      "research_compact.go": "d3d95afdbda82a6e0b0ccafa8942d69d461261f0",
+      "contract_ui.go": "22c406a4935027182b4f619f47d96687a90e131f",
+      "ui_icons_test.go": "53e0b9a8a9bfbc37e5a464fd8b35fc65532579ca"
+    },
+    "references": [
+      "https://www.actionstainless.com/stainless-steel-plate",
+      "https://thefestivastore.com/products/b6-1-6-cop-plate",
+      "https://www.modelec.com/en/collections/confidence",
+      "https://protolis-atelier.com/finish/texture/brushing/",
+      "https://yousuyscnc.com/products/cnc-milled-aluminum-purple-anodized-base-plate.html"
+    ],
+    "note": "Independent stylized redrawing retaining the original violet, octagonal plate and diagonal reflective direction. Reference photos used only to study chamfers, directional grain and color; no holes or real-world product shape copied. AxiomFall unchanged."
+  },
+  "metrics": {
+    "svg_bytes": 5171,
+    "vector_paths": 20,
+    "elements": 44,
+    "projected_surface_faces": 13,
+    "grain_segments": 110,
+    "test_bytes": 7529
+  },
+  "commands": {
+    "install": "python -m pip install -r requirements.txt",
+    "test": "python test_model.py --out qa",
+    "family_baseline": "cd ../faceted-prism && python family_review.py --out qa",
+    "family": "python test_model.py --out qa --prior ../faceted-prism/qa --prior-report ../faceted-prism/qa_report.json",
+    "export_png": "inkscape model.svg --export-type=png --export-filename=alloy.png --export-width=64 --export-height=64"
+  },
+  "qa": {
+    "date": "2026-12-15",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256,
+      640
+    ],
+    "renderer_checks": 21,
+    "connected_silhouette": true,
+    "facet_gap_area": 0,
+    "facet_overlap_area": 0,
+    "border_max_alpha": 0,
+    "chromium_max_mean_premult_delta": 1.720200163398693,
+    "chromium_min_silhouette_iou": 0.9875,
+    "inkscape_max_mean_premult_delta": 0.09843654258578431,
+    "family_min_mean_grayscale_delta": 11.819444444444445,
+    "family_baseline": "Hash-verified previous R016 family sheets",
+    "review": "Initial actual 640px macro showed a tray-like wide rim and coarse parallel stripes. Narrowed chamfers by about half in projected coordinates, softened and increased density of directional grain, changed face and edge lighting. Final before/after inspected at 640px; one flat face, eight chamfer faces and four visible side faces share exact vertices. Fine grain remains subordinate to broad anisotropic highlight; no floating embellishments, gaps or detached edges. Actual three-background size sheet, approximate source glyph comparison and six five-resource family sheets inspected. At 20–24px slab thickness and bevel are readable; 12px silhouette and overall highlight remain but fine texture and facets merge, especially similar to substrate in monochrome. Minimum grayscale difference 11.819/255 against prior composited renders; not an alpha-mask IoU measurement.",
+    "report": "qa_report.json",
+    "tested_git_blobs": {
+      "model.svg": "f59aada2226725938b1e692fbb136ab07ab7113b",
+      "initial.svg": "40e3917b65ffcef3ae04d8addcba7eba6d3a2f48",
+      "source_fixture.svg": "1b9aecb2241b2158f035e7eb9cc4683ceece82e9",
+      "test_model.py": "7fa634309bd292acad8a026ac7f7090d7942c07c"
+    },
+    "sha256": "c17a45a80addc0ee60d193bc7ce36a155d5a8838ae9719fd3d6fa984086a964c"
+  },
+  "limitations": [
+    "Stylized 2D asset only; triangle limit not applicable.",
+    "Anodized-like violet coloration is fictional alloy appearance; no claim of metallurgical composition, measured reflectance or physical dimensions.",
+    "Source glyph comparison is an approximate SVG translation, not a native Canvas capture; native integration and performance not measured.",
+    "Five of six resources compared using verified R016 sheets, not newly rendered sibling files.",
+    "License NOASSERTION; source project unchanged; reference photos not copied."
+  ]
+}
