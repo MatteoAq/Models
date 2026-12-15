@@ -1,0 +1,69 @@
+{
+  "id": "R019/auto",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic HUD family with color-only state variants; parent R019 remains in-progress",
+  "name": "Automatic camera",
+  "name_ru": "Автокамера",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "metrics": {
+    "svg_bytes": 326,
+    "paths": 1,
+    "subpaths": 4,
+    "circles": 1,
+    "stroke_width": 2.1
+  },
+  "states": {
+    "off": {
+      "active": false,
+      "color": "#e6e9ed"
+    },
+    "on": {
+      "active": true,
+      "color": "#eac88b"
+    }
+  },
+  "parameters": {
+    "active": "Current AutoCam boolean; geometry unchanged, changes default tint",
+    "color": "Optional #RRGGBB explicit fill and stroke; overrides default state tint"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"auto\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "game.go": "baef9878c14ba41d07a9dfe15c420c00bf4a834d",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://helpguide.sony.net/dsc/1740/v1/en/print.pdf#page=62",
+      "https://helpx.adobe.com/dk/premiere/desktop/add-video-effects/commonly-used-effects/add-auto-reframe-effect-to-a-clip.html"
+    ],
+    "note": "Sony Focus Area menu pictograms inspected on page 62 for focus-framing conventions; Adobe Auto Reframe used as functional reference. Independently redrawn AxiomFall glyph; no external paths or images copied. F toggles AutoCam, resets Follow; source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --active --out auto-on.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Native integration and performance not tested; visual context is source-derived mockup.",
+    "Color-only toggle states follow original; retain a pressed state or explicit state label for accessibility.",
+    "Default colors are for dark HUD; use suitable tints for light backgrounds.",
+    "12px corners become small; 16–20px recommended.",
+    "License NOASSERTION."
+  ]
+}
