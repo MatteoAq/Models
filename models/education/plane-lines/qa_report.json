@@ -1,0 +1,13 @@
+{
+  "source_normals": 20,
+  "special_cases": 12,
+  "random_cases": 600,
+  "geometry_svg_cases": 632,
+  "serialized_line_checks": 3792,
+  "invalid_inputs_rejected": 4,
+  "cairo_renders": 28,
+  "inkscape_renders": 1,
+  "cli_roundtrip": true,
+  "model_bytes": 5887,
+  "model_sha256": "fb052d97bb1c9fb49de8ff3cf3f0dd61ea51e378ec55722f43f7d6ed89e05c50"
+}

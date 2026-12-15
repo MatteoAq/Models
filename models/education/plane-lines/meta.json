@@ -1,0 +1,54 @@
+{
+  "id": "R023/plane-lines",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Principal lines of a plane",
+  "name_ru": "Главные линии плоскости",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "normal": "nonzero finite xyz vector, components ±1e6"
+  },
+  "metrics": {
+    "model_bytes": 5887,
+    "sha256": "fb052d97bb1c9fb49de8ff3cf3f0dd61ea51e378ec55722f43f7d6ed89e05c50",
+    "viewBox": [
+      0,
+      0,
+      1060,
+      620
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/task4-task6-spatial-invariants.mjs": "2fede7d86489af7a50e1ea292ed14651a6b377b4",
+      "docs/GEOMETRY_AND_QA.md": "6b790b133b2b1064d1b21283d3d6f6f904d5bc26"
+    },
+    "references": [
+      "https://portal.tpu.ru/SHARED/a/ASOT/students/Tab/nacher_geom_zachita.pdf#page=44"
+    ],
+    "note": "Orientation-only normalized construction, not a scan or metric reconstruction. Actual source normals used in QA."
+  },
+  "commands": {
+    "export": "python model.py 1 2 3 --out plane.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "7da5a34868605f1054c17cdf86b47350fafb50cb",
+    "test_model.py": "cb6c1b88afc7123c9634f4ab3770d4055a5465c6",
+    "qa_report.json": "d38337188ce1521a5a5903ae5f23bb4b2b98f383"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Orientation-only, fixed schematic plane position; not metric reproduction.",
+    "Degenerate projections and nonunique horizontal-plane slope handled explicitly.",
+    "Additional task 4 variant conditions and tasks 5/6 not covered.",
+    "System fonts; no native SiteMath integration."
+  ]
+}
