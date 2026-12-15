@@ -1,0 +1,54 @@
+{
+  "id": "R023/line-relations",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Intersecting and parallel lines through C",
+  "name_ru": "Пересекающая и параллельная прямые через C",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "A": "finite xyz triple ±1e6",
+    "B": "finite xyz triple ±1e6, distinct from A",
+    "C": "finite xyz triple ±1e6; not collinear outside segment AB",
+    "t": "[0,1], default .5; overridden when C lies on AB"
+  },
+  "metrics": {
+    "model_bytes": 8628,
+    "sha256": "d1fa20bf3eec748654c467b7c6ccceae299f315b0dd481bff3be4b16d066b49a",
+    "viewBox": [
+      0,
+      0,
+      1160,
+      840
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/lecture-projections.mjs": "97486b40c4fa9156073a4dcb156bb406e41900bb"
+    },
+    "note": "Independent solveTask3 construction with profile check; no scans or source UI copied. Source unchanged."
+  },
+  "commands": {
+    "export": "python model.py 50 60 0 10 0 70 60 50 40 --t 0.5 --out lines.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "7a4116d754133258a2a97a8250856fe487e65c81",
+    "test_model.py": "e6251b257a29ec190b62519655801e4fbaf60288",
+    "qa_report.json": "9eaad04ed6d9b529e0c517084ef4fa8ddcec23ec"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Automatic display scales, not physical print scale.",
+    "Float rounding and near-coincident screen geometry; dense labels may cross lines.",
+    "Finite line extensions; not arbitrary line-pair classifier.",
+    "No plane or section generation; R023 remains in-progress.",
+    "No native SiteMath integration."
+  ]
+}
