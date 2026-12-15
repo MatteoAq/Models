@@ -1,0 +1,66 @@
+{
+  "id": "R019/menu",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Main menu navigation glyph; R019 family accepted after common audit",
+  "name": "Menu",
+  "name_ru": "Меню",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 321,
+    "bar_width": 16,
+    "bar_height": 3,
+    "bar_center_spacing": 6.5,
+    "bar_gap": 3.5,
+    "corner_extent": 1,
+    "sha256": "ebe6d6633df756f4b32e8c4584a8498553199f6334d0248f5a5459f5fb15e17d"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"menu\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://blog.mozilla.org/press/files/2012/04/Mozilla-Firefox_ReviewersGuide-FINAL-April-2014.pdf#page=4"
+    ],
+    "note": "Firefox Features Guide page 4 screenshot reviewed for menu semantics, no copied contours. AxiomFall lower navigation item Menu; Esc shortcut, goMenu saves and returns to menu in standard game context. Original project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out menu-light.svg",
+    "test": "python test_model.py --out qa",
+    "family_test": "cd .. && python test_family.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "1b85116ee3bf860737c301c94644223d85da5d77",
+    "initial.svg": "3708ab9a33acd92f22610ca210c4e8b4899c427d",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "b7101fcf1ce8ca5a23654a03f7233b9512ba9426",
+    "qa_report.json": "4a0f6e988dfff5537223ca3eb6df648ccb05e5fe",
+    "requirements.txt": "3c44a4b77d4d45ee31ebf1ec253c44ac128bf230"
+  },
+  "limitations": [
+    "Prefer at least 16 px and a label; antialiasing softens thin details at 12 px.",
+    "Static family mockup, not native integration or performance measurement.",
+    "Initial.svg is a normalized geometric translation, not native capture.",
+    "License NOASSERTION."
+  ]
+}

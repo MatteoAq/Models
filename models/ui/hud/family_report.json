@@ -1,0 +1,82 @@
+{
+  "families": 13,
+  "canonical_svgs": 16,
+  "visual_states": 17,
+  "sizes": [
+    {
+      "size": 12,
+      "pairs": 117,
+      "max_cross_family_iou": 0.522727,
+      "pair": [
+        "repeat",
+        "help"
+      ]
+    },
+    {
+      "size": 16,
+      "pairs": 117,
+      "max_cross_family_iou": 0.571429,
+      "pair": [
+        "pause",
+        "speed"
+      ]
+    },
+    {
+      "size": 20,
+      "pairs": 117,
+      "max_cross_family_iou": 0.545455,
+      "pair": [
+        "pause",
+        "tools"
+      ]
+    },
+    {
+      "size": 24,
+      "pairs": 117,
+      "max_cross_family_iou": 0.519553,
+      "pair": [
+        "quests",
+        "menu"
+      ]
+    },
+    {
+      "size": 32,
+      "pairs": 117,
+      "max_cross_family_iou": 0.486188,
+      "pair": [
+        "pause",
+        "tools"
+      ]
+    },
+    {
+      "size": 64,
+      "pairs": 117,
+      "max_cross_family_iou": 0.518825,
+      "pair": [
+        "pause",
+        "speed"
+      ]
+    }
+  ],
+  "renders": 102,
+  "auto_alpha_checks": 6,
+  "svg_bytes": 5073,
+  "git_blobs": {
+    "pause/pause.svg": "fb3c28f6f3df7a1342ad85d4026424ee0c71455c",
+    "pause/play.svg": "0ddc12083cd18a3a7e2aa23927255f8599749ec0",
+    "speed/model.svg": "9b669e243a7e1a912725e67cb6dc56721e2c0bcf",
+    "pan/pan.svg": "d26029d3dca8b45d665474cbeffa8ea6efcdab8b",
+    "pan/aim.svg": "36d802410e0fb6d40f0c3397112cd5faff80a16c",
+    "auto/model.svg": "1d48ef2a8db2e29dc1a6cb6b11ab46fa6f26914e",
+    "zoom/zoomin.svg": "40d5c69595555cca7544ce4354f2d30d3098520c",
+    "zoom/zoomout.svg": "78368675f4932be96b6819d37b5d2c1c607453df",
+    "repeat/model.svg": "6f4ed696ffff65325c813176dba9f38a8f526e53",
+    "recall/model.svg": "0bf589eac7ae8dfc3fc16ae9fc80e7d48db367b0",
+    "help/model.svg": "fa3c5e544750592a09727c627c9eab8309dbfcf2",
+    "research/model.svg": "92af3eba994382661031fa2507cfc82c1dafdb5f",
+    "quests/model.svg": "bd23075d4caed4d7e8c3f5325677c7b8a8266281",
+    "stats/model.svg": "f2a038cd3521d94e44872b948c1bc32603d76b53",
+    "tools/model.svg": "0c320be34a795da7582520fd05ddef3941e92f10",
+    "menu/model.svg": "1b85116ee3bf860737c301c94644223d85da5d77"
+  }
+}
