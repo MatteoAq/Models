@@ -1,0 +1,70 @@
+{
+  "id": "R019/zoom",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic family of two zoom actions; parent R019 remains in-progress",
+  "name": "Zoom in / out",
+  "name_ru": "Ближе / Дальше",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "states": {
+    "in": {
+      "model": "zoomin.svg",
+      "action": "increase magnification",
+      "color": "#e6e9ed",
+      "bytes": 314,
+      "sha256": "8c13c5e71771a96975a16a69d974def033ff57d4e6a5bd9c76e83d62bd7f5b20"
+    },
+    "out": {
+      "model": "zoomout.svg",
+      "action": "decrease magnification",
+      "color": "#e6e9ed",
+      "bytes": 301,
+      "sha256": "67b1e6abe62a10b92fa666251714daefd47c14cf258e09fa50618f33171bc892"
+    }
+  },
+  "parameters": {
+    "direction": "in or out",
+    "color": "Optional #RRGGBB explicit stroke; geometry unchanged"
+  },
+  "metrics": {
+    "svg_bytes_total": 615,
+    "stroke_width": 2.1,
+    "lens_radius": 7.4
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"zoomin\"), hudIcon(\"zoomout\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://cdn.edex.adobe.com/v3/uploads/resourceFile/2018/82303c61-6102-11e2-9a53-12313b016471.75945c96-ac51-4790-839f-3312873c0213.pdf?q=0#page=12",
+      "https://helpx.adobe.com/photoshop/desktop/get-started/learn-the-basics/zoom-images.html"
+    ],
+    "note": "Actual Photoshop CC 2018 toolbar and magnifying-glass cursor screenshots on page 12 reviewed for zoom semantics. Independently redrawn AxiomFall glyphs; no third-party art copied. In source controls shown in PanMode, zoom multiplier 1.25 or reciprocal, clamped to 0.15–65, AutoCam disabled. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --direction in --color '#18232b' --out zoomin-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Native integration and performance not measured; context is source-derived mockup.",
+    "At 12px only three strongly changed pixels in Cairo; retain labels, prefer 16–20px or larger.",
+    "Default tint for dark HUD; use suitable tint for light background.",
+    "Renderer differences at 12–20px exceed the former 4/255 threshold, measured explicitly with topology and IoU tests.",
+    "License NOASSERTION."
+  ]
+}
