@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Approximate SVG translation of AxiomFall/componentIcon(5), not a native Canvas capture. -->
+  <g transform="translate(32 32) scale(32)">
+    <circle r=".79" fill="none" stroke="#92483a" stroke-width=".15"/>
+    <path d="M-.52 .38L-.55 -.08 -.1 -.72 -.02 -.16 .33 -.43 .57 .13 .34 .58 0 .72Z" fill="#ff7053"/>
+    <path d="M-.19 .44L.02 .02 .27 .42 .05 .6Z" fill="#ff987f"/>
+  </g>
+</svg>
