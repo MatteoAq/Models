@@ -1,0 +1,68 @@
+{
+  "id": "R019/research",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Research tree navigation glyph; R019 remains in-progress",
+  "name": "Research tree",
+  "name_ru": "Древо исследований",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 424,
+    "node_radius": 2.8,
+    "branch_stroke_width": 2.1,
+    "sha256": "e22a95a8a0d78bfab79643173a24d239da60152ae5747bba28f82dcf48b911f2"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"research\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "research.go": "2dab25cf17926395b3b21c2da4003b208fe788e0",
+      "research_compact.go": "d3d95afdbda82a6e0b0ccafa8942d69d461261f0",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://sullla.com/Civ6/exceedsexpectations.html",
+      "https://www.windowscentral.com/civilization-6-review-windows-10-its-time-to-take-over-the-world"
+    ],
+    "note": "Actual Civilization VI technology-tree screenshots reviewed for the node-and-branch semantics, not for copying contours. AxiomFall research is the bottom navigation item 'Древо', Tab. Original glyph has three filled circles and two diagonal links. Original project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out research-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "92af3eba994382661031fa2507cfc82c1dafdb5f",
+    "initial.svg": "3459c82c60c3ad8f1c95e99660ea01db5e12b0a5",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "6cd636eff72ea8e1a4a1427abb61dc2c79797159",
+    "qa_report.json": "8585150bc335af8215ab9995d3d149479fdb4a90"
+  },
+  "review_sha256": {
+    "variants.png": "f87c4128a4bfe61ec62b56f7eb3e61fa0de74c6fd08dc5860085a01dd3129608",
+    "before_after.png": "bf1f3ea85261f034fc654e8a5b201f778cc77961247921524c691bb429ccad5b",
+    "family.png": "405da9201aedd040ab451cde03867489c8c3ccedcf269636cbd459a87388ce8f"
+  },
+  "limitations": [
+    "12 px node outlines soften because of sampling; retain the label and prefer 16 px or larger.",
+    "Native integration and performance not measured; context is static mockup.",
+    "Initial SVG approximates source geometry, not native capture.",
+    "License NOASSERTION."
+  ]
+}
