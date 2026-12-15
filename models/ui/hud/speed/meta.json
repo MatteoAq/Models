@@ -1,0 +1,56 @@
+{
+  "id": "R019/speed",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic HUD family; parent R019 remains in-progress",
+  "name": "Cycle speed",
+  "name_ru": "Переключение скорости",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "base_color": "#e6e9ed",
+  "metrics": {
+    "svg_bytes": 299,
+    "paths": 1,
+    "subpaths": 2
+  },
+  "parameters": {
+    "color": "Optional #RRGGBB explicit fill; geometry unchanged"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"speed\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://support.apple.com/ru-ru/guide/quicktime-player/qtp6cee0761b/mac",
+      "https://support.apple.com/en-by/guide/quicktime-player/-qtp6cee0761b/mac",
+      "https://developer.apple.com/documentation/AVKit/AVPlayerView"
+    ],
+    "note": "QuickTime control screenshots and platform guidelines studied for standard dual-triangle shape and cycling playback speeds. Independently redrawn source geometry; no copied third-party paths. Actual game changes unlocked speed multipliers by T; this icon is not a seek command. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out speed-dark.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Native integration and animation not tested; visual context is source-derived mockup.",
+    "Default fill intended for dark HUD; on light surfaces export an appropriate tint.",
+    "Icon alone does not communicate current multiplier, retain adjacent label.",
+    "License NOASSERTION."
+  ]
+}
