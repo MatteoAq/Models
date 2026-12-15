@@ -1,0 +1,124 @@
+{
+  "id": "R018",
+  "version": "1.0.0",
+  "name": "Thermal core",
+  "name_ru": "Тепловое ядро",
+  "category": "Sci-fi / энергетика",
+  "status": "accepted",
+  "scope": "Standalone stylized 2D resource with adjustable illustrative emission",
+  "license": "NOASSERTION",
+  "model": "model.svg",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "center": [
+    32,
+    32
+  ],
+  "base_color": "#ff7053",
+  "tags": [
+    "2D",
+    "vector",
+    "stylized",
+    "game",
+    "thermal",
+    "energy",
+    "sci-fi",
+    "metal"
+  ],
+  "parameters": {
+    "heat": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "meaning": "Relative opacity of flame and local warm reflection, not temperature"
+    }
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/componentIcon(5)",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "components.go": "bdb4ea37655bbf85cafc09d8020124bc8788cea2",
+      "material_render.go": "6ef81b2d3cdba69254cfec734e8e813009de2f1d",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de",
+      "research_compact.go": "d3d95afdbda82a6e0b0ccafa8942d69d461261f0",
+      "contract_ui.go": "22c406a4935027182b4f619f47d96687a90e131f",
+      "ui_icons_test.go": "53e0b9a8a9bfbc37e5a464fd8b35fc65532579ca"
+    },
+    "references": [
+      "https://www.forneycorp.com/products/clearport",
+      "https://www.torrgas.nl/projects/",
+      "https://www.aquagain.dk/en/products/pyrodry-pyrolysis/",
+      "https://kloepper-therm.de/en/products/heaters/electric-air-heater"
+    ],
+    "note": "Independent stylized redrawing retaining the original circular enclosure and orange flame. Studied industrial viewport photographs for flange proportions, fasteners, recessed window and local orange reflections; no reference art copied, not a functional engineering design. AxiomFall unchanged."
+  },
+  "metrics": {
+    "svg_bytes": 5053,
+    "vector_paths": 10,
+    "elements": 74,
+    "fasteners": 4,
+    "exporter_bytes": 824,
+    "test_bytes": 8374
+  },
+  "commands": {
+    "install": "python -m pip install -r requirements.txt",
+    "export": "python export.py --heat 0.35 --out core-warm.svg",
+    "test": "python test_model.py --out qa",
+    "family": "python test_model.py --out qa --prior ../dense-alloy-plate/qa --prior-report ../dense-alloy-plate/qa_report.json",
+    "export_png": "inkscape model.svg --export-type=png --export-filename=core.png --export-width=64 --export-height=64"
+  },
+  "qa": {
+    "date": "2026-12-15",
+    "sizes_px": [
+      12,
+      20,
+      24,
+      32,
+      64,
+      256,
+      640
+    ],
+    "renderer_checks": 21,
+    "connected_silhouette": true,
+    "chromium_max_mean_premult_delta": 3.652199074074074,
+    "chromium_min_silhouette_iou": 0.9870689655172413,
+    "inkscape_max_mean_premult_delta": 2.1864379084967323,
+    "inkscape_min_silhouette_iou": 0.9770114942528736,
+    "heat_level_size_combinations": 12,
+    "heat_levels": [
+      0,
+      0.35,
+      0.7,
+      1
+    ],
+    "heat_alpha_identical": true,
+    "heat_mean_gray_monotonic": true,
+    "family_min_mean_grayscale_delta": 31.09722222222222,
+    "family_baseline": "Hash-verified R017 comparison sheets; static review of all six resources, not native integration",
+    "review": "Actual initial and final 640px macro inspected. Initial flat ring and round fasteners resembled a button; final offset barrel joins front disk at tangent points, machined edges, recessed viewport, four hexagonal fasteners, curved flame, softer hot interior, bounded warm reflection and tapered edge highlight. Final image inspected after last geometric correction. Actual three-background size sheet, four intensity comparison sheet and approximate source comparison inspected. Six-resource color and monochrome family overview inspected, full-size dark color and monochrome sheets opened. At 20–24px flame and shell readable; at 12px orange point and circular border remain, fasteners merge. All six resource images visually distinct in color and at ordinary UI scale; previous monochrome substrate/alloy similarity at 12px remains documented. R018 minimum grayscale difference from five peers 31.097/255 on composited sheets. Cold state retains the mechanical shell; no off-object blur.",
+    "report": "qa_report.json",
+    "tested_git_blobs": {
+      "model.svg": "67668b85f9883cf86e4d055e5c7c534bd41e1b1f",
+      "initial.svg": "23257b0ebbb3ec128c779328a4510d1588d3c566",
+      "source_fixture.svg": "218ba65b477feffb70b74907ec64152be54f6391",
+      "export.py": "c29b032dc92a34c21936f8b15546697d4c510a5a",
+      "test_model.py": "b683bd595e4add45d1a732e67ca222e62d775889"
+    },
+    "sha256": "f410543c51874ff542a6b1189fd3cc2f5a7b64dd845d86a0b107d45f9df939cd"
+  },
+  "limitations": [
+    "Stylized 2D asset only; triangle limit not applicable.",
+    "Heat parameter is illustrative opacity of two groups, not measured temperature or a simulation of combustion.",
+    "No separate heat-dependent emission in a physical renderer; no flame animation, native Canvas integration or in-game performance test.",
+    "Source glyph comparison is approximate SVG translation, not native Canvas capture.",
+    "Six-resource static family review uses hash-verified prior sheets; no fresh rerender of five siblings or native family audit claimed.",
+    "License NOASSERTION; author-controlled sources, reference photographs not copied."
+  ]
+}
