@@ -1,0 +1,64 @@
+{
+  "id": "R020/fx-contour",
+  "version": "1.0.0",
+  "status": "accepted",
+  "category": "VFX / энергия",
+  "name": "Outlined ring and polyline",
+  "name_ru": "Контрастные кольца и линии",
+  "license": "NOASSERTION",
+  "format": "Procedural Python; SVG and straight-alpha RGBA PNG",
+  "model": "model.py",
+  "metrics": {
+    "model_bytes": 5961,
+    "sha256": "59790b2a6bd2ea4b7bfadadfa70f30d5ebd9326044d16d72ef7ce27c1fed9eba"
+  },
+  "parameters": {
+    "size": "integer width,height 1..4096",
+    "kind": "ring or line",
+    "points": "ring center or 2..256 polyline vertices, screen coordinates",
+    "radius": "ring radius > width/2+border and <=100000",
+    "width": "0.5..32 px, default 1.5",
+    "border": "0..16 px, default 1.05 per side",
+    "opacity": "0..1, default 0.85",
+    "color": "default #65dfff",
+    "backing": "default #10171c",
+    "samples": "PNG API: 2,4,8,16; default 8"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "effects_render.go/fxRing,fxLine",
+    "source_blobs": {
+      "effects_render.go": "9690635632bc03c71a59c1abff208f9c61fe57f2",
+      "effects_render_test.go": "ed56c4ceb865a747238332e1a1bbbbb87c1f7c80",
+      "render.go": "f785664aa39de68eebd2255de4ff18eb4b5d80ae",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://wiki.guildwars2.com/wiki/Spear_of_Revulsion",
+      "https://projektdyad.com/guides-list/guild-wars-2-kinfall-fractal"
+    ],
+    "note": "Actual Guild Wars 2 gameplay screenshots inspected for perimeter readability; no contours or art copied. Reference.py reconstructs source arithmetic on synthetic fixtures, not a native capture. Original project unchanged."
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.py": "89e151f4ca52e5445a56df6f6d140bc53f6dbc73",
+    "reference.py": "225d17740096c9b2b35e61ee4d6d454ea64bda3e",
+    "test_model.py": "b3f5a98da219a9a0fc63c91ba25b25ca6c8f4eea",
+    "preview.py": "39a6a2be6086792e424810b74fbd08b31b3e6cec",
+    "qa_report.json": "ddf5516d6faf194d9d1e645eec66c3ecaafd3b31",
+    "requirements.txt": "c755ab1764713956b1527379a19fe58a8b0f49ff"
+  },
+  "review_sha256": {
+    "variants.png": "d1dd9ff6da73125e530e7057c021143fba3c7ff1814fbdace07ffd5eb297d9b3",
+    "comparison.png": "b80d483bed8dc80966fb5baa604f91e908bb03a6d4ca3b5641c6c018997dede1",
+    "scales.png": "2b8653a1f5c8ce26bdae80aec800d5cd06c6d57f5188b2e7d7ddae09ee19fdf4"
+  },
+  "limitations": [
+    "Native integration and real-time performance not measured; CPU renderer is for offline preparation.",
+    "Raster aperture at tiny radii can be subpixel; rejects radius <= width/2+border.",
+    "SVG checked with CairoSVG only; numerical differences remain at anti-aliased edges.",
+    "Group opacity is intentional and differs from sequential source blending; different independent objects can still overlap.",
+    "No ability-specific timing, damage, trajectories, game-state or physical light simulation. License NOASSERTION."
+  ]
+}

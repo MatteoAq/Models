@@ -1,0 +1,16 @@
+{
+  "svg_png_cases": 360,
+  "max_premultiplied_rgba_mae": 0.260016,
+  "max_single_channel_error": 25.0,
+  "min_mask_iou": 0.963043,
+  "scale_cases": 24,
+  "scale_min_iou": 0.923077,
+  "scale_max_mae": 0.66615,
+  "crop_equivalence_cases": 3,
+  "subdivision_reverse_overlap_equal": 3,
+  "degenerate_lines": 2,
+  "invalid_inputs_rejected": 8,
+  "cli_roundtrips": 2,
+  "model_bytes": 5961,
+  "model_sha256": "59790b2a6bd2ea4b7bfadadfa70f30d5ebd9326044d16d72ef7ce27c1fed9eba"
+}
