@@ -1,0 +1,57 @@
+{
+  "id": "R023/line-plane",
+  "version": "1.0.0",
+  "status": "accepted",
+  "name": "Line-plane intersection and visibility",
+  "name_ru": "Пересечение прямой с плоскостью и видимость",
+  "category": "Учебные / геометрия",
+  "license": "NOASSERTION",
+  "format": "Procedural Python SVG",
+  "model": "model.py",
+  "parameters": {
+    "P": "finite xyz point on plane ±1e6",
+    "N": "nonzero finite normal ±1e6",
+    "A": "finite xyz triple ±1e6",
+    "B": "finite xyz triple ±1e6, distinct from A; unique intersection required"
+  },
+  "metrics": {
+    "model_bytes": 9147,
+    "sha256": "ea8c230d762788d40a593d2bd971ef7d8aa761d905af7a2a425aad5c3fa5ae81",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      680
+    ]
+  },
+  "provenance": {
+    "project": "MatteoAq/SiteMath",
+    "commit": "03424da587ff4b13a1bd88b64f3e97c06b400cc8",
+    "source_blobs": {
+      "multi.js": "5cdb51944df484f90685510e3d7b7fc46eeade93",
+      "variants.js": "b1436b38f87eb03ae8fd9ace75928fdee67458c0",
+      "tests/task5-geometric-invariants.mjs": "2e62fd42a42998aa3b34ce9263539bdddbbd7584"
+    },
+    "references": [
+      "https://nachert.ru/course/?id=33&lesson=6",
+      "https://nachert.ru/common/img/ris172173.png"
+    ],
+    "note": "Independent K-centered illustration, source numeric fixtures rounded to 14 significant digits, digitized drawing units not physical mm; no scans or source UI copied. Source unchanged."
+  },
+  "commands": {
+    "export": "python model.py 0 0 0 1 2 3 -4 -2 -3 4 2 3 --out intersection.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "tested_git_blobs": {
+    "model.py": "a84612038e858d9eb2328dfff726117d28771806",
+    "test_model.py": "15fd913691cbfe58d0f3a96596e528e9b6a77f47",
+    "qa_report.json": "d8ce7b3052e7bd798b18a291c861fbc6761847f7"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "K-centered symbolic view, not a complete assignment solver or physical print scale.",
+    "Visibility relative to infinite plane, no explicit competitor markers; parallel and coincident lines rejected.",
+    "Numerically unresolved auxiliary cuts and K outside ±1e12 rejected; near-parallel and screen-coincident geometry.",
+    "System fonts; no native SiteMath integration."
+  ]
+}
