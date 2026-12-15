@@ -1,0 +1,70 @@
+{
+  "id": "R019/help",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "Help and controls glyph; R019 remains in-progress",
+  "name": "Help and controls",
+  "name_ru": "Справка и управление",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "model": "model.svg",
+  "parameters": {
+    "color": "Optional #RRGGBB; default #e6e9ed"
+  },
+  "metrics": {
+    "svg_bytes": 570,
+    "ring_outer_radius": 10,
+    "ring_inner_radius": 8,
+    "hook_stroke_width": 2.2,
+    "dot_radius": 1.5,
+    "sha256": "f47268ad77c473da18c1fa946abf7f26b7835b5bcb08be6a5890e55e8d3fb518"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"help\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "help_compact.go": "d8119313faa60451b6ff126a0367a4fee4692a9a",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://www.villanova.edu/content/dam/villanova/unit/documents/spc/MS%20Office%202007%20Ribbon%20KCard%20Quick%20Start%20Guide.pdf#page=1",
+      "https://support.microsoft.com/en-au/office/where-is-the-product-help-in-office"
+    ],
+    "note": "Actual Word 2007 screenshot on first page inspected as semantic reference for question mark help. No third-party contour copied. AxiomFall I key opens/closes controls overlay, help button is always appended. Original project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --color '#18232b' --out help-light.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "tested_git_blobs": {
+    "model.svg": "fa3c5e544750592a09727c627c9eab8309dbfcf2",
+    "initial.svg": "192866adcb9c7aed2d8b3b12ac081c292a68c56f",
+    "export.py": "c940dda3f9f1633a3243cf9d8fe93ff10325c4cb",
+    "test_model.py": "c842d6d0a65e7bd75cc7b19cb6fc0632a8876380",
+    "qa_report.json": "fb7a351e6194bbbcc9b4f897c59bd651d3325bc6"
+  },
+  "review_sha256": {
+    "family.png": "73d39e83755434cc03ee0319c5cf33775426a7610528f6399177e6c43388a89a",
+    "before_after.png": "38c099ba5fda192a1b3010533a0a645459889357357b678e79ee8671abe6f845",
+    "cross_tuned.png": "a32f3709de876f8426c99e94eceb3c88ce682dd2f46708642a4b2de20825383a",
+    "variants.png": "012e5cf72d085884ae4048de585e2472f93dac8eec611bbb0ed6e00a891d7b3b"
+  },
+  "limitations": [
+    "12 px question mark is softened by sampling; prefer at least 16 px and a label.",
+    "Native integration and performance not measured; context is static mockup.",
+    "Initial SVG approximates source geometry, not native capture.",
+    "License NOASSERTION."
+  ]
+}
