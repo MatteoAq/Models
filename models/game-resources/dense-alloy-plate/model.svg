@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dense alloy plate, violet brushed metal with machined chamfers">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="20" y1="8" x2="39" y2="47">
+      <stop stop-color="#a28cb8"/><stop offset=".22" stop-color="#c6abdc"/><stop offset=".39" stop-color="#eee0f6"/><stop offset=".56" stop-color="#b69bcf"/><stop offset=".79" stop-color="#8064a1"/><stop offset="1" stop-color="#a487c1"/>
+    </linearGradient>
+    <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="7" y1="39" x2="58" y2="48">
+      <stop stop-color="#524264"/><stop offset=".38" stop-color="#8d73a9"/><stop offset=".66" stop-color="#57466d"/><stop offset="1" stop-color="#3f3455"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="9" y1="34" x2="54" y2="49">
+      <stop stop-color="#a88fc2"/><stop offset=".48" stop-color="#b7a0d1"/><stop offset="1" stop-color="#71608c"/>
+    </linearGradient>
+    <linearGradient id="brush" gradientUnits="userSpaceOnUse" x1="8" y1="38" x2="51" y2="15">
+      <stop stop-color="#eee0ff" stop-opacity=".04"/><stop offset=".43" stop-color="#fff5ff" stop-opacity=".24"/><stop offset="1" stop-color="#e2d0f0" stop-opacity=".05"/>
+    </linearGradient>
+    <clipPath id="faceClip"><path d="M7.3 21.5L19.6 9.15 40.65 7.25 53.85 16.7 56.6 31.6 44.4 43.85 23.35 45.75 9.15 36.3Z"/></clipPath>
+  </defs>
+  <!-- Shared top, lower and chamfer outlines. Thickness is projected along +Y. -->
+  <path id="silhouette" d="M6 21L19 8 41 6 55 16 58 32 58 39 45 52 23 54 8 44 6 28Z" fill="#453752"/>
+  <path id="side0" d="M58 32L45 45 45 52 58 39Z" fill="#483952"/>
+  <path id="side1" d="M45 45L23 47 23 54 45 52Z" fill="url(#side)"/>
+  <path id="side2" d="M23 47L8 37 8 44 23 54Z" fill="#69547d"/>
+  <path id="side3" d="M8 37L6 21 6 28 8 44Z" fill="#8b71a5"/>
+  <!-- Top chamfer: eight quads meet the same face outline. -->
+  <path id="bevel0" d="M6 21L19 8 19.6 9.15 7.3 21.5Z" fill="#d8c6e8"/>
+  <path id="bevel1" d="M19 8L41 6 40.65 7.25 19.6 9.15Z" fill="#a993c1"/>
+  <path id="bevel2" d="M41 6L55 16 53.85 16.7 40.65 7.25Z" fill="#7c6698"/>
+  <path id="bevel3" d="M55 16L58 32 56.6 31.6 53.85 16.7Z" fill="#65517c"/>
+  <path id="bevel4" d="M58 32L45 45 44.4 43.85 56.6 31.6Z" fill="#8d74a7"/>
+  <path id="bevel5" d="M45 45L23 47 23.35 45.75 44.4 43.85Z" fill="url(#edge)"/>
+  <path id="bevel6" d="M23 47L8 37 9.15 36.3 23.35 45.75Z" fill="#a88ec2"/>
+  <path id="bevel7" d="M8 37L6 21 7.3 21.5 9.15 36.3Z" fill="#cdb8e1"/>
+  <path id="top" d="M7.3 21.5L19.6 9.15 40.65 7.25 53.85 16.7 56.6 31.6 44.4 43.85 23.35 45.75 9.15 36.3Z" fill="url(#face)"/>
+  <g clip-path="url(#faceClip)">
+    <!-- Fine parallel milling grain, with no relief or isolated decoration. -->
+    <path d="M0 22.27L64 -10.73 M0 22.77L64 -10.23 M0 23.58L64 -9.42 M0 24.73L64 -8.27 M0 25.23L64 -7.77 M0 26.36L64 -6.64 M0 26.73L64 -6.27 M0 27.81L64 -5.19 M0 28.60L64 -4.40 M0 29.25L64 -3.75 M0 30.18L64 -2.82 M0 30.87L64 -2.13 M0 31.44L64 -1.56 M0 32.20L64 -0.80 M0 33.19L64 0.19 M0 33.60L64 0.60 M0 34.46L64 1.46 M0 35.38L64 2.38 M0 36.07L64 3.07 M0 36.69L64 3.69 M0 37.87L64 4.87 M0 38.25L64 5.25 M0 39.01L64 6.01 M0 40.14L64 7.14 M0 40.54L64 7.54 M0 41.48L64 8.48 M0 42.20L64 9.20 M0 43.01L64 10.01 M0 43.72L64 10.72 M0 44.70L64 11.70 M0 45.54L64 12.54 M0 45.85L64 12.85 M0 46.93L64 13.93 M0 47.59L64 14.59 M0 48.52L64 15.52 M0 49.09L64 16.09 M0 50.23L64 17.23 M0 50.94L64 17.94 M0 51.51L64 18.51 M0 52.54L64 19.54 M0 53.04L64 20.04 M0 53.84L64 20.84 M0 54.36L64 21.36 M0 55.33L64 22.33 M0 56.17L64 23.17 M0 57.14L64 24.14 M0 57.39L64 24.39 M0 58.16L64 25.16 M0 58.94L64 25.94 M0 60.22L64 27.22 M0 60.99L64 27.99 M0 61.29L64 28.29 M0 62.38L64 29.38 M0 63.01L64 30.01 M0 63.86L64 30.86 M0 64.83L64 31.83 M0 65.32L64 32.32 M0 65.87L64 32.87 M0 66.96L64 33.96 M0 67.43L64 34.43 M0 68.16L64 35.16 M0 69.11L64 36.11 M0 70.03L64 37.03 M0 70.67L64 37.67 M0 71.56L64 38.56" fill="none" stroke="url(#brush)" stroke-width=".055"/>
+    <path d="M0 22.59L64 -10.41 M0 23.23L64 -9.77 M0 24.47L64 -8.53 M0 26.04L64 -6.96 M0 27.12L64 -5.88 M0 28.10L64 -4.90 M0 29.42L64 -3.58 M0 30.47L64 -2.53 M0 31.37L64 -1.63 M0 32.46L64 -0.54 M0 33.60L64 0.60 M0 34.74L64 1.74 M0 36.09L64 3.09 M0 37.09L64 4.09 M0 37.89L64 4.89 M0 38.81L64 5.81 M0 40.00L64 7.00 M0 40.91L64 7.91 M0 42.17L64 9.17 M0 43.14L64 10.14 M0 44.76L64 11.76 M0 46.08L64 13.08 M0 46.89L64 13.89 M0 48.29L64 15.29 M0 48.71L64 15.71 M0 50.47L64 17.47 M0 51.38L64 18.38 M0 52.54L64 19.54 M0 53.60L64 20.60 M0 54.48L64 21.48 M0 55.94L64 22.94 M0 56.65L64 23.65 M0 58.32L64 25.32 M0 59.39L64 26.39 M0 60.17L64 27.17 M0 61.22L64 28.22 M0 62.45L64 29.45 M0 63.35L64 30.35 M0 64.39L64 31.39 M0 65.70L64 32.70 M0 66.48L64 33.48 M0 68.06L64 35.06 M0 69.20L64 36.20 M0 70.30L64 37.30 M0 71.26L64 38.26" fill="none" stroke="#4b375f" stroke-width=".06" opacity=".12"/>
+  </g>
+  <path d="M6 21L19 8 41 6 30 7.3 19.2 8.35 6.35 21.15Z" fill="#f7eaff" opacity=".7"/>
+  <path d="M23 47L45 45 58 32 45 45.25 23 47.28Z" fill="#ddc5f3" opacity=".38"/>
+  <path d="M8 44L23 54 45 52 23 53.55 8.3 43.7Z" fill="#aa91c6" opacity=".48"/>
+</svg>
