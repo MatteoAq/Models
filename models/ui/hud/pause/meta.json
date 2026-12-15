@@ -1,0 +1,66 @@
+{
+  "id": "R019/pause",
+  "version": "1.0.0",
+  "status": "accepted",
+  "scope": "One semantic family of two states; parent R019 remains in-progress",
+  "name": "Pause / resume",
+  "name_ru": "Пауза / Продолжить",
+  "category": "Вектор / интерфейс",
+  "license": "NOASSERTION",
+  "format": "SVG",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "states": {
+    "running": {
+      "model": "pause.svg",
+      "action": "pause",
+      "color": "#e6e9ed",
+      "bytes": 220,
+      "sha256": "ce348ca5e95886d9e5ea71e160ab9f93a298fa41e66a84c4ec2ea5201fb63adc"
+    },
+    "paused": {
+      "model": "play.svg",
+      "action": "resume",
+      "color": "#eac88b",
+      "bytes": 211,
+      "sha256": "1b32c2d19f7fbafb7cdc08aa82046b7d064e556b57684ca23d303eec18393cac"
+    }
+  },
+  "parameters": {
+    "color": "Optional #RRGGBB explicit fill; geometry unchanged"
+  },
+  "provenance": {
+    "project": "MatteoAq/AxiomFall",
+    "commit": "6693cf386238314fde4a121b764d91d6a9f4dcaf",
+    "source": "ui_icons.go/hudIcon(\"pause\")",
+    "source_blobs": {
+      "ui_icons.go": "5add5c108728dd8ac5ed26ca3f231ded0de94b2c",
+      "responsive_hud.go": "82eeb7cad8f6dc34737afe10e45ce6b50e735aae",
+      "input.go": "1d64ce8889d57864ed909a329a03986a9b06a4d3",
+      "desktop_ui.go": "4ece0ccf02348a622574480900f235c021df2aab",
+      "CREDITS.md": "c8111234f994aa19be45c967f7ca45ed982b86de"
+    },
+    "references": [
+      "https://developer.apple.com/design/human-interface-guidelines/playing-video",
+      "https://support.google.com/youtube/answer/7631406",
+      "https://webrazzi.com/2025/10/15/youtube-video-oynatici-arayuzunu-yeniledi/",
+      "https://www.indiatoday.in/technology/news/story/youtube-to-launch-a-fresh-look-for-its-video-player-soon-2715835-2025-04-27"
+    ],
+    "note": "Commercial control screenshots and platform guidelines studied for standard action semantics and unadorned silhouettes; no third-party icon paths copied. Source project unchanged."
+  },
+  "commands": {
+    "export": "python export.py --state paused --color '#18232b' --out resume.svg",
+    "test": "python test_model.py --out qa"
+  },
+  "qa_report": "qa_report.json",
+  "limitations": [
+    "Native integration and animation not tested; visual context is source-derived mockup.",
+    "Default colors intended for dark HUD; on light surfaces export an appropriate tint.",
+    "Small antialias coverage differs across renderers, minimum IoU .826 at tested sizes; recognizable silhouettes visually retained.",
+    "License NOASSERTION."
+  ]
+}
