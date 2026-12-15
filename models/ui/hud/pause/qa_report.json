@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-15",
+  "sizes_px": [
+    12,
+    16,
+    20,
+    24,
+    32,
+    48,
+    256
+  ],
+  "renderer_checks": 42,
+  "deterministic_cairo_chromium": true,
+  "tint_alpha_checks": 42,
+  "invalid_parameter_checks": 9,
+  "all_border_alpha": 0,
+  "components": {
+    "pause": 2,
+    "play": 1
+  },
+  "max_premult_delta": 1.6763003812636166,
+  "min_cross_renderer_iou": 0.8260869565217391,
+  "comparison": {
+    "12": {
+      "play_pause_coverage_ratio": 0.8655104063429138,
+      "silhouette_iou": 0.4230769230769231
+    },
+    "16": {
+      "play_pause_coverage_ratio": 0.8653268010243846,
+      "silhouette_iou": 0.3877551020408163
+    },
+    "20": {
+      "play_pause_coverage_ratio": 0.8653558452660826,
+      "silhouette_iou": 0.3157894736842105
+    },
+    "24": {
+      "play_pause_coverage_ratio": 0.8656816156816158,
+      "silhouette_iou": 0.37383177570093457
+    },
+    "32": {
+      "play_pause_coverage_ratio": 0.8631728124044794,
+      "silhouette_iou": 0.3723404255319149
+    },
+    "48": {
+      "play_pause_coverage_ratio": 0.8627316615426405,
+      "silhouette_iou": 0.3808411214953271
+    },
+    "256": {
+      "play_pause_coverage_ratio": 0.8614803073325249,
+      "silhouette_iou": 0.3783805866492361
+    }
+  },
+  "centroid_x_range": {
+    "pause": [
+      11.997307116905322,
+      12.00126087198155
+    ],
+    "play": [
+      12.11759990839345,
+      12.154401463819077
+    ]
+  },
+  "contrast_ratios": {
+    "#12171c": [
+      14.800313774639898,
+      11.272524482217658
+    ],
+    "#1b2229": [
+      13.188482474486417,
+      10.044887820668102
+    ],
+    "#28333d": [
+      10.571176115321016,
+      8.051440218110514
+    ],
+    "#e8eee6": [
+      13.547784977614759,
+      5.912677693591977
+    ]
+  },
+  "review_sha256": {
+    "before-after.png": "2c2401a39fc4292256fc94c250c5d5dd536f3cd352b61f9783f3ae9be585e5a2",
+    "backgrounds.png": "f7488e7ae902b74d5e9f3889b59de137bac3015a1f543e2f59c1b2197bbe9e3f",
+    "hud-context.png": "20e4b496d838902d43df96b0a335ff6d00cd9f697e420b098a71e00bd4e8ee18"
+  },
+  "raw_local_report_sha256": "8de1262ec82b9ee08910c7e05212ce17543790de0d19e2ad431160c117f04655",
+  "tested_git_blobs": {
+    "pause.svg": "fb3c28f6f3df7a1342ad85d4026424ee0c71455c",
+    "play.svg": "0ddc12083cd18a3a7e2aa23927255f8599749ec0",
+    "initial-pause.svg": "db67e510f4fea70f6c5cd6afc6ccfef5f8a6370c",
+    "initial-play.svg": "0a46bb80dc3706670440aaece4970ea27601fab6",
+    "export.py": "3127d3f9d064bfc19aae0d6bbae948293b4a3ec5",
+    "test_model.py": "7fd7c34653445a363c881edac64f474608d6b53b"
+  },
+  "visual": "Actual source/target sheets at 12–80 px, four backgrounds, and derived HUD context at 16/20/32 px opened. Original triangle centroid ~10.85 in a 24-unit viewBox; final ~12.13. Shortened overly tall original bars and triangle, widened bars slightly, reduced gap, softened corners; separate bars and triangle remain distinct at 12px. No icon frame or ornament. The context sheet is a mockup derived from source semantics, not an actual native game screenshot."
+}
